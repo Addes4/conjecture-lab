@@ -4,72 +4,79 @@
 \definecolor{ink}{RGB}{18,65,94}
 \definecolor{accent}{RGB}{177,64,23}
 \usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Weakly external colourings with a vertex-set quota},
+  pdfauthor={Conjecture Lab},bookmarksnumbered=true}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
 \geometry{margin=27mm}
-\setlength{\parskip}{3pt}
-\setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{1em}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\raggedbottom
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\Pos}{\mathcal P}
-\title{A gap in weakly external colourings\\[3pt]
-\large A thirteen-vertex counterexample and the sharp degree threshold}
+
+\title{Weakly external colourings with a vertex-set quota}
 \author{Conjecture Lab}
 \date{December 15, 2026}
+
 \begin{document}
 \maketitle
 \begin{abstract}
-Colour the vertices of a graph with two signs, allowing each vertex
-at most one more neighbour of its own sign than of the other. In graphs
-of maximum degree five the possible sizes of the positive class form an
-interval. Does this survive a cap on positives in a distinguished region
-if the cap is at least half its size, rounded down? No: on thirteen
-vertices the restricted sizes are $4,6,7,8$. This refutes Conjecture 9.5
-of Iarochkin, Mamleev, Shapko, Solganik and Yurov. Lean checks the
-counterexample. We give an infinite construction on planar bipartite
-graphs of maximum degree four and prove that all graphs of maximum degree
-three satisfy the conjecture. A separate computational census finds no
-smaller counterexample.
+We disprove Conjecture~9.5 of Iarochkin, Mamleev, Shapko, Solganik and
+Yurov with a graph on thirteen vertices. Under a quota of four positives
+in a set of nine vertices, the possible positive class sizes of weakly
+external colourings are $4,6,7,8$. We prove that the interval property
+holds in maximum degree three and fails for infinitely many connected
+planar bipartite graphs of maximum degree four.
 \end{abstract}
 
-\section{The obstruction}
+\section{Introduction}
 
-All graphs are finite, simple and undirected. A colouring by signs is
-\emph{weakly external} if each vertex $v$ has at most $\lceil d(v)/2\rceil$
-neighbours of its own sign. Write $P$ for the set of positive vertices.
-For $U\subseteq V(G)$ and a nonnegative integer $k$, define
+Colour each vertex of a finite simple graph $G$ positive or negative.
+A colouring is \emph{weakly external} if, at each vertex, the number of
+same-sign neighbours exceeds the number of opposite-sign neighbours
+by at most one. Equivalently, at most $\lceil d(v)/2\rceil$ neighbours
+of $v$ have its sign. Iarochkin et al.\ \cite[Theorem~1.1]{imssy} proved
+that if $\Delta(G)\le5$, the possible sizes of the positive class form
+an interval of integers.
+
+What happens if we allow at most $k$ positive vertices in a specified
+set $U\subseteq V(G)$? Write $P$ for the positive class and put
 \[
- \Pos_U(k)=\{|P|:P\text{ defines a weakly external colouring and }|P\cap U|\le k\}.
+ \Pos_U(k)=\{|P|: P\text{ defines a weakly external colouring},\
+                         |P\cap U|\le k\}.
 \]
-The charge is $2|P|-|V(G)|$, so a nonempty integer interval of sizes
-is exactly a nonempty interval of charges of one parity.
-
-Iarochkin et al.\ \cite[Theorem 1.1]{imssy} prove the interval property
-without a quota when $\Delta(G)\le5$. Their Conjecture 9.5, also called
-Conjecture $\mathrm U^*$, asks for it whenever $k\ge\lfloor |U|/2\rfloor$.
-This bound matters: their eight-vertex obstruction with $|U|=4$ and $k=1$
-lies outside the conjecture. Their historical computation reports no
-eligible failure through nine vertices. The counterexample here concerns
-the additional quota, not their theorem or its bisection corollary.
+If $k\ge\lfloor |U|/2\rfloor$, every colouring or its sign reversal
+meets the quota. Iarochkin et al.\ \cite[Conjecture~9.5, $\mathrm U^*$]{imssy}
+conjectured that under this hypothesis $\Pos_U(k)$ is still an interval
+whenever $\Delta(G)\le5$. They use the charge $2|P|-|V(G)|$, so consecutive
+sizes correspond to consecutive charges of the same parity.
 
 \begin{theorem}\label{thm:small}
-Take the union of
+Let $G$ be the union of two complete bipartite graphs and a cycle:
 \[
  K_{\{0,1\},\{4,5,9,10\}},\qquad
  K_{\{2,3\},\{6,7,8,11,12\}},\qquad
  4\!-\!6\!-\!5\!-\!7\!-\!8\!-\!4.
 \]
-The first two graphs are complete bipartite, and the last is a cycle.
-For $U=\{0,\ldots,8\}$ and $k=4$, this graph has maximum degree five
-and $4,6\in\Pos_U(4)$ but $5\notin\Pos_U(4)$.
+Then $\Delta(G)=5$. For $U=\{0,\ldots,8\}$ we have $4,6\in\Pos_U(4)$
+but $5\notin\Pos_U(4)$.
 \end{theorem}
 
-\begin{figure}[ht]
+\begin{figure}[!htb]
 \centering
-\begin{tikzpicture}[x=1.2cm,y=.95cm,
+\begin{tikzpicture}[x=1.28cm,y=.98cm,
   vertex/.style={circle,draw=ink,thick,minimum size=6.8mm,inner sep=.4pt,
                  font=\small\sffamily,fill=white,text=ink},
   hub/.style={vertex,fill=ink,text=white},
-  terminal/.style={vertex,draw=accent,text=accent,fill=accent!7}]
+  terminal/.style={vertex,draw=accent,text=accent,fill=white}]
+\draw[fill=ink!5,draw=ink!45,rounded corners=5pt]
+  (-3.53,-1.78) rectangle (3.53,1.78);
+\node[text=ink] at (-3.21,1.46) {$U$};
 \node[hub] (v0) at (-2.9, .78) {0};
 \node[hub] (v1) at (-2.9,-.78) {1};
 \node[hub] (v2) at (2.9, .78) {2};
@@ -87,23 +94,31 @@ and $4,6\in\Pos_U(4)$ but $5\notin\Pos_U(4)$.
 \foreach \i in {2,3} \foreach \j in {6,7,8,11,12} \draw[ink!80] (v\i)--(v\j);
 \draw[accent,very thick] (v4)--(v6)--(v5)--(v7)--(v8)--(v4);
 \end{tikzpicture}
-\caption{Dark vertices are hubs. The orange cycle joins the terminals.
-Only the four white vertices are outside $U$. Crossings are not vertices.}
+\caption{The shaded set $U$ contains the four hubs (solid discs) and the
+five vertices of the cycle (heavy edges). Crossings are not vertices.}\label{fig:small}
 \end{figure}
 
-The mechanism is a forced expense. Four positive hubs are legal. To
-add just one positive, the two blocks still force every positive into
-the region, so the quota fails. Adding two instead lets a whole block
-change signs and move two positives outside the region.
+In Figure~\ref{fig:small}, take just the four hubs positive. Reversing the left block
+replaces its two positive hubs by four positive neighbours, two of
+which lie outside $U$. Thus the positive class grows by two while
+its intersection with $U$ stays the same. The obstruction is that
+every colouring with exactly five positives puts all five in $U$.
 
-\section{A local counting proof}
+The same obstruction works in maximum degree four
+(Theorem~\ref{thm:prism}). In maximum degree three, one opposite
+neighbour suffices at every constrained vertex. We exploit this to
+change the class sizes one step at a time (Theorem~\ref{thm:three}).
+The last two sections address the separate question of minimum order.
 
-Consider $r\ge2$ blocks. Each consists of two \emph{hubs} joined to every
-vertex on the other side of its complete bipartite graph. That side has
-two \emph{private vertices} and a set $T_i$ of two or three \emph{terminals}.
-Only terminals receive additional edges, forming a simple 2-regular graph
-$R$ on their union. Write $N_R(T_i)$ for the union of the open neighbourhoods
-of the terminals in block $i$, including neighbours within $T_i$.
+\section{The block construction}
+
+We prove the obstruction for $r\ge2$ disjoint blocks at once. Block $i$
+is a complete bipartite graph. One side consists of two \emph{hubs};
+the other consists of two \emph{private vertices} and a set $T_i$ of
+two or three \emph{terminals}. Add the edges of a simple $2$-regular
+graph $R$ on the union of the terminal sets. Write $N_R(T_i)$ for the
+union of the open neighbourhoods of the terminals in $T_i$, including
+neighbours within $T_i$.
 Assume for each $i$ that
 \begin{enumerate}
 \item $|N_R(T_i)|\ge3$;
@@ -112,8 +127,9 @@ adjacent to all the other terminals of its own block.
 \end{enumerate}
 
 \begin{lemma}\label{lem:block}
-At least two vertices per block are positive. If there are $2r+1$ positives
-in total, none of the private vertices is positive.
+In every weakly external colouring, each block contains at least two
+positive vertices. If there are $2r+1$ positives in total, all private
+vertices are negative.
 \end{lemma}
 \begin{proof}
 Hubs have degree four or five, hence need at least two opposite neighbours.
@@ -123,8 +139,8 @@ With mixed hubs the negative hub needs two positives on the other side,
 giving at least three in the block. Two negative hubs force both private
 vertices positive.
 
-At size $2r+1$ there is one block of size three in positives and $r-1$
-blocks of size two. None of the latter has a positive terminal: the two
+If there are $2r+1$ positives, one block contains three and all other
+blocks contain two. None of the latter has a positive terminal: the two
 positives are either both hubs or both private vertices. Thus all positive
 terminals belong to the exceptional block.
 
@@ -144,19 +160,26 @@ private vertices.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:small}]
-Here $T_1=\{4,5\}$ induces two isolated vertices in the cycle and
+The hubs have degrees four and five, the terminals degree four, and the
+private vertices degree two. In the cycle, $T_1=\{4,5\}$ induces two
+isolated vertices and
 $T_2=\{6,7,8\}$ induces an edge and an isolated vertex. Their neighbourhood
-unions have sizes three and four. Lemma~\ref{lem:block} puts all five
-positives in $U$ whenever there are five. But $k=\lfloor9/2\rfloor=4$.
-For the endpoints, take
+unions have sizes three and four, respectively. Lemma~\ref{lem:block}
+therefore puts all five positives in $U$ whenever there are five.
+This violates the quota. For the two adjacent sizes take
 \[
  P_4=\{0,1,2,3\},\qquad P_6=\{2,3,4,5,9,10\}.
 \]
-Each spends exactly four positives in $U$. All edges within either
+Each set meets $U$ in four vertices. All edges within either
 bipartite block have opposite signs, so each terminal already has two
 opposite neighbours and all local constraints hold independently of
 the cycle edges. The charges $-5$ and $-1$ occur, but $-3$ does not.
 \end{proof}
+
+\subsection*{Planar bipartite examples}
+
+The five-cycle in Figure~\ref{fig:small} is not essential. Using two
+cycles lets us keep every block isomorphic to $K_{2,4}$.
 
 \begin{theorem}\label{thm:prism}
 For every even $r\ge4$ there is a connected, planar, bipartite counterexample
@@ -169,8 +192,8 @@ The two terminals in each block are nonadjacent and together have four
 neighbours in $R$. Let $U$ contain the hubs and terminals, and set $k=2r$.
 Lemma~\ref{lem:block} forbids $2r+1$ positives under this quota. Colour
 precisely the hubs positive to obtain $2r$; then reverse the signs on one
-entire block to obtain $2r+2$. Both colourings spend $2r$ in $U$ and are
-legal by the same argument as before.
+entire block to obtain $2r+2$. In both colourings exactly $2r$ vertices
+of $U$ are positive, and every edge within a block joins opposite signs.
 
 For planarity, start with two concentric $r$-cycles joined by radial edges.
 Replace each radial edge by a copy of $K_{2,4}$ with the old endpoints as
@@ -182,15 +205,10 @@ of block $i$ in one part and its hubs in the other. This gives a
 bipartition. The quota obstruction itself works for all $r\ge3$.
 \end{proof}
 
-\section{Why degree three is different}
+\section{Graphs of maximum degree three}
 
-At maximum degree three, a vertex of degree at least two needs just one
-neighbour of the opposite sign, and vertices of degree at most one are
-unconstrained. We use this to cut the graph of opposite-sign edges into
-small pieces that can be flipped separately. The only large pieces have a
-tree structure that makes the quota tractable. For related star partitions,
-alternating paths and uncapped results see \cite{stars,partitions} and
-\cite[Section 4.5]{imssy}.
+A vertex of degree two or three needs just one opposite neighbour.
+Vertices of smaller degree are unconstrained.
 
 \begin{theorem}\label{thm:three}
 If $\Delta(G)\le3$, then $\Pos_U(k)$ is a nonempty interval for every
@@ -198,51 +216,58 @@ $U\subseteq V(G)$ and every integer $k\ge\lfloor |U|/2\rfloor$.
 Consequently four is the least possible maximum degree of a counterexample.
 \end{theorem}
 
-\begin{proof}
-A maximum cut is weakly external: otherwise a single vertex can improve
-it. One of its two orientations meets the quota. We will show that from
-any attainable size with imbalance at least two, the next size towards
-balance is attainable. This suffices, since in odd order the two central
-sizes are consecutive.
+We cover the constrained vertices by disjoint stars of opposite-sign
+edges. Reversing any collection of stars preserves the local constraints.
+Only a star with three leaves can change the class sizes by more than
+one. We show that such a star lies in a tree with many leaves whose signs
+can be reversed individually. For related star partitions and alternating
+paths see \cite{stars,partitions} and \cite[Section~4.5]{imssy}.
 
-\paragraph{A missing step.}
-Fix such an attainable size, and among legal colourings of that positive
-size choose one minimizing the number $p$ of positives in $U$. Thus $p\le k$.
-Let $A$ be its larger sign class and $B$ the other, and put
-$t=|A|-|B|\ge2$. Flipping the signs in $S$ increases the size of the
-originally smaller class by the gain $g(S)$, and the quota usage by $c(S)$,
-where
+\begin{proof}
+A maximum cut is weakly external, since no single vertex can improve it.
+One orientation meets the quota. Whenever the class sizes differ by at
+least two, we will increase the smaller class by one while respecting
+the quota. This suffices, since in odd order the two central sizes are
+consecutive.
+
+\paragraph{Consequences of a missing size.}
+Suppose the next size towards balance is missing. Among weakly external
+colourings of the given positive size choose one minimizing
+$p=|P\cap U|\le k$. Let $A$ be the larger class and $B$ the other, and
+put $t=|A|-|B|\ge2$. Flipping $S$ changes the size of the class with
+$B$'s sign by $g(S)$ and the number of positives in $U$ by $c(S)$, where
 \[
  g(S)=|A\cap S|-|B\cap S|,\qquad
  c(S)=|S\cap U\cap P^c|-|S\cap U\cap P|.
 \]
-Here $P$ remains the original positive class; it need not be $A$.
-Call a flip legal if its result is weakly external, temporarily ignoring the
-quota. Suppose that the desired step is impossible. Put $b=k-p+1\ge1$.
-Then:
+Call $g(S)$ the gain and $c(S)$ the cost. A flip is \emph{legal} if it
+preserves weak externality. Its complement is then legal by sign reversal,
+has gain $t-g(S)$ and leaves $|U|-p-c(S)$ positives in $U$.
+Put $b=k-p+1\ge1$. The missing size gives three constraints:
 \begin{enumerate}
 \item Every legal flip of gain one costs at least $b$.
 \item There is no legal flip of gain $t-1$ and cost at least $b$.
-Its complementary flip is legal by sign reversal, has gain one and would
-use at most $|U|-p-b=|U|-k-1\le k$ positives in $U$.
+Its complement would have gain one and leave at most
+$|U|-p-b=|U|-k-1\le k$ positives in $U$.
 \item If $b=1$, there is no legal flip of gain $t$ and cost at least two.
 Its complementary flip has gain zero and would use at most
 $|U|-k-2<k=p$ positives in $U$, contrary to minimality.
 \end{enumerate}
 
 \paragraph{A cover by stars.}
-Let $D$ be the spanning subgraph consisting of the edges between the two
-sign classes. Among sets $F$ of edges of $D$ covering its nonisolated
-vertices, minimize first the number of vertices of degree three in $F$
-and then the number of edges. Every edge of $F$ has an endpoint of
-$F$-degree one; otherwise deleting the edge improves the choice. Hence
+Let $D$ be the spanning graph of opposite-sign edges. Among spanning
+subgraphs $F$ of $D$ covering its nonisolated vertices, minimize first
+the number of vertices of degree three in $F$ and then the number of
+edges. Every edge of $F$ has an endpoint of $F$-degree one; otherwise
+deleting the edge improves the choice. Hence
 the components of $F$ are isolated vertices of $D$, single edges,
 three-vertex paths, or claws (stars with three leaves). Every union
 of these components can be flipped legally: each vertex requiring an
 opposite neighbour retains one via an edge of $F$.
 
-We need to understand a claw of positive gain, whose centre $x$ lies
-in $B$. In its component $T$ of $D$, orient $F$-edges from $B$ to $A$
+\paragraph{The component containing a claw.}
+Consider a claw of gain two. Its centre $x$ lies in $B$.
+In its component $T$ of $D$, orient $F$-edges from $B$ to $A$
 and all other edges from $A$ to $B$. Every reachable $B$-vertex other
 than $x$ has $F$-degree at most two because it has an incoming edge
 outside $F$. If its $F$-degree were one, toggle membership in $F$ on a
@@ -255,14 +280,13 @@ $A$-vertex has $F$-degree one, since it was reached by an $F$-edge from
 a vertex of $F$-degree at least two. All its other edges point out of it.
 It follows that the entire component is reachable.
 
-Write $a=|B\cap T|$. Counting $F$-edges gives
+Identify $T$ with its vertex set and write $a=|B\cap T|$. Counting $F$-edges gives
 $|A\cap T|=3+2(a-1)=2a+1$. Every $B$-vertex here has $D$-degree three.
 The connected graph $T$ has $3a+1$ vertices and $3a$ edges, hence is a tree.
 Its $F$-pieces are exactly one gain-two claw and $a-1$ gain-one paths.
 There are at least $a+2$ leaves in $A\cap T$, since the sum of the degrees
 there is $3a$.
 
-\paragraph{The cost of the claw's component.}
 Each leaf of $T$ can be flipped \emph{alone}. Its unique opposite neighbour
 retains two others. If the leaf itself requires an opposite neighbour,
 it has a formerly same-sign neighbour which becomes opposite. Other
@@ -272,37 +296,39 @@ negative class, and that all these leaves lie in $U$. In particular
 \[
  c(T)\ge (a+2)-a=2.
 \]
-The argument does not require simultaneous leaf flips to be legal.
+Only individual leaf flips were needed.
 
-\paragraph{Accumulating gain.}
-The sum of all gains of $F$-pieces is $t$, so the positive ones alone
-have total gain at least $t$. Take the positive pieces of gain one first,
-then those of gain two. Stop when the gain first reaches or exceeds
-$t-1$. The resulting legal flip has gain either $t-1$ or $t$.
+\paragraph{Combining the flips.}
+The gains of the components of $F$ sum to $t$, so the positive gains
+alone sum to at least $t$. Take components of gain one first, then
+components of gain two. Stop as soon as the total reaches or exceeds
+$t-1$. Flipping the selected components is legal and has gain $t-1$ or $t$.
 If no claw was used, the gain is $t-1$ and the cost is at least $b$ by
 item 1 and additivity. If claws were used, every selected claw brings
 its whole component $T$: all the accompanying paths came earlier.
 These components are disjoint, each costs at least two, and all other
 selected pieces cost at least $b$. Moreover $b=1$ in this case.
-Thus gain $t-1$ contradicts item 2, and an overshoot to $t$ contradicts
-item 3. This proves the inward step. Theorem~\ref{thm:prism} supplies
-the matching degree-four obstruction.
+Thus gain $t-1$ contradicts item~2, and gain $t$ contradicts item~3.
+Theorem~\ref{thm:prism} gives sharpness.
 \end{proof}
 
-\section{Reducing the search}
+\section{Reduction to odd sets}\label{sec:odd}
 
-The following reduction does not use a degree bound or even a graph.
-It explains why a census need not check every budget for every subset.
+To search for smaller examples we can discard all even sets $U$ and
+test only one quota for each odd set. The reduction uses only the
+symmetry under reversal of all signs.
 
 \begin{lemma}\label{lem:odd}
-Let $\mathcal F$ be a complement-closed family of subsets of a finite
-ground set $V$. Define $\Pos_U(k)$ as above with $P\in\mathcal F$.
-All the spectra for $k\ge\lfloor|U|/2\rfloor$ are nonempty intervals if
-and only if this is true of the unrestricted spectrum and of every
-odd-sized region $W$ with budget $(|W|-1)/2$.
+Let $\mathcal F$ be a family of subsets of a finite set $V$, closed
+under complementation, and put
+$\Pos_U(k)=\{|P|:P\in\mathcal F,\ |P\cap U|\le k\}$.
+These sets are nonempty intervals for all $U\subseteq V$ and
+$k\ge\lfloor|U|/2\rfloor$ if and only if this holds for
+$\{|P|:P\in\mathcal F\}$ and for $\Pos_W((|W|-1)/2)$ for every odd set $W$.
 \end{lemma}
 \begin{proof}
-Only sufficiency needs proof. Nonemptiness follows by reversal. Suppose
+Only sufficiency needs proof. The unrestricted family is nonempty by
+hypothesis, so reversal gives nonemptiness for each eligible quota. Suppose
 $a\le t\le b$ and sizes $a,b$ are feasible for $(U,k)$. We may assume
 $k<|U|$, since otherwise there is no restriction. Put $j=|U|-k$.
 If $2t\le |V|$, choose a feasible set $P$ of size $a$; otherwise choose
@@ -317,27 +343,26 @@ by the choice of endpoint. The interval for $W$ supplies size $t$ in
 both cases, and the new quota implies the original one.
 \end{proof}
 
-\section{Finite evidence and verification limits}
+\section{The minimum order: a finite search}
 
-\paragraph{Witness.}
-The module \texttt{Quota.lean} defines a Mathlib simple graph on
-$\operatorname{Fin}(13)$ by its thirteen neighbourhoods. It proves the
-degree bound, checks $P_4,P_6$ and excludes size five. For a positive
-indicator $x_v$, write $h_v=\lfloor d(v)/2\rfloor$. At any vertex, legality
-implies
+\paragraph{The thirteen-vertex graph.}
+There is a direct way to enumerate the weakly external colourings.
+Set $x_v=1$ if $v$ is positive and $x_v=0$ otherwise, and write
+$h_v=\lfloor d(v)/2\rfloor$. The condition at $v$ is equivalent to
 \[
- h_v\le\sum_{w\sim v}x_w+h_v x_v\le d(v).
+  h_v\le\sum_{w\sim v}x_w+h_v x_v\le d(v).
 \]
-This follows by separating the cases $x_v=0,1$. The formal proof maps
-the graph to these inequalities and rules out the required binary
-assignment by kernel reduction. It uses neither an external solver nor the
-census as a proof step. A separate Python enumeration of all 8,192 sign
-vectors gives:
+For $x_v=0$ this requires at least $h_v$ positive neighbours; for
+$x_v=1$ it requires at most $d(v)-h_v$. Table~\ref{tab:witness}
+gives the counts over all $2^{13}$ assignments. All eleven colourings
+with five positives violate the quota. The restricted sizes are exactly
+$\{4,6,7,8\}$, corresponding to charges $\{-5,-1,1,3\}$.
 
-\begin{center}
+\begin{table}[!htb]
+\centering
 \begin{tabular}{rrrr}
 \toprule
-Positives & Legal & Legal with quota & Minimum positives in $U$\\
+$|P|$ & Unrestricted & $|P\cap U|\le4$ & Minimum $|P\cap U|$\\
 \midrule
 4&1&1&4\\
 5&11&0&5\\
@@ -347,62 +372,56 @@ Positives & Legal & Legal with quota & Minimum positives in $U$\\
 9&1&0&5\\
 \bottomrule
 \end{tabular}
-\end{center}
-All other rows vanish. Thus the restricted charges are exactly
-$\{-5,-1,1,3\}$. In particular the graph has a weakly external bisection.
+\caption{Weakly external colourings of Figure~\ref{fig:small}. The minimum
+is taken before imposing the quota. No other sizes occur.}\label{tab:witness}
+\end{table}
 
-\paragraph{Minimum order (computational).}
-We enumerated unlabelled simple graphs of maximum degree at most five,
-including disconnected graphs, using \texttt{geng -D5} from nauty 2.9.3
-\cite{nauty} and the McKay collections \cite{data}. For each graph,
-we intersect the sets of colourings passing the local condition at each
-vertex. For each size we combine the surviving colourings' allowed
-regions by union and check whether any region disappears and then
-reappears. A nonempty central layer is checked explicitly. To see that
-this also tests the unrestricted spectrum, take any odd region. Its
-restricted spectrum and its reflection cover all attainable sizes by
-complementation. If it is an interval and contains one of the two central
-sizes, their union is an interval. For even order there is one central
-size. Lemma~\ref{lem:odd} now suffices.
+\paragraph{Graphs of smaller order.}
+Iarochkin et al.\ \cite[Conjecture~9.5 and Appendix~B]{imssy} reported no failure through
+nine vertices. Their eight-vertex example with $|U|=4$ and $k=1$ lies
+below the required quota. We tested all unlabelled simple graphs of
+maximum degree at most five through order twelve, including disconnected
+graphs, using \texttt{geng} from nauty 2.9.3 \cite{nauty} and McKay's
+collections \cite{data}.
 
-\begin{center}
-\begin{tabular}{rrrrrr}
+For each graph, intersect the sets of colourings that satisfy the
+condition at each vertex. For each size $s$, record the odd sets $W$
+for which some surviving colouring has $|P|=s$ and
+$|P\cap W|\le (|W|-1)/2$. A gap occurs precisely when some $W$
+disappears and later reappears as $s$ increases.
+
+We also check that an unrestricted central size occurs. For any odd
+$W$, the allowed sizes and their reflections about $|V(G)|/2$ cover
+the unrestricted sizes, by sign reversal. Hence some central size
+occurs for $W$. If the allowed sizes form an interval, that interval
+and its reflection overlap or are adjacent. Their union is therefore
+an interval, as required in Lemma~\ref{lem:odd}.
+
+\begin{table}[htb]
+\centering
+\begin{tabular}{rr@{\qquad}rr@{\qquad}rr}
 \toprule
-Order & Graphs & Failures & Order & Graphs & Failures\\
+Order & Graphs & Order & Graphs & Order & Graphs\\
 \midrule
-1&1&0&7&888&0\\
-2&2&0&8&7,459&0\\
-3&4&0&9&84,245&0\\
-4&11&0&10&1,249,973&0\\
-5&34&0&11&22,849,510&0\\
-6&156&0&12&495,369,040&0\\
+1&1&5&34&9&84,245\\
+2&2&6&156&10&1,249,973\\
+3&4&7&888&11&22,849,510\\
+4&11&8&7,459&12&495,369,040\\
 \bottomrule
 \end{tabular}
-\end{center}
-The 519,561,323 graphs through order twelve produced no eligible failure.
-The empty graph is immediate. At order twelve the input was split into
-192 residue classes; the accompanying data give the counts and failures
-for every class. A separate unsplit count-only run returned the same
-495,369,040 graphs. As a negative control, admitting all smaller budgets
-detected failures on 137 different graphs of order nine. That is a count of
-graphs, not of graph--region--budget triples. The checker also detects
-the thirteen-vertex example at region mask $511$.
+\caption{Unlabelled graphs of maximum degree at most five tested at each
+order. No graph in the table failed an eligible quota.}\label{tab:orders}
+\end{table}
 
-The computation supports minimality, conditional on generation and
-implementation correctness. It is not a formal proof of minimality.
-Theorem~\ref{thm:small} and Lemma~\ref{lem:odd} are checked in Lean.
-The infinite construction and Theorem~\ref{thm:three} are written proofs.
-The search did not test all
-graphs of order thirteen or classify equality at that order.
-
-\paragraph{Provenance.}
-An AI research agent selected the problem, derived the search reduction
-and ran the census. A collaborating AI agent supplied the thirteen-vertex
-construction and the subcubic proof. A separate AI audit simplified
-the gain argument. The lead agent checked these arguments, developed the
-two-ring variant and formalized the finite obstruction and reduction.
-This is a working manuscript, not an assertion of priority or external
-refereeing.
+The search found no counterexample among the $519{,}561{,}323$ graphs in
+Table~\ref{tab:orders}. At order twelve, summing the counts from $192$
+residue classes gave the same total as a separate unsplit count.
+The checker detected the gap in Figure~\ref{fig:small} and, when allowed
+to test smaller quotas, found failures on $137$ distinct graphs of order
+nine. Thus the evidence for minimum order thirteen depends on the graph
+generator and the search algorithm. The gap itself follows from
+Lemma~\ref{lem:block} alone. We did not enumerate all graphs of order
+thirteen.
 
 \begin{thebibliography}{9}
 \bibitem{imssy} D. Iarochkin, A. Mamleev, D. Shapko, A. Solganik and

@@ -1,18 +1,26 @@
-# [A gap in weakly external colourings](paper.pdf)
+# [Weakly external colourings with a vertex-set quota](paper.pdf)
+
+**Author:** Conjecture Lab
 
 **Date:** December 15, 2026
 
-**Status:** Working manuscript. Lean verifies the counterexample in Theorem 1 and the reduction in Lemma 5. The minimum order is a computational finding. The infinite construction and the proof of the sharp degree threshold are informal. Owner review requested.
+Colour each vertex of a graph positive or negative. A vertex may have at most one more neighbour of its own sign than of the other. In graphs of maximum degree at most five, the possible sizes of the positive class form an interval. [Iarochkin et al., Conjecture 9.5](https://arxiv.org/html/2612.19394v1#S9.Thmtheorem5) asks whether this remains true when at most $k$ vertices of a specified set $U$ may be positive, for any $k\ge\lfloor |U|/2\rfloor$.
 
-Colour a graph with two signs. A vertex may have at most one more neighbour of its own sign than of the other. In graphs of maximum degree five, the possible sizes of the positive class have no gaps. [Iarochkin et al., Conjecture 9.5](https://arxiv.org/html/2612.19394v1#S9.Thmtheorem5) asks whether this remains true after limiting the number of positives in a chosen region.
+**No.** In the graph in Figure 1, allow at most four positives among vertices 0 through 8. Sizes 4 and 6 work, but every one of the eleven colourings of size 5 puts all five positives in that set. The paper also gives connected planar bipartite counterexamples of maximum degree four and proves the interval property in maximum degree three.
 
-**No.** On the thirteen-vertex graph below, allow at most four positives in vertices 0 through 8. Sizes 4 and 6 work, but every one of the eleven legal colourings of size 5 spends all five positives in the region. The unrestricted theorem and the bisection conclusion remain intact.
+**Status:** Preprint awaiting review. Lean verifies the counterexample (Theorem 1) and the reduction to odd sets (Lemma 5). The degree threshold (Theorems 3 and 4) has a written proof. Minimum order thirteen is a computational finding.
 
-- Join each of 0, 1 to each of 4, 5, 9, 10.
-- Join each of 2, 3 to each of 6, 7, 8, 11, 12.
-- Add the cycle 4–6–5–7–8–4.
+## Citation
 
-The two endpoint sets are `{0,1,2,3}` and `{2,3,4,5,9,10}`. The manuscript also gives connected planar bipartite examples of maximum degree four and an argument that every graph of maximum degree at most three satisfies the quota property.
+```bibtex
+@misc{conjectureLab2026quota,
+  author = {{Conjecture Lab}},
+  title = {Weakly external colourings with a vertex-set quota},
+  year = {2026},
+  note = {AI-generated preprint, December 15},
+  url = {https://github.com/Addes4/sidep/blob/research/odd-quotas/preprints/A-gap-in-weakly-external-colourings-December-15-2026/paper.pdf}
+}
+```
 
 ## Provenance and verification
 
@@ -22,9 +30,11 @@ The lead research agent selected the question, derived a reduction to odd-sized 
 - [Reproduction guide and data provenance](../../experiments/conjecture-lab/bisections/README.md) · [independent Python checker](../../experiments/conjecture-lab/bisections/verify.py).
 - [C++ census](../../experiments/conjecture-lab/bisections/census.cpp) · [parallel runner](../../experiments/conjecture-lab/bisections/census_modal.py) · [192 class totals](../../experiments/conjecture-lab/bisections/order12.json).
 
+**Witness:** Join each of 0, 1 to each of 4, 5, 9, 10, and each of 2, 3 to each of 6, 7, 8, 11, 12. Add the cycle 4–6–5–7–8–4. The positive classes `{0,1,2,3}` and `{2,3,4,5,9,10}` meet the quota. The Lean proof excludes size 5 by reducing the thirteen neighbourhood constraints to inequalities in binary variables. It uses no external solver or census.
+
 **Fast check:** From `experiments/conjecture-lab/bisections/`, run `python3 -B verify.py`. All 8,192 colourings are tested; the observed charges are `[-5, -1, 1, 3]`. The checker also enumerates the order-18 two-ring example and validates the class totals (not the individual graphs in the large census).
 
-**Search limits:** Through twelve vertices, the census tested 519,561,323 unlabelled graphs without finding a failure. At order thirteen the graph was found by construction, not a full census. The claim of minimum order depends on the graph generator and checker. A smaller independent witness could overturn minimality without affecting the formal refutation. A proof of the degree threshold must also check the star-cover exchange and quota-cost argument in Theorem 4.
+**Search limits:** Through twelve vertices, the census tested 519,561,323 unlabelled graphs without finding a failure. At order thirteen the graph was found by construction, not a full census. The claim of minimum order depends on the graph generator and checker. A smaller witness would overturn minimality without affecting the formal refutation. The star-cover exchange and the quota argument for claws in Theorem 4 remain outside the formalization.
 
 ## Build
 
@@ -33,16 +43,4 @@ From [build/](build/), with TeX Live including TikZ:
 ```sh
 latexmk -pdf -silent -interaction=nonstopmode -halt-on-error -outdir=.. paper.tex
 latexmk -silent -c -outdir=.. paper.tex
-```
-
-## Citation
-
-```bibtex
-@misc{conjectureLab2026quota,
-  title = {A gap in weakly external colourings: A thirteen-vertex counterexample and the sharp degree threshold},
-  author = {{Conjecture Lab}},
-  year = {2026},
-  note = {AI-generated working manuscript, December 15},
-  url = {https://github.com/Addes4/sidep/blob/research/odd-quotas/preprints/A-gap-in-weakly-external-colourings-December-15-2026/paper.pdf}
-}
 ```
