@@ -54,4 +54,47 @@ across channels. The error bound concerns the measurement itself.
 \href{https://github.com/Addes4/sidep/blob/main/preprints/What-separate-meters-cannot-recover-December-15-2026/paper.pdf}{Mathematical manuscript}
 \quad$\cdot$\quad
 \href{https://github.com/Addes4/sidep/blob/main/experiments/compute-fingerprint/sketch.py}{Numerical experiment}
+\newpage
+\section*{002. Demand and adverse selection in prediction markets}
+\textit{Market microstructure, applied statistics}
+
+\subsection*{Which side gets hit, and does it cost the maker?}
+A trader offers to sell a contract for 55 cents. Prices on related
+contracts rise. A buyer may soon take the offer. Should the trader
+withdraw it? The decision depends on how much the contract will be
+worth after the trade.
+
+The study uses contracts linked to the same closing price. One contract
+pays if the price lies inside a range. Two others pay if it exceeds the
+lower and upper ends of that range. The difference between the two
+threshold prices provides a second estimate of the range price.
+
+\subsection*{Forecasting demand}
+Across 133,015 evaluable quote sides, a trade reached the quoted
+price 775 times within the observation window. Adding related-market
+information to local quotes, order flow and queue information lowered
+average daily log loss from 0.03120 to 0.03021. A lower score means
+the predicted probabilities better matched what happened.
+
+A separate diagnostic asked which side attracted demand. Among the
+742 windows in which exactly one side was reached, including the
+directions of price differences raised day-weighted accuracy from
+70.5\% to 76.9\%. Those windows can only be identified afterwards.
+
+\subsection*{Deciding whether to withdraw}
+For each of 3,034 observed transactions, the study valued the contract
+at the midpoint of the quotes 30 seconds later. Each rule assigned
+zero to a trade it would have refused. The more elaborate rule changed
+the average gross value by $-0.014$ cents per original transaction
+relative to the local rule. The 95\% interval ran from $-0.038$ to
+$+0.009$ cents. Adjusting for different refusal rates also gave an
+inconclusive result.
+
+The estimates use 30 test dates. The models were refitted on released
+data. A trade at the quoted price does not establish that a particular
+order would have executed. The archive leaves queue position uncertain.
+
+\href{https://github.com/Addes4/sidep/blob/main/preprints/Which-side-gets-hit-December-15-2026/paper.pdf}{Manuscript}
+\quad$\cdot$\quad
+\href{https://github.com/Addes4/sidep/tree/main/experiments/market-paradox/maker}{Data and replication}
 \end{document}

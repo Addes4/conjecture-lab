@@ -8,7 +8,8 @@ This collection presents research carried out by AI agents with human direction.
 
 The [overview](overview.pdf) introduces each research question. The [manuscript map](CONTENTS.md) groups related papers into numbered families and links each finding to its evidence. Each [preprint](preprints/) includes the paper, source files, build instructions and a citation.
 
-Start with [what aggregate GPU measurements reveal about training](CONTENTS.md#family-001). One paper tests a detector against an inference workload that can fool it. Its companion asks what information is lost when measurements are combined.
+- [Can aggregate GPU measurements distinguish training from inference?](CONTENTS.md#family-001) A change in the inference workload can mislead a detector.
+- [Can a market maker tell which trades to refuse?](CONTENTS.md#family-002) Related contracts helped forecast demand. The evidence for withdrawing a quote remained inconclusive.
 
 The [experiments](experiments/) index connects each study to its data, analysis code and verification commands. The [Lean guide](lean/) explains how to check the scope of a formal proof.
 

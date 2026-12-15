@@ -1,5 +1,7 @@
 # [Which side gets hit, and does it cost the maker?](paper.pdf)
 
+**Family:** [002. Demand and adverse selection in prediction markets](../../CONTENTS.md#family-002)
+
 **Date:** December 15, 2026
 
 **Status:** Exploratory empirical working paper. Not peer reviewed. The reported marks are conditional on observed matches; fills of hypothetical orders are simulated.
@@ -28,7 +30,7 @@ python3 -B audit.py
 uv run --no-project --python 3.13 --with scipy==1.16.3 --with numpy==2.5.5 python -B -m unittest -q
 ```
 
-The offline audit checks 60 payloads, 787 reported taker-direction comparisons and the gross markout and policy totals. Expected: 3,034 test prints, 775 qualifying touches among 133,015 evaluable sides and conditional side accuracy of 70.51% versus 76.86%. The 14 tests exercise timing, sign, missing depth, fractional queue units, censoring, feature leakage, the inventory cap and the Bellman update. See the [experiment guide](../../experiments/market-paradox/maker/README.md) for tested methods, failed checks, upstream reconstruction and limitations. External matching has not been independently re-downloaded for the audit.
+The offline audit checks 60 payloads, 787 reported taker-direction comparisons and the gross markout and policy totals. Expected: 3,034 test prints, 775 qualifying touches among 133,015 evaluable sides and conditional side accuracy of 70.51% versus 76.86%. The 14 tests exercise timing, sign, missing depth, fractional queue units, censoring, feature leakage, the inventory cap and the Bellman update. See the [experiment guide](../../experiments/market-paradox/maker/README.md) for tested methods, failed checks, upstream reconstruction and limitations. The editor rebuilt the paper, reran the model fits and simulations from the frozen panels, and separately recomputed both withdrawal contrasts and their intervals from the transaction table. External matching has not been independently re-downloaded for the audit.
 
 ## Build
 
