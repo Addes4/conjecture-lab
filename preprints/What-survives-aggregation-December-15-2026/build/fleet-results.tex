@@ -1,0 +1,13 @@
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Field & Fit & One trains & Uniform & Different batch & All train\\
+\midrule
+Clock & Standard & 38 & 25 & 41 & 38\\
+Clock & Diverse & 28 & 20 & 38 & 23\\
+Spread & Standard & 32 & 16 & 45 & 19\\
+Spread & Diverse & 34 & 20 & 11 & 26\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Devices: NVIDIA L4 and NVIDIA H100 80GB HBM3. Across 9,600 polls, the 99th percentile query time was 0.21 ms.
