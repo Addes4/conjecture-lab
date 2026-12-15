@@ -1,0 +1,107 @@
+nav { gap: 22px; }
+#research { max-width: 1100px; margin: auto; padding-top: 28px; }
+.studyBanner, .energyCard {
+  border-radius: 15px;
+  background: #202044;
+  color: white;
+  padding: 27px 30px;
+}
+.studyBanner {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 32px;
+  align-items: center;
+  background: linear-gradient(115deg, #1b1a38, #30296a);
+}
+.studyBanner span { color: #c7bfff; letter-spacing: 2px; font: 11px ui-monospace, monospace; }
+.studyBanner h1 { font-size: clamp(26px, 3.2vw, 37px); margin: 7px 0; letter-spacing: -1.2px; }
+.studyBanner p { color: #e4e2fe; }
+#research article { margin-top: 18px; padding: 25px 28px; }
+#research .card p, .source { color: var(--muted); line-height: 1.65; margin-top: 12px; max-width: 920px; }
+.source { font-size: 12px; }
+#research a { color: #5142ce; text-decoration: underline; text-underline-offset: 2px; }
+#research .choice {
+  position: static;
+  opacity: 1;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  background-color: white;
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+#research .actions, #research .row { flex-wrap: wrap; }
+.settings, #inspectSource, #chapters { margin-top: 20px; }
+#research hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+#chapters { width: max-content; max-width: 100%; overflow-x: auto; }
+#chapters button { padding: 8px 15px; }
+.barRow {
+  display: grid;
+  grid-template-columns: 160px 1fr 60px;
+  gap: 14px;
+  font-size: 14px;
+  align-items: center;
+  margin: 15px 0;
+}
+.barRow:first-child { margin-top: 23px; }
+.barRow:last-child { margin-bottom: 25px; }
+.barRow div { height: 14px; border-radius: 4px; overflow: hidden; background: var(--soft); }
+.barRow i { display: block; height: 100%; border-radius: inherit; }
+.barRow strong { text-align: right; font-variant-numeric: tabular-nums; }
+.lineageGrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; margin-top: 20px; }
+.lineageGrid button {
+  --tone: calc(100% * var(--shade));
+  color: white;
+  text-align: left;
+  padding: 13px 11px;
+  border-radius: 8px;
+  background: color-mix(in srgb, #4036ae var(--tone), #f1b189);
+  font-size: 12px;
+}
+.lineageGrid b { display: block; font-size: 19px; margin: 3px 0; }
+.lineageGrid .low { color: #261d30; }
+.chart.comparison { height: auto; max-width: 880px; margin: auto; }
+.chart.comparison svg { height: auto; }
+.chart.comparison text { font-size: 14px; }
+.lineageGrid button:hover { box-shadow: inset 0 0 0 2px #10152b; }
+.lineageGrid small { font-size: 11px; }
+.energyGrid {
+  display: grid;
+  grid-template-columns: 36px repeat(25, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 4px;
+  align-items: stretch;
+}
+.energyGrid span, .energyCard .timeLabels { font-size: 11px; color: #cbc9e8; align-self: center; }
+.energyGrid i { display: block; height: 100%; background: color-mix(in srgb, #75f2dc calc(100% * var(--heat)), #392688); border-radius: 2px; }
+.energyCard { margin-top: 18px; }
+.energyCard .energyGrid { height: 180px; margin-top: 20px; }
+.timeLabels { padding-left: 40px; margin-top: 10px; }
+.energyCard i:hover { outline: 2px solid white; }
+.studyBanner .energyGrid { height: 94px; grid-template-columns: repeat(25, 1fr); gap: 3px; }
+.studyBanner .energyGrid span { display: none; }
+@media (max-width: 1080px) {
+  nav { gap: 14px; }
+  nav a { gap: 6px; }
+  .lineageGrid { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+}
+@media (min-width: 901px) and (max-width: 995px) {
+  nav svg { display: none; }
+  .device { gap: 4px; }
+}
+@media (max-width: 820px) {
+  .studyBanner { display: block; }
+  .studyBanner .energyGrid { display: none; }
+  #research article, .studyBanner, .energyCard { padding: 18px; }
+}
+@media (max-width: 750px) {
+  nav svg { display: none; }
+  .barRow { grid-template-columns: 111px 1fr 48px; gap: 6px; font-size: 12px; }
+  .energyGrid { gap: 1.5px; }
+  .energyCard .energyGrid { height: 115px; }
+  #research .choice { font-size: 12px; padding: 6px 4px; }
+  #chapters { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  #chapters button { padding: 8px 4px; }
+}

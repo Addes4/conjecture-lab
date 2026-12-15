@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,geometry,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\geometry{margin=28mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\title{Research collection\\[4pt]\large Overview of result families}
+\author{}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+This overview accompanies the
+\href{https://github.com/Addes4/sidep/blob/main/CONTENTS.md}{manuscript map}.
+Entries distinguish proofs under explicit assumptions, measured observations,
+and numerical experiments. The manuscripts are working papers.
+
+\section*{001. Compute verification from aggregate telemetry}
+\textit{Statistical signal processing, machine learning, AI governance}
+
+An inspector can observe aggregate hardware telemetry but cannot read
+weights, code or customer data. What evidence would justify distinguishing
+training from inference? The following manuscripts study different parts of
+this question. The first tests classifiers. The second asks whether a
+particular measurement can even be reconstructed.
+
+\subsection*{What survives aggregation?}
+The study uses 1,910 public GPU-current traces from two acquisition
+campaigns, 378 single-GPU validation runs and 192 simultaneous four-GPU
+trials. In all 48 matched four-board comparisons, changing the inference
+batch size on one board produced greater variation across GPU activity
+levels than changing one board from inference to training.
+
+In a separate digital simulation, eight-source balanced accuracy was
+60.6\% when a quadratic meter was applied to the combined waveform, but
+87.6\% when measurements taken separately were combined. The direction
+of the bias reversed in the second campaign. Neither protocol measured
+an entire facility.
+
+\href{https://github.com/Addes4/sidep/blob/main/preprints/What-survives-aggregation-December-15-2026/paper.pdf}{Empirical manuscript}
+\quad$\cdot$\quad
+\href{https://github.com/Addes4/sidep/tree/main/compute-fingerprint/research}{Data and replication}
+
+\subsection*{What separate meters cannot recover}
+For signals in a space of dimension at least two, the list of individual
+energies determines an interval of possible aggregate energies. Its endpoints
+give a sharp minimax reconstruction error. For independent centered sources
+with common covariance of effective dimension $r$, the relative RMS error
+of discarding cross terms is $\sqrt{2(1-1/N)/r}$ at source count $N$.
+The note also studies how to allocate a budget of signed random projections
+across channels. The loss addressed is measurement error, not classification risk.
+
+\href{https://github.com/Addes4/sidep/blob/main/preprints/What-separate-meters-cannot-recover-December-15-2026/paper.pdf}{Mathematical manuscript}
+\quad$\cdot$\quad
+\href{https://github.com/Addes4/sidep/blob/main/compute-fingerprint/sketch.py}{Numerical experiment}
+\end{document}
