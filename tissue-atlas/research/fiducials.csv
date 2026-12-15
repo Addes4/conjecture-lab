@@ -1,0 +1,37 @@
+section,feature1,x1,y1,feature2,x2,y2,feature3,x3,y3,feature4,x4,y4
+A1,right notch,321,260,upper right,333,137,lower right,316,342,left lobe,45,239
+A2,right notch,283,294,upper right,309,192,lower right,271,390,left lobe,15,257
+A3,right notch,362,259,upper right,387,146,lower right,342,347,left lobe,82,211
+A4,right notch,317,244,upper right,331,124,lower right,306,327,left lobe,37,207
+A5,right notch,330,325,upper right,353,204,lower right,315,407,left lobe,53,279
+A6,right notch,348,308,upper right,352,181,lower right,339,386,left lobe,66,293
+B1,oval lumen,104,217,upper tip,67,130,right tip,317,392,curved lumen,161,305
+B2,oval lumen,75,250,upper tip,35,164,right tip,318,395,curved lumen,155,338
+B3,oval lumen,83,239,upper tip,36,160,right tip,341,360,curved lumen,181,324
+B4,oval lumen,127,231,upper tip,91,148,right tip,370,370,curved lumen,216,322
+B5,oval lumen,106,150,upper tip,84,63,right tip,325,334,curved lumen,183,267
+B6,oval lumen,96,206,upper tip,45,124,right tip,367,310,curved lumen,208,289
+C1,left tip,43,240,upper tip,258,104,right edge,301,252,lower tip,215,319
+C2,left tip,82,282,upper tip,319,154,right edge,360,301,lower tip,275,368
+C3,left tip,27,139,upper tip,282,47,right edge,300,203,lower tip,202,259
+C4,left tip,21,203,upper tip,265,82,right edge,302,230,lower tip,215,296
+C5,left tip,17,183,upper tip,257,59,right edge,298,201,lower tip,211,272
+C6,left tip,0,257,upper tip,224,104,right edge,280,237,lower tip,200,321
+D1,upper left,40,118,right notch,249,233,lower right,267,361,lower left,40,352
+D2,upper left,23,139,right notch,242,246,lower right,261,377,lower left,39,366
+D3,upper left,34,101,right notch,240,228,lower right,253,354,lower left,32,337
+D4,upper left,68,111,right notch,284,225,lower right,302,353,lower left,79,349
+D5,upper left,90,76,right notch,309,194,lower right,327,318,lower left,102,314
+D6,upper left,87,124,right notch,314,238,lower right,330,359,lower left,106,362
+E1,left notch,98,273,upper apex,124,16,oblique band,118,162,lower arc,282,429
+E2,left notch,105,292,upper apex,107,38,oblique band,113,185,lower arc,296,442
+E3,left notch,125,280,upper apex,156,44,oblique band,144,171,lower arc,312,441
+F1,upper right,402,133,lower right,393,371,pale patch,129,343,left elbow,18,151
+F2,upper right,414,129,lower right,395,369,pale patch,137,321,left elbow,30,134
+F3,upper right,390,150,lower right,369,397,pale patch,108,357,left elbow,1,165
+G1,fork,83,246,upper band,176,134,dark focus,227,147,right swirl,305,211
+G2,fork,108,228,upper band,192,112,dark focus,244,126,right swirl,321,192
+G3,fork,125,258,upper band,207,149,dark focus,259,163,right swirl,336,229
+H1,upper dot,202,108,curved band,251,233,right island,368,254,lower lobe,157,269
+H2,upper dot,206,126,curved band,251,252,right island,366,274,lower lobe,158,284
+H3,upper dot,191,112,curved band,243,232,right island,362,257,lower lobe,153,269

@@ -1,0 +1,42 @@
+{
+  "compass": {
+    "valid": 112,
+    "total": 112,
+    "within10": 46,
+    "reversed": 2,
+    "meanRmse": 929.0515830468152,
+    "donorMeanRmse": 995.4048599621408,
+    "donorMeanR": 0.12257099740655679,
+    "donorMeanMae": 0.6345108304343313
+  },
+  "footprintVotes": {
+    "valid": 112,
+    "total": 112,
+    "within10": 28,
+    "reversed": 59,
+    "meanRmse": 2677.1395845300895,
+    "donorMeanRmse": 2711.696087558571,
+    "donorMeanR": 0.029529795589549827,
+    "donorMeanMae": 0.6660278228675266
+  },
+  "shuffledVotes": {
+    "valid": 112,
+    "total": 112,
+    "within10": 19,
+    "reversed": 59,
+    "meanRmse": 2809.2719228084757,
+    "donorMeanRmse": 2752.007519453723,
+    "donorMeanR": 0.024935768136254723,
+    "donorMeanMae": 0.6699454960654563
+  },
+  "expressionVotes": {
+    "valid": 112,
+    "total": 112,
+    "within10": 107,
+    "reversed": 0,
+    "meanRmse": 287.7091745237652,
+    "donorMeanRmse": 285.22493137514215,
+    "donorMeanR": 0.21505141506697978,
+    "donorMeanMae": 0.6030893542789957
+  }
+}
