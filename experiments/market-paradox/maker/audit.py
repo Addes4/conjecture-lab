@@ -86,6 +86,7 @@ def check_prints(panels):
     equal(daily(observed), report["pnl30"]["mean"])
     equal(daily(captures), report["capture"]["mean"])
     random = {}
+    results = {}
     for name, masks in [("full", withheld), ("own", own_omitted)]:
         gains = []
         relative = []
@@ -94,12 +95,14 @@ def check_prints(panels):
             gains.append(gain)
             relative.append(gain + fmean(masks[day]) * fmean(values))
         equal(fmean(gains), report["models"][name]["versus_all"])
+        results[name] = gains
         random[name] = fmean(relative)
         equal(random[name], report["models"][name]["versus_random"])
     increment = random["full"] - random["own"]
     equal(increment, report["models"]["full"]["increment"])
+    direct = fmean(results["full"]) - fmean(results["own"])
     print(f"{offset:,} test prints; capture {daily(captures):.4f}c; 30s gross {daily(observed):.4f}c; "
-          f"increment over own-book screen {increment:+.4f}c.")
+          f"direct {direct:+.4f}c; random-adjusted {increment:+.4f}c.")
 
 
 def clock_observations(panels, strict):

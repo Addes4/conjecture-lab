@@ -55,6 +55,7 @@ def audit():
         if abs(100 * row["side"] * (row["price"] - row["mid"]) - row["capture"]) > 1e-9:
             raise ArithmeticError("Wrong side")
         row["saved"] = -row["pnl30"] * row["skip_full"]
+        row["direct"] = row["pnl30"] * (row["skip_own"] - row["skip_full"])
         row["increment"] = row["pnl30"] * (row["skip_own"] - row["skip_full"])
         groups[item["day"]].append(row)
     daily = []
@@ -74,6 +75,7 @@ def audit():
             "cap100": weighted(group, "pnl30", 100), "cap500": weighted(group, "pnl30", 500),
             "vol_saved": weighted(group, "saved"), "vol_full_vs_own": weighted(group, "increment"),
             "print_saved": fmean(row["saved"] for row in group),
+            "full_minus_own": fmean(row["direct"] for row in group),
         })
     scores = {key: summary([row[key] for row in daily]) for key in daily[0] if key not in ("n", "day")}
     report = json.loads((RESULTS / "markouts.json").read_text())["1"]
