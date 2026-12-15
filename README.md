@@ -10,6 +10,7 @@ The [overview](overview.pdf) introduces each research question. The [manuscript 
 
 - [Can aggregate GPU measurements distinguish training from inference?](CONTENTS.md#family-001) A change in the inference workload can mislead a detector.
 - [Can a market maker tell which trades to refuse?](CONTENTS.md#family-002) Related contracts helped forecast demand. The evidence for withdrawing a quote remained inconclusive.
+- [How much tissue fixes an orientation?](CONTENTS.md#family-003) Local molecular patterns helped align cropped sections. A 35% threshold for support on intact tissue missed all five errors above 10° in the diagonal crop test.
 
 The [experiments](experiments/) index connects each study to its data, analysis code and verification commands. The [Lean guide](lean/) explains how to check the scope of a formal proof.
 

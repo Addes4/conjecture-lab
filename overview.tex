@@ -97,4 +97,49 @@ order would have executed. The archive leaves queue position uncertain.
 \href{https://github.com/Addes4/sidep/blob/main/preprints/Which-side-gets-hit-December-15-2026/paper.pdf}{Manuscript}
 \quad$\cdot$\quad
 \href{https://github.com/Addes4/sidep/tree/main/experiments/market-paradox/maker}{Data and replication}
+\newpage
+\section*{003. Orientation of incomplete tissue sections}
+\textit{Spatial statistics, computational imaging}
+
+\subsection*{How much tissue fixes an orientation?}
+A section of tissue can be turned almost upside down and still match
+the outline of a neighboring section. A local pattern of gene expression
+can help distinguish those orientations. How much of that pattern
+would have to disappear for the other orientation to win?
+
+\subsection*{Removing evidence from a fixed comparison}
+Imagine assigning each region a weight and recording how strongly it
+favors the fitted orientation over one rival. To erase the smallest
+total weight, remove the strongest support per unit of weight first.
+Part of the last region can suffice. The paper proves this rule and
+gives a lower bound that matches the cost of the removal.
+
+For 48 pairs of sections from eight tumors, the authors tested 2,997
+alternative rotations and translations per pair. The median weight
+needed for a rival to tie or win was 49.1\% using molecular patterns
+and 5.0\% using shape. Both comparisons started from a pose chosen
+using molecular evidence, which favors the molecular score.
+
+The proof assumes that each region retains its original contribution
+per unit of weight and that the list of competitors stays fixed.
+
+\subsection*{Fitting again after a cut}
+Removing tissue can change the regions and their contributions.
+The authors simulated a 35\% cut in four directions on each of 28
+neighboring pairs. They rebuilt the regions and estimated the
+orientation again. Local molecular votes came within $10^\circ$ of
+the visual reference in 107 of 112 trials. A method based on molecular
+centers did so in 46.
+
+All five errors above $10^\circ$ occurred in pairs where the fixed
+comparison required removing more than 35\% of the weight. A rule
+that accepted every such fit would have missed all five errors.
+The trials reuse eight tumors, and the reference points were estimated
+visually by an AI assistant without independent adjudication.
+
+\href{https://github.com/Addes4/sidep/blob/main/preprints/How-much-tissue-fixes-an-orientation-December-15-2026/paper.pdf}{Manuscript}
+\quad$\cdot$\quad
+\href{https://github.com/Addes4/sidep/tree/main/experiments/tissue-atlas/orientation}{Calculations and checks}
+\quad$\cdot$\quad
+\href{https://github.com/Addes4/sidep/blob/main/experiments/tissue-atlas/research/REPORT.md}{Experimental study}
 \end{document}

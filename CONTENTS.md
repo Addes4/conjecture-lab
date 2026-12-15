@@ -43,3 +43,21 @@ The economic result was inconclusive. Across 3,034 observed transactions, the mo
 **Evidence.** We refitted the models using the released observations and recalculated the economic comparison. The directional test was exploratory. The 30 test dates do not reveal an individual order’s place in the queue or its realized profit.
 
 [Source and citation](preprints/Which-side-gets-hit-December-15-2026/) · [Data and replication](experiments/market-paradox/maker/) · [Check the saved results](experiments/market-paradox/maker/audit.py)
+
+<a id="family-003"></a>
+
+## 003. Orientation of incomplete tissue sections
+
+*Spatial statistics · Computational imaging*
+
+Two tissue sections can overlap closely even when one is upside down. How much evidence supports a proposed alignment, and does it survive a cut?
+
+### [How much tissue fixes an orientation?](preprints/How-much-tissue-fixes-an-orientation-December-15-2026/paper.pdf)
+
+The paper computes the smallest fraction of regional weight that must be removed for a competing orientation to tie or beat a fitted one. Across 48 pairs, the median was **49.1% for molecular patterns and 5.0% for shape**. Both scores were evaluated at the molecular fit, a choice that favors the molecular score.
+
+When the authors simulated diagonal cuts and fitted the sections again, local molecular votes came within 10° of the visual reference in **107 of 112 trials**, compared with 46 for a method based on molecular centers. All five larger errors occurred despite intact deletion radii above 35%.
+
+**Evidence.** We checked the proof for fixed regional scores and a finite set of competitors, reproduced both grids and recalculated the refit analysis. Cropping changes the regions themselves. The 112 trials reuse eight tumors and rely on visually estimated reference points.
+
+[Source and citation](preprints/How-much-tissue-fixes-an-orientation-December-15-2026/) · [Deletion calculations and checks](experiments/tissue-atlas/orientation/) · [Data and replication](experiments/tissue-atlas/research/REPORT.md)

@@ -1,6 +1,6 @@
 # [How much tissue fixes an orientation?](paper.pdf)
 
-**Proposed question:** How much evidence fixes a tissue section's orientation when a slide is incomplete?
+**Family:** [003. Orientation of incomplete tissue sections](../../CONTENTS.md#family-003)
 
 **Date:** December 15, 2026
 
@@ -14,7 +14,7 @@ The median molecular deletion radius was 0.491 versus 0.050 for shape at the sam
 
 A human specified the registration problem and research direction. An AI coding assistant designed and implemented the analyses, visually estimated the four H&E fiducials per plane from resized images, and wrote the manuscript. Those marks were not adjudicated by human readers. The public source studies supplied the measurements and original regional annotations. The orientation-limited control and radius-versus-refit comparison were added after observing failures.
 
-The editor independently reproduced both grids and witness files and checked the LP comparisons and the 107/112 versus 46/112 counts on the earlier package. That check does not cover subsequent manuscript revisions or the refit audit. An independent agent identified a small-gap counterexample to the first numerical implementation: with masses `(0.5, 0.5)` and gaps `(0.01, 1e-14)`, it erased 0.5 rather than 1. The revised solver counts the weakest retained contributions against the available negative score, with explicit handling of one-sided gaps. Recomputing both grids changed none of the 192 radii by more than `7e-16`. The proposition is a paper proof using fractional knapsack and weak duality; no formal proof assistant was used. The empirical results are not a claim of clinical validity or priority for kernel registration.
+An independent agent identified a small-gap counterexample to the first numerical implementation: with masses `(0.5, 0.5)` and gaps `(0.01, 1e-14)`, it erased 0.5 rather than 1. The revised solver counts the weakest retained contributions against the available negative score, with explicit handling of one-sided gaps. Recomputing both grids changed none of the 192 radii by more than `7e-16`. The proposition is a paper proof using fractional knapsack and weak duality; no formal proof assistant was used. The empirical results are not a claim of clinical validity or priority for kernel registration.
 
 Fast offline check from the root: `python3 -B experiments/tissue-atlas/orientation/build/check_results.py`. For the independent LP comparison use `uv run --no-project --with numpy --with scipy python -B experiments/tissue-atlas/orientation/build/verify.py`. The first command checks saved results, not score generation; the second checks the solver, not the scientific validity of the landmarks. Full commands and tested tolerances follow below.
 
@@ -49,7 +49,7 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=.build-orientation 
 
 `certify.py` obtains regional features from the released registration code. It calculates the minimum fractional deletion by sorting and checks primal and dual values for every rival. `verify.py` compares 200 randomized seven-rival instances with 1,400 independent HiGHS linear programs and checks that enlarging the competitor set cannot increase a certificate. The manuscript's tables and figure describe the frozen release. The [full reproduction instructions](../../experiments/tissue-atlas/research/REPORT.md#reproduction) cover the separate refitting and cross-tissue experiments.
 
-**Verification record.** The offline check, both generation commands, the LP comparison, the refit audit and the PDF build passed locally. Tested with Node 26, Python 3.13, NumPy 2.5.5, SciPy 1.18.1 and TeX Live 2026. The dense and coarse sweeps use 2,997 and 475 rivals per pair. Witness feasibility and duality are checked at absolute tolerance `1e-10`; the independent randomized LP check uses `1e-8`. Fifteen scale and tie checks passed. The largest saved duality discrepancy was below `1e-15`. These are floating-point checks, not validated interval arithmetic. The initial repository catalogue check reports an unmatched paper pending editorial indexing.
+**Verification record.** The offline check, both generation commands, the LP comparison, the refit audit and the PDF build passed locally. Tested with Node 26, Python 3.13, NumPy 2.5.5, SciPy 1.18.1 and TeX Live 2026. The dense and coarse sweeps use 2,997 and 475 rivals per pair. Witness feasibility and duality are checked at absolute tolerance `1e-10`; the independent randomized LP check uses `1e-8`. Fifteen scale and tie checks passed. The largest saved duality discrepancy was below `1e-15`. These are floating-point checks, not validated interval arithmetic. The editor reproduced both grids, both witness files and the refit audit from the revised implementation, repeated the LP and small-gap checks, and rebuilt the seven-page paper. The review used the archived observations and did not independently adjudicate the visual reference points.
 
 ## Citation
 

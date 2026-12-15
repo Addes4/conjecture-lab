@@ -4,6 +4,10 @@
 
 **New result family**
 
+[003. Orientation of incomplete tissue sections](CONTENTS.md#family-003). [How much tissue fixes an orientation?](preprints/How-much-tissue-fixes-an-orientation-December-15-2026/paper.pdf) compares the evidence for a fixed alignment with the outcome of fitting again after a simulated cut.
+
+**New result family**
+
 [002. Demand and adverse selection in prediction markets](CONTENTS.md#family-002). [Which side gets hit, and does it cost the maker?](preprints/Which-side-gets-hit-December-15-2026/paper.pdf) separates a forecast of demand from a test of the value of withdrawing a quote.
 
 **Replication materials**
