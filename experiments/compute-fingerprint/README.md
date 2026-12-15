@@ -6,37 +6,13 @@ signatures gave 87.6% balanced accuracy. Applying the same meter to the combined
 waveform gave 60.6%. A second recording campaign reversed the direction of
 the bias. A matched reference helped, but only while it stayed representative.
 
-- Open **[Compute-Fingerprint.html](Compute-Fingerprint.html)** in a modern
-  browser. It works offline, with the measurements and scores embedded. Try
-  **Research → Shared meter** and **Research → Reference test**. Switch the
-  sensor gain to −10% to see the false alarms.
-- Read the **[illustrated report](../preprints/What-survives-aggregation-December-15-2026/paper.pdf)**,
-  the [mathematical companion](../preprints/What-separate-meters-cannot-recover-December-15-2026/paper.pdf) and the
-  **[research replication guide](research/README.md)** for assumptions, code,
-  provenance and limits. The shared-current panels combine measured traces
-  digitally. The separate **Four GPUs** tab shows 192 real concurrent trials
-  on L4 and H100 allocations.
-- The Python runner below generates new labeled studies; its dashboard
-  includes the original feasibility pilots and the separate research views.
+The [empirical study](../../preprints/What-survives-aggregation-December-15-2026/) tests workload detection. The [mathematical note](../../preprints/What-separate-meters-cannot-recover-December-15-2026/) establishes bounds for quadratic meters.
 
-To serve locally without installing PyTorch or downloading any weights:
+## Reproduce the results
 
-```sh
-cd compute-fingerprint
-uv run --no-project --with numpy python dashboard.py
-```
+From the repository root, run `python3 experiments/compute-fingerprint/check_spread.py` to recount the 48 paired contrasts using only Python’s standard library. The [replication guide](research/README.md) explains how to regenerate the full set of analyses offline. The pilot data below are separate from the validation experiments.
 
-Open <http://127.0.0.1:8765>. The server binds to loopback and serves only its
-dashboard and the selected studies. The hardware selector switches studies.
-Change either run, sensor, domain or interval in **Explorer**. Switch the evidence
-panel between A and B, then play or scrub through the readings. The decision
-describes the selected prefix, so later observations can reverse it. **Benchmark**
-also evaluates a stopping rule that locks in the first eligible crossing. Export
-the raw capture or the complete evaluation as JSON from the header.
-Regenerate the self-contained file with
-`uv run --no-project --with numpy python dashboard.py --export Compute-Fingerprint.html`.
-The Research tab always describes the bundled fixed studies; switching the
-Explorer study does not rerun those experiments.
+Run the remaining commands from `experiments/compute-fingerprint/`.
 
 ## What happened in the two pilots?
 
@@ -79,13 +55,12 @@ pilot had a deviation above 25 ms.
 ## Collect a study
 
 Use Python 3.12 and [uv](https://docs.astral.sh/uv/). The capture tools need
-PyTorch and psutil; analysis and the dashboard need only NumPy.
+PyTorch and psutil. Pilot analysis requires only NumPy.
 
 ```sh
 uv sync
 uv run python capture.py runs/cpu.jsonl --interval 100 --samples 112 --repeats 2
 uv run python analysis.py runs/cpu.jsonl --output runs/cpu-report.json
-uv run python dashboard.py runs/cpu.jsonl --port 8765
 uv run python -m unittest -v
 ```
 
@@ -93,7 +68,7 @@ On a CUDA host with a compatible PyTorch build and NVML:
 
 ```sh
 uv run --extra cuda python capture.py runs/gpu.jsonl --device cuda --batch 2048 --interval 100 --samples 112 --repeats 2
-uv run python dashboard.py runs/gpu.jsonl runs/cpu.jsonl
+uv run python analysis.py runs/gpu.jsonl --output runs/gpu-report.json
 ```
 
 For a remote L4, `modal run modal_pilot.py --output runs/l4.jsonl` uses an
@@ -156,9 +131,7 @@ reference: fit only on other seeds within that family, excluding all controls.
 
 For each study, repeat this analysis on disjoint averages of 1, 2, 4 and 8
 native readings. This models temporal integration, not independent captures.
-The dashboard plots nominal timestamps and mean-centered, Hann-windowed
-one-sided Fourier amplitudes with DC omitted. Inspect recorded timestamps in
-the JSONL to assess jitter.
+Inspect the timestamps in each JSONL file to assess jitter.
 
 * **AR(1):** independent Gaussian channels conditioned on their previous
   observations. The first sample uses the fitted marginal. Fitting never

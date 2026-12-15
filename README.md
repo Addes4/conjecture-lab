@@ -10,6 +10,8 @@ The [overview](overview.pdf) introduces each research question. The [manuscript 
 
 Start with [what aggregate GPU measurements reveal about training](CONTENTS.md#family-001). One paper tests a detector against an inference workload that can fool it. Its companion asks what information is lost when measurements are combined.
 
+The [experiments](experiments/) index connects each study to its data, analysis code and verification commands. The [Lean guide](lean/) explains how to check the scope of a formal proof.
+
 ## Checking a result
 
 An entry describes what was checked and what remains uncertain. A calculation repeated on saved data checks that calculation. Independent replication needs fresh evidence. A formal proof covers the statements named in the verification record, which may cover only part of a paper.
