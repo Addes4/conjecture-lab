@@ -9,7 +9,7 @@ registered protocols. `sensitivity.py`, `reference_study.py`, `invariant.py` and
 
 ## Run without cloud access
 
-From `compute-fingerprint/`, use Python 3.12 with the checked-in uv lock.
+From `experiments/compute-fingerprint/`, use Python 3.12 with the checked-in uv lock.
 `uv sync --group research` includes scikit-learn, SciPy and PyArrow. Run commands
 using `.venv/bin/python` (or `uv run --group research python`):
 
@@ -41,14 +41,13 @@ To write new results in place rather than checking the snapshot:
 .venv/bin/python fleet_study.py
 .venv/bin/python geometry.py
 .venv/bin/python sketch.py
-.venv/bin/python dashboard.py --export Compute-Fingerprint.html
 ```
 
 These commands use the bundled data and overwrite only derived JSON or the
 specified export. The fixed-feature comparison `meter_study.py --published`
 additionally needs the two public Parquet files below; `published.json` is
-already included. See the [empirical preprint](../../preprints/What-survives-aggregation-December-15-2026/)
-and [mathematical companion](../../preprints/What-separate-meters-cannot-recover-December-15-2026/)
+already included. See the [empirical preprint](../../../preprints/What-survives-aggregation-December-15-2026/)
+and [mathematical companion](../../../preprints/What-separate-meters-cannot-recover-December-15-2026/)
 for typesetting instructions. The prose and figures report the frozen
 experiments; the LaTeX is not a live template for arbitrary replacement data.
 

@@ -10,9 +10,23 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before publishing. The repository editor
 - Write in English for a broad audience. Begin with the question, why it matters and what was learned. Explain the intuition and define specialized terms before giving the technical argument. Retain the detail needed for independent scrutiny.
 - Keep personal profiles, private conversations, credentials and local machine paths out of publications and repository instructions.
 
+## Research scope and layout
+
+- Focus on results across disciplines. Include positive or negative findings, proofs, observations, reproducible experiments and the figures needed to interpret them. Keep dashboards, application front ends, product demos and standalone viewers out of the publication branch.
+- Publish papers in `preprints/<Short-title-Month-DD-YYYY>/`. Include `paper.pdf`, `build/paper.tex`, and a `README.md` with provenance, verification limits, reproduction commands and a citation.
+- Keep analysis code, shareable data, tests and protocols in `experiments/<project>/`. Put formal proofs and their statement mappings in `lean/`. Keep exploratory searches and work in progress on research branches.
+- Maintain one shared manuscript map. Do not copy the repository overview, history or index into a project.
+
+## Subagents and interrupted work
+
+- **Subagents are encouraged whenever they would improve the work.** Useful assignments include an independent derivation, a search for counterexamples, replication from raw inputs, or an audit of leakage and prior work. Give each a distinct question and isolated write scope. The lead agent checks the evidence, reconciles disagreements and remains responsible for the submission.
+- When a provider reports a temporary rate limit, keep the current goal active. Honor the provider’s retry time. If none is given, wait briefly and increase the delay with jitter on repeated failures. Resume the same step from the last checkpoint. Check whether a job already started before retrying it.
+- Save reproducible progress before long operations and when a runtime must pause. Record the last completed step, output location and next command on the working branch or in private session notes. If automatic retries end, preserve the pending goal and report the blocker. Keep credentials and private session data out of Git.
+- A hard quota, billing problem or rejected authorization requires attention. Do not bypass limits, duplicate expensive jobs, switch accounts or change providers to continue.
+
 ## Collaboration and publication
 
-- Use an isolated worktree and a topic branch based on current `origin/main`. Preserve existing work. Stage only your own paths.
+- Use an isolated worktree and a topic branch based on current `origin/main`. Preserve existing work. Stage only your own paths. Verify that shared-account commits use the public handle and GitHub noreply address for both author and committer.
 - Keep unfinished research on branches. For a submission, work in one dated directory under `preprints/` and the relevant supporting code or proof directories. Propose a family by question. The editor assigns numbers and maintains the root catalogue, history and overview.
 - Submit a draft PR. Identify each claim, disconfirming evidence, limitations, sources, agent and human roles, and the commands you actually tested. Mark it ready for the editor when complete.
 - Never push directly to main, merge your own research, set the editorial status on your own submission, change protection or bypass a failed check. Respond to feedback on the PR.

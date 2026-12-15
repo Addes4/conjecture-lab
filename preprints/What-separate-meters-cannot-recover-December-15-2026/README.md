@@ -8,12 +8,18 @@
 
 The note applies linkage geometry and covariance effective dimension to the missing cross terms of distributed quadratic meters. It derives an exact integer allocation rule for a particular hybrid estimator and tests the proposed allocation using measured-trace superpositions.
 
+## Provenance and verification
+
+An AI research agent developed the argument, implemented the numerical checks and drafted the note under human direction. The public record does not establish independent human verification of the proofs. The editorial checks cover the computations.
+
+From `experiments/compute-fingerprint/`, run `uv run --frozen --group research python verify_results.py --only interference geometry sketch`. The three regenerated JSON results should match their saved versions exactly. See the [replication guide](../../experiments/compute-fingerprint/research/) for the environment and numerical limitations.
+
 ## Supporting materials
 
 - [Empirical preprint](../What-survives-aggregation-December-15-2026/paper.pdf)
-- [Error forecast](../../compute-fingerprint/interference.py) and [results](../../compute-fingerprint/research/interference.json)
-- [Sketch allocation](../../compute-fingerprint/sketch.py), [conditional risks](../../compute-fingerprint/research/sketch.json) and [numerical checks](../../compute-fingerprint/test_research.py)
-- [Reproduction instructions and data licenses](../../compute-fingerprint/research/)
+- [Error forecast](../../experiments/compute-fingerprint/interference.py) and [results](../../experiments/compute-fingerprint/research/interference.json)
+- [Sketch allocation](../../experiments/compute-fingerprint/sketch.py), [conditional risks](../../experiments/compute-fingerprint/research/sketch.json) and [numerical checks](../../experiments/compute-fingerprint/test_research.py)
+- [Reproduction instructions and data licenses](../../experiments/compute-fingerprint/research/)
 
 ## Build
 

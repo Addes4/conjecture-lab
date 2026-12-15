@@ -16,7 +16,7 @@ Changing the inference batch size on one of four GPUs produced more variation in
 
 **Evidence.** We recalculated this comparison from saved counter readings. The comparisons share two hardware allocations. A separate simulation using current traces found that combining meter outputs could bias classification in either direction across recording campaigns. Neither experiment measured an entire facility.
 
-[Source and citation](preprints/What-survives-aggregation-December-15-2026/) · [Recheck the comparison](compute-fingerprint/check_spread.py) · [Data and replication](compute-fingerprint/research/) · [Offline dashboard](compute-fingerprint/Compute-Fingerprint.html)
+[Source and citation](preprints/What-survives-aggregation-December-15-2026/) · [Recheck the comparison](experiments/compute-fingerprint/check_spread.py) · [Data and replication](experiments/compute-fingerprint/research/)
 
 ### [What separate meters cannot recover](preprints/What-separate-meters-cannot-recover-December-15-2026/paper.pdf)
 
@@ -24,4 +24,4 @@ Two signals of equal energy can reinforce or cancel each other. Separate energy 
 
 **Evidence.** A written mathematical argument with numerical checks. The bounds concern measurement error. Classifier accuracy is a separate empirical question. The paper has no formal proof verification.
 
-[Source and citation](preprints/What-separate-meters-cannot-recover-December-15-2026/) · [Scaling experiment](compute-fingerprint/interference.py) · [Results](compute-fingerprint/research/interference.json) · [Numerical checks](compute-fingerprint/test_research.py)
+[Source and citation](preprints/What-separate-meters-cannot-recover-December-15-2026/) · [Scaling experiment](experiments/compute-fingerprint/interference.py) · [Results](experiments/compute-fingerprint/research/interference.json) · [Numerical checks](experiments/compute-fingerprint/test_research.py)

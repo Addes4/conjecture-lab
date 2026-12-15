@@ -14,4 +14,6 @@ jobs:
           persist-credentials: false
       - run: python3 .github/scripts/check_catalogue.py
       - run: python3 -m unittest discover -s .github/scripts
-      - run: python3 compute-fingerprint/check_spread.py
+      - run: python3 experiments/compute-fingerprint/check_spread.py
+      - run: node --test .github/scripts/test_retry.mjs
+      - run: node --test experiments/tissue-atlas/atlas.test.mjs experiments/tissue-atlas/research/research.test.mjs
