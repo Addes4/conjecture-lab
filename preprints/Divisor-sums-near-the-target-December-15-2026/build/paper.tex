@@ -1,0 +1,482 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs,geometry,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,65,94}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\geometry{margin=27mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\smallp}{P^-}
+\title{How close can a sum of distinct divisors get?\\[4pt]
+  \large An odd abundant counterexample and a uniform count near the target}
+\author{Conjecture Lab}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The proper divisors of an abundant number add up to more than the
+number itself. Can some of them add up to one less? Even among odd
+abundant numbers the answer can be no: $1{,}824{,}795$ represents itself
+but misses all ten integers immediately below it. We then let the target
+vary. For $1\le H\le X$, the number of $n\le X$ for which some $n-h$,
+$1\le h\le H$, is a sum of distinct divisors of $n$ has order
+$X/\log(2X/H)$, even under the restriction to odd abundant $n$.
+The upper bound comes from a large gap between multiples of a divisor
+and the total contribution of all other divisors. On the positive side
+of the target the same gap instead yields a product formula for
+representation counts. Lean checks the counterexample and finite
+separation statements. The estimates are informal arguments.
+\end{abstract}
+
+\section{One integer, two different answers}
+
+Let $\Div(n)$ be the set of positive divisors of $n$. Put
+$\sigma(n)=\sum_{d\mid n}d$. We call $n$ abundant if $\sigma(n)>2n$
+and semiperfect if some subset of its proper divisors sums to $n$.
+Every representation in this paper uses distinct divisors. The empty
+set represents zero.
+
+Robert Israel asked in 2016 whether David Eppstein's OEIS sequence
+A125225, the integers $n$ for which $n-1$ is representable from
+$\Div(n)$, contains every odd abundant number \cite{oeis}. The related
+question of an odd \emph{weird} number concerns failure at $n$ itself,
+not at $n-1$. The following distinction is strict.
+
+\begin{theorem}\label{thm:example}
+For every prime $p>1921$, the integer $n=945p$ is odd and abundant,
+and its largest attainable divisor sum strictly below $n$ equals
+$n-(p-1920)$. It is semiperfect. In particular for $p=1931$ it represents
+$1{,}824{,}795$ but not $1{,}824{,}794$. Its closest smaller sum is
+$1{,}824{,}784$.
+\end{theorem}
+
+\begin{proof}
+We have $945=3^3\cdot5\cdot7$ and
+$\sigma(945)=40\cdot6\cdot8=1920>2\cdot945$. Therefore
+$\sigma(945p)=1920(p+1)>2n$. Every divisor not divisible by $p$ divides
+$945$, so all such divisors together contribute at most $1920$.
+For $1\le h<p-1920$, the residue of $n-h$ modulo $p$ is $p-h>1920$.
+Hence no such target is attainable.
+
+The proper divisors of $945$ have sum $975$. Omit $1,3,5,7,15$ to
+obtain $944$. Multiplying those retained divisors by $p$ and adjoining
+\emph{all} divisors of $945$ gives $944p+1920=n-(p-1920)$.
+Instead omit just $3,27$ from the proper divisors of $945$, and multiply
+the retained divisors by $p$. This gives a proper representation of $n$.
+\end{proof}
+
+The prime-factor obstruction is related to JoshuaZ's example $945\cdot3847$
+and Eduardo Rodr\'iguez Golvano's explanation for the different target
+$(n+1)/2$ \cite{half}. For $n-1$, the general divisibility observation
+also follows from He's argument \cite[Eq.~(1)]{he}. We do not claim the
+method as new. Two finite searches, described in Section~\ref{sec:checks},
+identify $945\cdot1931$ as the first failure among the odd abundant
+numbers. The disproof does not depend on minimality.
+
+\section{From one shift to a whole interval}
+
+For $1\le H\le X$ define $N(X,H)$ to count the positive integers $n\le X$
+such that
+\[
+   n-h=\sum_{d\in S}d,\qquad S\subseteq\Div(n),\quad
+                         1\le h\le \min(H,n)
+\]
+for at least one integer $h$. Write $N_{\rm odd}(X,H)$ for the same count
+restricted to odd abundant integers. Let $B(X,H)$ denote the more permissive
+count requiring only
+\begin{equation}\label{eq:mod}
+       n\ \bigm|\ h+\sum_{d\in S}d,\qquad 1\le h\le H .
+\end{equation}
+All logarithms are natural. We use $\asymp$ for two-sided bounds up to
+positive absolute constant factors.
+
+\begin{theorem}\label{thm:window}
+Uniformly for all sufficiently large $X$ and $1\le H\le X$,
+\[
+  N_{\rm odd}(X,H)\ \asymp\ N(X,H)\ \asymp\
+  B(X,H)\ \asymp\ \frac{X}{\log(2X/H)}.
+\]
+\end{theorem}
+
+Thus $N(X,1)\asymp X/\log X$. More generally for \emph{any}
+$H=o(X)$, almost every $n\le X$ misses all the targets $n-1,\ldots,
+n-\lfloor H\rfloor$. An upper bound for each shift separately followed
+by a union bound would not show this.
+
+\paragraph{Prior work.}
+Benkoski and Erd\H{o}s \cite[p.~622]{be} stated without proof that for each
+fixed positive shift $h$, representability of $n-h$ has density zero and
+proper representability of $n+h$ has positive density. Melfi \cite{mo}
+recently asked the density question at $h=1$. He \cite{he} gives a
+quantitative proof, bounding the count for any one positive shift
+$h\le X^A$ by
+$O_A(X(\log X)^{-\delta}(\log\log X)^\gamma)$, where
+$\gamma=-\log\log 2/\log 2$ and $\delta=1+\gamma-1/\log 2$.
+Our question concerns the order of the \emph{union}, with sharper
+conclusions for small shifts. We do not claim the fixed-shift density
+statement as new.
+
+The right way to exploit the congruence is to take an entire tail of
+prime powers as the modulus. If the modulus is too large to be reached by
+the remaining divisors, it excludes the whole interval of deficits at once.
+Integers for which no such separation is possible must have a large divisor
+whose prime factors never grow too fast. We first quantify this last fact.
+
+\section{Counting large dense divisors}
+
+Write $\smallp(m)$ for the least prime factor of $m$, with $\smallp(1)=\infty$.
+For $t\ge2$, an integer $m=p_1^{a_1}\cdots p_k^{a_k}$ with increasing primes
+is $t$-dense if
+\[
+      p_j\le t\prod_{i<j}p_i^{a_i}\qquad(1\le j\le k).
+\]
+This includes $1$. Let $D(Z,t)$ count such integers through $Z$.
+The uniform estimate of Saias \cite[Theorem 1]{saias}, as recorded in
+\cite[Eq.~(2)]{dense}, gives
+\begin{equation}\label{eq:saias}
+       D(Z,t)\ll \frac{Z\log t}{\log(Zt)}
+       \qquad (Z\ge1,\ t\ge2).
+\end{equation}
+Also put $\Phi(Z,y)=\#\{m\le Z:\smallp(m)>y\}$. We use
+\cite[Lemma 2(iv)]{component}:
+\begin{equation}\label{eq:rough}
+       \Phi(Z,y)-1\ll Z/\log y\qquad(Z\ge1,\ y\ge2).
+\end{equation}
+
+\begin{lemma}\label{lem:prefix}
+For $Z,R\ge1$ and $t\ge2$, the number of $m\le Z$ with a $t$-dense divisor
+$d$ satisfying $m/d\le R$ is
+\[
+     \ll\frac{Z\log t}{\log(t\max(1,Z/R))}.
+\]
+\end{lemma}
+\begin{proof}
+Let $w$ be the longest initial product of complete prime powers of $m$
+satisfying the defining inequalities. Every $t$-dense divisor divides $w$:
+its first prime outside $w$ would exceed $tw$, whereas the preceding
+product in that divisor is at most $w$. In particular $m/w\le R$ and
+$\smallp(m/w)>tw$.
+
+The estimate is trivial if $Z\le R$. Otherwise put $Y=Z/R$.
+Prefixes $w\le Y$ give at most $R D(Y,t)$ integers. For $w>Y$, the
+complementary factor one gives at most $D(Z,t)$ possibilities; the others
+contribute at most a constant times
+\[
+ Z\sum_{\substack{w>Y\\ w\ t\text{-dense}}}\frac{1}{w\log(tw)}
+   \ll Z\log t\int_Y^\infty\frac{du}{u\log^2(tu)}
+   =\frac{Z\log t}{\log(tY)} .
+\]
+The first bound uses \eqref{eq:rough}; the second follows by partial
+summation using \eqref{eq:saias}. The same final bound covers the first
+two contributions.
+\end{proof}
+
+\section{A separating modulus and the upper bound}
+
+Split $n=uv$ at any boundary between its complete prime powers in
+increasing prime order, including the empty prefix $u=1$. Thus
+$\gcd(u,v)=1$. Every divisor divisible by $v$ is exactly $v$ times a
+divisor of $u$. The other divisors have total
+\[
+   T(u,v)=\sigma(u)(\sigma(v)-v).
+\]
+Call the split separating if $v>H+T(u,v)$, and let $E(X,H)$ count
+$n\le X$ with no separating split. Reducing \eqref{eq:mod} modulo $v$
+shows that $v$ must divide a strictly positive integer at most $H+T(u,v)$.
+Consequently $B(X,H)\le E(X,H)$.
+
+\begin{lemma}\label{lem:sep}
+For $1\le H\le X$,
+$E(X,H)\ll X/\log(2X/H)$.
+\end{lemma}
+\begin{proof}
+First isolate the cost of clusters of prime divisors. For each $n$ choose
+$q=1$ if every dyadic interval $[2^j,2^{j+1})$ contains at most two
+distinct primes dividing $n$. Otherwise in the highest interval containing
+at least three, let $q$ be the product of the three smallest such primes.
+In either case $q\mid n$. The set $\mathcal Q$ of all possible $q$ satisfies
+\begin{equation}\label{eq:triple}
+ \sum_{q\in\mathcal Q}\frac{\log(2q)}q
+ \ll 1+\sum_{j\ge1}(j+1)
+    \left(\sum_{2^j\le p<2^{j+1}}\frac1p\right)^3<\infty .
+\end{equation}
+Indeed the inner sum is $O(1/j)$ by the elementary Chebyshev prime-counting
+bound. Using triples rather than pairs is what makes this series converge.
+
+There are at most two distinct prime divisors of $n$ per dyadic interval
+above $q$. Hence for $p>q$,
+\[
+ \sum_{\substack{\ell\mid n,\ \ell\ {\rm prime}\\\ell\ge p}}\frac1\ell
+       \le \frac8p,\qquad \frac{\sigma(n)}n\ll q .
+\]
+For the second inequality bound the Euler factors up to $q$ by the
+telescoping product $\prod_{j=2}^{q}j/(j-1)=q$. Above $q$ their product
+is bounded using the reciprocal sum.
+
+Now take an integer counted by $E(X,H)$. At any split with $v>2H$ put
+$p=\smallp(v)$. If $p>q$ we have
+\[
+ \frac12<\frac{T(u,v)}v
+  =u\,\frac{\sigma(n)}n\left(1-\frac{v}{\sigma(v)}\right)
+  \le u\,\frac{\sigma(n)}n
+       \sum_{\substack{\ell\mid v\\ \ell\ {\rm prime}}}\frac1\ell
+  \ll\frac{uq}{p}.
+\]
+Here $1-v/\sigma(v)\le1-\prod_{\ell\mid v,\ \ell\ {\rm prime}}(1-1/\ell)$.
+Thus $p\le Cqu$ for an absolute $C\ge4$, also trivially if $p\le q$.
+Starting from $u=1$ and adjoining complete prime powers until $v\le2H$
+gives a $Cq$-dense prefix $u$ with complementary factor at most $2H$.
+
+After removing $q$, the number $n/q$ has a $Cq^2$-dense divisor
+$u/\gcd(u,q)$: each preceding product at a surviving prime has decreased
+by a factor of at most $q$. The complementary factor is $v/\gcd(v,q)\le2H$.
+Apply Lemma~\ref{lem:prefix} with $Z=X/q$, $t=Cq^2$, $R=2H$.
+Since $Cq^2\max(1,X/(2qH))\ge2X/H$, the count for this $q$ is at most
+a constant times
+\[
+              \frac{X}{\log(2X/H)}\frac{\log(2q)}{q}.
+\]
+Now sum \eqref{eq:triple}. This argument counts a superset of the exceptional
+integers and does not assume that prefix conditions suffice for representation.
+\end{proof}
+
+\section{Sharpness even among odd abundant integers}
+
+We construct many examples with almost every divisor sum attainable.
+The seed $945$ belongs to Stewart's odd almost-practical class \cite{stewart,seed}.
+Its subset sums contain $[3,1917]$ as well as $0,1,1919,1920$.
+Here and below intervals of sums contain integers. For a direct check,
+$1,3,5,7$ cover $[3,13]$ and sum to $16$. When the current total is $S$
+and $[3,S-3]$ is covered, adding one new summand $d\le S-5$ extends
+coverage to $[3,S+d-3]$. The remaining divisors
+\[
+   9,15,21,27,35,45,63,105,135,189,315,945
+\]
+all pass this test in order.
+
+Suppose that $u$ has this central coverage, $S=\sigma(u)$, and $p\nmid u$
+is a prime with $2p\le S-5$. The same coverage holds for $up^a$ for
+every $a\ge1$. Indeed at step $j$, add $p^j\Div(u)$ to the earlier
+layers. The available translates are $p^j$ times the subset sums for $u$;
+successive translation distances are at most $2p^j$, since $0,1,S-1,S$
+are also attainable. The old central interval has integer length
+$S(1+\cdots+p^{j-1})-5\ge2p^j$, so its translates touch or overlap.
+
+Let $\mathcal D$ be the 11-dense integers with least prime greater than
+seven, including one. Theorem 8, equations (13) and (19) of \cite{sz}
+give, since $(7,11]$ contains a prime,
+\begin{equation}\label{eq:dense}
+ \#\{m\le Z:m\in\mathcal D\}\sim c_{11,7}\frac Z{\log Z},\qquad c_{11,7}>0 .
+\end{equation}
+Every $a=945m$ for $m\in\mathcal D$ is odd, abundant and has central
+coverage. To see this, at an earlier prefix $m_0$ of $m$, the next prime
+satisfies $p\le11m_0$, while $\sigma(945m_0)\ge1920m_0$.
+In particular $a-1$ and $a+2$ are both attainable. The representation
+of $a+2$ must be proper because $2$ cannot be represented using distinct
+divisors of an odd number.
+
+\begin{lemma}\label{lem:lower}
+For large $X$ and $1\le H\le X$, there are
+$\gg X/\log(2X/H)$ distinct odd abundant $n=ar\le X$ with
+$a=945m$, $m\in\mathcal D$, $r\le H$, $\gcd(a,r)=1$, and
+\begin{equation}\label{eq:smallrest}
+        \sigma(a)(\sigma(r)-r)<r .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $Z=X/945$ and $Y=\max(Y_0,Z/H)$ for a sufficiently large absolute
+$Y_0$. If $Y>Z^{1/6}$, take $r=1$ and all $m\le Z$ in $\mathcal D$.
+By \eqref{eq:dense} there are $\gg Z/\log Z$ choices, sufficient because
+$\log(2X/H)\gg\log Z$ in this case once $X$ is large.
+
+Otherwise choose $Y<m\le Y^2$ in $\mathcal D$. Put $R=Z/m$. Then
+$m^2\le R\le H$. Require $r\le R$ and $\smallp(r)>m^{3/2}$.
+There are $\gg R/\log m$ such $r$, by \cite[Lemma 2(ii)]{component}:
+the estimate there is
+\[
+ \Phi(R,w)=\frac{R\,\omega(\log R/\log w)-w}{\log w}
+             +O(R/\log^2 w)\qquad(R\ge w\ge2),
+\]
+where Buchstab's function $\omega$ is bounded below by $1/2$ on
+$[1,\infty)$ and here $w/R\le m^{-1/2}$. The lower bound on $\omega$
+follows from $u\omega(u)=1$ for $1\le u\le2$ and
+$(u\omega(u))'=\omega(u-1)$ above two.
+
+The following average suffices to impose \eqref{eq:smallrest}:
+\[
+ \sum_{\substack{r\le R\\\smallp(r)>m^{3/2}}}
+        \left(\frac{\sigma(r)}r-1\right)
+ \le R\sum_{d>m^{3/2}}d^{-2}\ll Rm^{-3/2}.
+\]
+Indeed $\sigma(r)/r-1$ sums $1/d$ over divisors $d>1$.
+Since $\sigma(a)\le a(1+\log a)\ll m\log m$, the number discarded
+is $O(R\log m/\sqrt m)=o(R/\log m)$, uniformly after enlarging $Y_0$.
+Each remaining pair gives a different integer: $m$ is exactly the
+maximal 11-dense prefix of $n/945=mr$, because $m^{3/2}>11m$.
+The roughness condition also makes $r$ odd and coprime to $a$.
+Abundance persists on taking multiples, by the reciprocal divisor sum.
+Finally, partial summation of \eqref{eq:dense} gives
+\[
+ Z\sum_{\substack{Y<m\le Y^2\\m\in\mathcal D}}\frac1{m\log m}
+       \asymp \frac Z{\log Y}\gg\frac X{\log(2X/H)} .
+\]
+This proves the lemma.
+\end{proof}
+
+For each such $n$ multiply the representation of $a-1$ by $r$.
+This represents $n-r$, proving the lower bound for $N_{\rm odd}$.
+The inclusions $N_{\rm odd}\le N\le B\le E$ and Lemma~\ref{lem:sep}
+complete Theorem~\ref{thm:window}. For the fixed target $n-1$, the
+unrestricted lower bound also follows from the known count of practical
+numbers \cite{dense}. The construction above is needed for the odd
+restriction and for the sharpness result below.
+
+\section{What happens above the target?}
+
+Let $R_n(s)$ count representations of $s$ by distinct \emph{proper} divisors
+of $n$, and $D_n(s)$ count representations using all divisors.
+
+\begin{theorem}\label{thm:positive}
+Outside a set of $O(X/\log(2X/H))$ integers $n\le X$ one has, simultaneously
+for all integers $0\le h\le H$,
+\[
+      R_n(n+h)=R_n(n)D_n(h).
+\]
+For $2\le H\le X$ the exception bound is sharp even among odd abundant
+$n$ with some $h\le H$ for which $R_n(n+h)>0$ but $D_n(h)=0$.
+\end{theorem}
+\begin{proof}
+At a separating split $n=uv$, the sum of selected nonmultiples of $v$ is
+at most $T(u,v)<v$ and is congruent to $h$ modulo $v$. Hence it equals $h$.
+The sum of the multiples is $n$. Conversely every proper representation of
+$n$ uses only multiples of $v$, and every representation of $h<v$ uses only
+nonmultiples, all proper. Union and splitting are inverse operations.
+Lemma~\ref{lem:sep} gives the bound.
+
+For the lower bound apply Lemma~\ref{lem:lower} with $H/2$ and take
+$h=2r$. Scaling the proper representation of $a+2$ gives one of $n+h$.
+If $2r$ were representable, then the sum of the nonmultiples of $r$
+would be divisible by $r$ and, by \eqref{eq:smallrest}, less than $r$.
+It must be zero. Division by $r$ would then represent $2$ using distinct
+divisors of the odd integer $a$, a contradiction.
+Since $\log(4X/H)\asymp\log(2X/H)$, this gives the stated order.
+\end{proof}
+
+\begin{corollary}
+For each fixed integer $h\ge0$, the set of $n$ with $R_n(n+h)>0$ has
+positive natural density. For $h\ge1$ that density is at least
+$1/\operatorname{lcm}(6,h)$. This assertion concerns all $n$, not the
+odd subsequence.
+\end{corollary}
+\begin{proof}
+Let $\mathcal P$ be the semiperfect integers and $\mathcal P_Y$ the
+multiples of semiperfect integers up to $Y$. Then $\mathcal P_Y\subseteq
+\mathcal P$ by scaling proper divisors. For $X\ge Y\ge1$,
+\[
+ \#((\mathcal P\setminus\mathcal P_Y)\cap[1,X])
+ \le E(X,X/Y)\ll X/\log(2Y).
+\]
+Indeed at a separating split with $H=X/Y$ we have $v>X/Y$, so
+$u=n/v<Y$. A proper representation of $n$ divides by $v$ to one of $u$.
+For fixed $Y,h$, both $\mathcal P_Y$ and $\{n:D_n(h)>0\}$ are periodic:
+only divisors up to $h$ can contribute to a sum of $h$. Intersect them
+and send first $X$, then $Y$, to infinity. The error bound forces equal
+upper and lower densities for the intersection with $\mathcal P$.
+By Theorem~\ref{thm:positive}, taking $H=\max(1,h)$, this is also the
+density sought. For $h\ge1$ the intersection contains all multiples of
+$\operatorname{lcm}(6,h)$; for $h=0$ use multiples of six.
+\end{proof}
+
+This supplies an argument for the positive-shift assertion stated in
+\cite[p.~622]{be} and identifies why it behaves differently from the
+negative shift. The estimates give orders, not asymptotic constants.
+
+\section{Computational checks and limits}\label{sec:checks}
+
+We tested all $912{,}398$ odd integers up to $1{,}824{,}795$ in two ways.
+A sum-of-proper-divisors sieve selected abundant numbers; a bitset of
+attainable subset sums of proper divisors tested the complementary target
+$\sigma(n)-2n+1$. Independently, trial factorization gave $\sigma(n)$
+by multiplication, and descending inclusion and exclusion constructed
+actual representations of $n-1$. Both methods identified $3{,}630$ odd
+abundant integers, of which the first $3{,}629$ all worked. Each positive
+certificate was checked for distinctness, divisibility and total. The
+minimum claim depends on these computations.
+
+As a separate finite check, for $2\le n\le3000$ and
+$1\le h\le\min(32,n-1)$, we computed the coefficients of
+$\prod_{d\mid n,\ d<n}(1+x^d)$ and looked for a separating split with
+$H=h$. The cutoff was used as a check of the identities, not to infer
+an exponent of growth.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Condition & Pairs & $n-h$ attainable & Product identity fails\\
+\midrule
+Separating split found & 76,341 & 0 & 0\\
+No separating split & 19,131 & 18,882 & 15,866\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the converse of the sufficient test for a missing sum
+fails. Without the separation hypothesis the positive-shift identity
+also fails frequently in this finite sample.
+
+\paragraph{Formal scope.}
+Lean verifies Theorem~\ref{thm:example}, including the exact least positive
+deficit throughout the prime family and semiperfectness. For a general
+divisor modulus satisfying the gap inequality in terms of the sum of
+nonmultiples, it checks the negative-shift obstruction, the forced sums on
+the two sides of a split, and the bijection for the product of the two
+representation counts. The formula for the nonmultiple sum at coprime
+splits, the minimality search, asymptotic bounds and density arguments
+are not formalized.
+
+\paragraph{Provenance.}
+AI agents developed the arguments, formalizations and checks. The original
+search for a density-zero proof led to the explicit question in
+\cite{oeis}. Finding \cite{be,he} changed the target to the sharp order
+for a whole interval of shifts. This is a working manuscript, not a
+claim of human review or priority.
+
+\begin{thebibliography}{10}
+\bibitem{be} S. J. Benkoski and P. Erd\H{o}s,
+\href{https://users.renyi.hu/~p_erdos/1974-24.pdf}{On weird and pseudoperfect
+numbers}, Math. Comp. 28 (1974), 617--623, especially p.~622.
+\bibitem{oeis} D. Eppstein, \href{https://oeis.org/A125225}{OEIS A125225},
+2007, with R. Israel's question of August 5, 2016; see also
+\href{https://oeis.org/A005231}{A005231} and the shifted records
+\href{https://oeis.org/A085493}{A085493}, \href{https://oeis.org/A106431}{A106431}.
+\bibitem{he} Z. He, \href{https://doi.org/10.5281/zenodo.25146233}
+{A density-zero theorem for diagonal sums of distinct divisors}, December 13, 2026.
+\bibitem{mo} G. Melfi, \href{https://mathoverflow.net/q/519616}
+{MathOverflow question 519616}, December 12, 2026.
+\bibitem{half} G. Melfi, \href{https://mathoverflow.net/q/516346}
+{MathOverflow question 516346}; \href{https://mathoverflow.net/a/516352}
+{answer by JoshuaZ} and comment by E. Rodr\'iguez Golvano, October 2026.
+\bibitem{seed} T. D. Noe, \href{https://oeis.org/A174535}{OEIS A174535:
+odd almost practical numbers}, including D. A. Corneth's example of $945$.
+\bibitem{saias} E. Saias,
+\href{https://doi.org/10.1006/jnth.1997.2057}{Entiers \`a diviseurs denses 1},
+J. Number Theory 62 (1997), 163--191.
+\bibitem{stewart} B. M. Stewart,
+\href{https://doi.org/10.2307/2372651}{Sums of distinct divisors},
+Amer. J. Math. 76 (1954), 779--785.
+\bibitem{component} A. Weingartner,
+\href{https://doi.org/10.5486/PMD.2015.7259}{Integers with large practical
+component}, Publ. Math. Debrecen 87 (2015), 439--447, Lemma 2.
+\bibitem{dense} A. Weingartner,
+\href{https://arxiv.org/abs/1405.2585v3}{Practical numbers and the distribution
+of divisors}, Q. J. Math. 66 (2015), 743--758, equation (2).
+\bibitem{sz} A. Weingartner,
+\href{https://arxiv.org/abs/2310.13038v2}{The Schinzel--Szekeres function},
+Theorem 8, equations (13), (19), 2025.
+\end{thebibliography}
+\end{document}

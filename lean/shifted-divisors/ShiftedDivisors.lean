@@ -17,6 +17,9 @@ open Finset
 def representable (number target : ℕ) : Prop :=
   ∃ chosen : Finset ℕ, chosen ⊆ number.divisors ∧ ∑ d ∈ chosen, d = target
 
+def properSum (number target : ℕ) : Prop :=
+  ∃ chosen : Finset ℕ, chosen ⊆ number.properDivisors ∧ ∑ d ∈ chosen, d = target
+
 def oddAbundant (number : ℕ) : Prop :=
   Odd number ∧ 2 * number < ∑ d ∈ number.divisors, d
 
@@ -90,42 +93,69 @@ theorem unbounded_counterexamples (limit : ℕ) :
   obtain ⟨p, large, prime⟩ := Nat.exists_infinite_primes (limit + 1922)
   exact ⟨945 * p, by omega, family prime (by omega)⟩
 
-set_option maxRecDepth 4096 in
-/-- The obstruction is tight here: the first positive deficit is eleven. -/
+theorem scale {m target p : ℕ} (positive : 0 < p) (base : properSum m target) :
+    ∃ chosen : Finset ℕ, chosen ⊆ (m * p).properDivisors ∧
+      (∀ d ∈ chosen, p ∣ d) ∧ ∑ d ∈ chosen, d = target * p := by
+  obtain ⟨original, proper, total⟩ := base
+  refine ⟨original.image (fun d => d * p), ?_, ?_, ?_⟩
+  · intro divisor member
+    obtain ⟨d, included, rfl⟩ := mem_image.mp member
+    obtain ⟨divides, small⟩ := Nat.mem_properDivisors.mp (proper included)
+    exact Nat.mem_properDivisors.mpr
+      ⟨Nat.mul_dvd_mul_right divides _, Nat.mul_lt_mul_of_pos_right small positive⟩
+  · intro divisor member
+    obtain ⟨d, _, rfl⟩ := mem_image.mp member
+    exact Nat.dvd_mul_left _ _
+  · rw [sum_image (fun _ _ _ _ same => Nat.mul_right_cancel positive same), ← total, sum_mul]
+
+/-- The bound in the divisibility obstruction is tight for every prime in the family. -/
+theorem sharp_gap {p : ℕ} (prime : p.Prime) (large : 1921 < p) :
+    representable (945 * p) (945 * p - (p - 1920)) ∧
+      ∀ shift : ℕ, 0 < shift → shift < p - 1920 →
+        ¬ representable (945 * p) (945 * p - shift) := by
+  constructor
+  · have seed : properSum 945 944 := by
+      let chosen : Finset ℕ := {9, 21, 27, 35, 45, 63, 105, 135, 189, 315}
+      have bounds : ∀ d ∈ chosen, d ∣ 945 ∧ d < 945 := by unfold chosen; decide +kernel
+      exact ⟨chosen, fun _ hd => Nat.mem_properDivisors.mpr (bounds _ hd),
+        by unfold chosen; decide +kernel⟩
+    obtain ⟨selected, proper, multiples, total⟩ := scale prime.pos seed
+    have disjoint : Disjoint (945 : ℕ).divisors selected := by
+      apply disjoint_left.mpr
+      intro divisor old new
+      have upper := Nat.divisor_le old
+      have lower := Nat.le_of_dvd (Nat.pos_of_mem_divisors old) (multiples divisor new)
+      omega
+    have initial := Nat.divisors_subset_of_dvd
+      (Nat.mul_ne_zero (by decide : (945 : ℕ) ≠ 0) prime.ne_zero) (Nat.dvd_mul_right 945 p)
+    refine ⟨_, union_subset initial (proper.trans Nat.properDivisors_subset_divisors), ?_⟩
+    rw [sum_union disjoint, sigma945, total]
+    omega
+  · intro shift positive small
+    exact obstruction prime positive (by omega) (by rw [sigma945]; omega)
+
 theorem first_deficit :
     representable 1824795 (1824795 - 11) ∧
       ∀ shift : ℕ, 0 < shift → shift < 11 →
-        ¬ representable 1824795 (1824795 - shift) := by
-  constructor
-  · let chosen : Finset ℕ :=
-      {1, 3, 5, 7, 9, 15, 21, 27, 35, 45, 63, 105, 135, 189, 315, 945,
-       17379, 40551, 52137, 67585, 86895, 121653, 202755, 260685, 364959, 608265}
-    have divides : ∀ d ∈ chosen, d ∣ 1824795 := by unfold chosen; decide +kernel
-    refine ⟨chosen, ?_, by unfold chosen; decide +kernel⟩
-    intro divisor member
-    exact Nat.mem_divisors.mpr ⟨divides divisor member, by decide⟩
-  · intro shift positive small
-    change ¬ representable (945 * 1931) (945 * 1931 - shift)
-    exact obstruction (by norm_num) positive (by omega) (by rw [sigma945]; omega)
+        ¬ representable 1824795 (1824795 - shift) :=
+  sharp_gap (p := 1931) (by norm_num) (by decide)
+
+theorem semiperfect_multiple {p : ℕ} (positive : 0 < p) :
+    properSum (945 * p) (945 * p) := by
+  have seed : properSum 945 945 := by
+    let chosen : Finset ℕ := {1, 5, 7, 9, 15, 21, 35, 45, 63, 105, 135, 189, 315}
+    have bounds : ∀ d ∈ chosen, d ∣ 945 ∧ d < 945 := by unfold chosen; decide +kernel
+    exact ⟨chosen, fun _ hd => Nat.mem_properDivisors.mpr (bounds _ hd),
+      by unfold chosen; decide +kernel⟩
+  obtain ⟨selected, proper, _, total⟩ := scale positive seed
+  exact ⟨selected, proper, total⟩
 
 /-- This is not an odd weird number: the unshifted target is attainable. -/
-theorem semiperfect :
-    ∃ chosen : Finset ℕ, chosen ⊆ (1824795 : ℕ).properDivisors ∧ ∑ d ∈ chosen, d = 1824795 := by
-  let chosen : Finset ℕ :=
-    {1931, 9655, 13517, 17379, 28965, 40551, 67585, 86895,
-     121653, 202755, 260685, 364959, 608265}
-  have bounds : ∀ d ∈ chosen, d ∣ 1824795 ∧ d < 1824795 := by
-    unfold chosen
-    decide +kernel
-  refine ⟨chosen, ?_, by unfold chosen; decide +kernel⟩
-  intro divisor member
-  exact Nat.mem_properDivisors.mpr (bounds divisor member)
+theorem semiperfect : properSum 1824795 1824795 :=
+  semiperfect_multiple (p := 1931) (by decide)
 
 def outsideSum (number modulus : ℕ) : ℕ :=
   ∑ d ∈ number.divisors with ¬modulus ∣ d, d
-
-def properSum (number target : ℕ) : Prop :=
-  ∃ chosen : Finset ℕ, chosen ⊆ number.properDivisors ∧ ∑ d ∈ chosen, d = target
 
 private theorem outside_bound {number : ℕ} (modulus : ℕ) {chosen : Finset ℕ}
     (subset : chosen ⊆ number.divisors) :
@@ -198,16 +228,86 @@ theorem positive_shift {number modulus width offset : ℕ}
     refine ⟨_, union_subset included proper, ?_⟩
     rw [sum_union apart, large, extraTotal]
 
+noncomputable def choices (allowed : Finset ℕ) (target : ℕ) :=
+  allowed.powerset.filter fun selected => (∑ d ∈ selected, d) = target
+
+private theorem mem_choices {allowed selected : Finset ℕ} {target : ℕ} :
+    selected ∈ choices allowed target ↔ selected ⊆ allowed ∧ ∑ d ∈ selected, d = target := by
+  rw [choices, mem_filter, mem_powerset]
+
+/-- The positive-shift identity holds with multiplicities, not just for existence.
+The inverse maps split at the modulus and take the union, respectively. -/
+theorem representation_product {number modulus width offset : ℕ}
+    (positive : 0 < number) (divides : modulus ∣ number)
+    (gap : width + outsideSum number modulus < modulus) (bounded : offset ≤ width) :
+    (choices number.properDivisors (number + offset)).card =
+      (choices number.properDivisors number).card * (choices number.divisors offset).card := by
+  have divisibleMain : ∀ main ∈ choices number.properDivisors number,
+      ∀ d ∈ main, modulus ∣ d := by
+    intro main record divisor member
+    obtain ⟨proper, total⟩ := mem_choices.mp record
+    have zero := (exact_split divides gap (Nat.zero_le width)
+      (proper.trans Nat.properDivisors_subset_divisors) (by simpa using total)).2
+    by_contra missing
+    have equality := sum_eq_zero_iff.mp zero divisor (mem_filter.mpr ⟨member, missing⟩)
+    exact (Nat.pos_of_mem_properDivisors (proper member)).ne' equality
+  have smallExtra : ∀ extra ∈ choices number.divisors offset,
+      ∀ d ∈ extra, d ∈ number.properDivisors ∧ ¬modulus ∣ d := by
+    intro extra record divisor member
+    obtain ⟨allDivisors, total⟩ := mem_choices.mp record
+    have below : divisor ≤ ∑ d ∈ extra, d := single_le_sum (fun d _ => Nat.zero_le d) member
+    have small : divisor < modulus := by omega
+    have dividesNumber := (Nat.mem_divisors.mp (allDivisors member)).1
+    refine ⟨Nat.mem_properDivisors.mpr
+      ⟨dividesNumber, small.trans_le (Nat.le_of_dvd positive divides)⟩, ?_⟩
+    exact fun divisible =>
+      small.not_ge (Nat.le_of_dvd (Nat.pos_of_mem_divisors (allDivisors member)) divisible)
+  rw [← card_product]
+  refine card_bij'
+    (fun selected _ =>
+      (selected.filter (fun d => modulus ∣ d), selected.filter (fun d => ¬modulus ∣ d)))
+    (fun pair _ => pair.1 ∪ pair.2) ?_ ?_ ?_ ?_
+  · intro selected record
+    obtain ⟨proper, total⟩ := mem_choices.mp record
+    have allDivisors := proper.trans Nat.properDivisors_subset_divisors
+    obtain ⟨large, small⟩ := exact_split divides gap bounded allDivisors total
+    exact mem_product.mpr ⟨mem_choices.mpr ⟨(filter_subset _ _).trans proper, large⟩,
+      mem_choices.mpr ⟨(filter_subset _ _).trans allDivisors, small⟩⟩
+  · rintro ⟨main, extra⟩ record
+    obtain ⟨first, second⟩ := mem_product.mp record
+    have apart : Disjoint main extra := disjoint_left.mpr fun d hd he =>
+      (smallExtra extra second d he).2 (divisibleMain main first d hd)
+    refine mem_choices.mpr ⟨union_subset (mem_choices.mp first).1
+      (fun d hd => (smallExtra extra second d hd).1), ?_⟩
+    exact (sum_union apart).trans (congrArg₂ (· + ·) (mem_choices.mp first).2
+      (mem_choices.mp second).2)
+  · intro selected _
+    exact filter_union_filter_not_eq _ _
+  · rintro ⟨main, extra⟩ record
+    obtain ⟨first, second⟩ := mem_product.mp record
+    have left := divisibleMain main first
+    have right : ∀ d ∈ extra, ¬modulus ∣ d := fun d hd => (smallExtra extra second d hd).2
+    apply Prod.ext
+    · change filter _ (main ∪ extra) = main
+      rw [filter_union, filter_true_of_mem left, filter_false_of_mem right, union_empty]
+    · change filter _ (main ∪ extra) = extra
+      have forbidden : ∀ d ∈ main, ¬¬modulus ∣ d := fun d hd denied => denied (left d hd)
+      rw [filter_union, filter_false_of_mem forbidden, filter_true_of_mem right, empty_union]
+
 #print axioms residue_witness
 #print axioms obstruction
 #print axioms family
 #print axioms counterexample
 #print axioms no_inclusion
 #print axioms unbounded_counterexamples
+#print axioms scale
+#print axioms sharp_gap
 #print axioms first_deficit
+#print axioms semiperfect_multiple
 #print axioms semiperfect
 #print axioms no_negative_shift
 #print axioms exact_split
 #print axioms positive_shift
+#print axioms representation_product
 
 end Sidep.ShiftedDivisors
