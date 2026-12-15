@@ -2,6 +2,10 @@
 
 ## December 15, 2026
 
+**New result family**
+
+[002. Demand and adverse selection in prediction markets](CONTENTS.md#family-002). [Which side gets hit, and does it cost the maker?](preprints/Which-side-gets-hit-December-15-2026/paper.pdf) separates a forecast of demand from a test of the value of withdrawing a quote.
+
 **Replication materials**
 
 Code, data and tests are now organized by study under [experiments](experiments/). Each published manuscript records contributor roles and the scope of verification. The scientific claims and paper editions are unchanged.
