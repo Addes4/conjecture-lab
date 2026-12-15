@@ -1,0 +1,1161 @@
+{
+  "order": 12,
+  "generator": "nauty 2.9.3 geng -D5",
+  "classes": 192,
+  "graphs": 495369040,
+  "failures": 0,
+  "results": [
+    {
+      "residue": 0,
+      "graphs": 2141231,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 1,
+      "graphs": 2997730,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 2,
+      "graphs": 4772296,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 3,
+      "graphs": 2247296,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 4,
+      "graphs": 4326938,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 5,
+      "graphs": 3189574,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 6,
+      "graphs": 2902999,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 7,
+      "graphs": 2286454,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 8,
+      "graphs": 3415807,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 9,
+      "graphs": 2471040,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 10,
+      "graphs": 4442131,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 11,
+      "graphs": 2703976,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 12,
+      "graphs": 4126236,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 13,
+      "graphs": 3094099,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 14,
+      "graphs": 2413579,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 15,
+      "graphs": 3616037,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 16,
+      "graphs": 2929468,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 17,
+      "graphs": 3369778,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 18,
+      "graphs": 1902344,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 19,
+      "graphs": 2596081,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 20,
+      "graphs": 1935139,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 21,
+      "graphs": 2508179,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 22,
+      "graphs": 2864923,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 23,
+      "graphs": 3021020,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 24,
+      "graphs": 4103589,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 25,
+      "graphs": 2804658,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 26,
+      "graphs": 4695471,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 27,
+      "graphs": 3315483,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 28,
+      "graphs": 2629971,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 29,
+      "graphs": 3194220,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 30,
+      "graphs": 1565687,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 31,
+      "graphs": 2651845,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 32,
+      "graphs": 3303522,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 33,
+      "graphs": 2904799,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 34,
+      "graphs": 1817259,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 35,
+      "graphs": 1855158,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 36,
+      "graphs": 1903175,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 37,
+      "graphs": 2560232,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 38,
+      "graphs": 2436969,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 39,
+      "graphs": 2639655,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 40,
+      "graphs": 1852113,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 41,
+      "graphs": 1775239,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 42,
+      "graphs": 2291188,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 43,
+      "graphs": 1232266,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 44,
+      "graphs": 1155299,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 45,
+      "graphs": 1614254,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 46,
+      "graphs": 2335016,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 47,
+      "graphs": 1790990,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 48,
+      "graphs": 1581698,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 49,
+      "graphs": 1639590,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 50,
+      "graphs": 2761193,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 51,
+      "graphs": 2723224,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 52,
+      "graphs": 2040100,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 53,
+      "graphs": 2166819,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 54,
+      "graphs": 2796802,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 55,
+      "graphs": 2525004,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 56,
+      "graphs": 2145104,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 57,
+      "graphs": 1951489,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 58,
+      "graphs": 2389421,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 59,
+      "graphs": 2255479,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 60,
+      "graphs": 2774803,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 61,
+      "graphs": 1953723,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 62,
+      "graphs": 2503392,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 63,
+      "graphs": 2028816,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 64,
+      "graphs": 1479634,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 65,
+      "graphs": 1787899,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 66,
+      "graphs": 1768550,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 67,
+      "graphs": 1995522,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 68,
+      "graphs": 1910734,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 69,
+      "graphs": 3773831,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 70,
+      "graphs": 3835359,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 71,
+      "graphs": 3195218,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 72,
+      "graphs": 2534726,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 73,
+      "graphs": 2587276,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 74,
+      "graphs": 4420445,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 75,
+      "graphs": 2747462,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 76,
+      "graphs": 3065913,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 77,
+      "graphs": 2624612,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 78,
+      "graphs": 2489391,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 79,
+      "graphs": 2107258,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 80,
+      "graphs": 1764563,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 81,
+      "graphs": 2569290,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 82,
+      "graphs": 3273413,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 83,
+      "graphs": 2940700,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 84,
+      "graphs": 3213647,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 85,
+      "graphs": 3534174,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 86,
+      "graphs": 2966540,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 87,
+      "graphs": 3875567,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 88,
+      "graphs": 1822625,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 89,
+      "graphs": 3298696,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 90,
+      "graphs": 3653938,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 91,
+      "graphs": 2175762,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 92,
+      "graphs": 1650080,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 93,
+      "graphs": 1772953,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 94,
+      "graphs": 3804132,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 95,
+      "graphs": 3146594,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 96,
+      "graphs": 3182800,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 97,
+      "graphs": 2808683,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 98,
+      "graphs": 2640486,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 99,
+      "graphs": 2531624,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 100,
+      "graphs": 2160114,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 101,
+      "graphs": 2778229,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 102,
+      "graphs": 2499931,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 103,
+      "graphs": 2322212,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 104,
+      "graphs": 3098987,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 105,
+      "graphs": 2162070,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 106,
+      "graphs": 1605041,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 107,
+      "graphs": 1819186,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 108,
+      "graphs": 3261372,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 109,
+      "graphs": 1992152,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 110,
+      "graphs": 2341190,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 111,
+      "graphs": 2577591,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 112,
+      "graphs": 2205567,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 113,
+      "graphs": 2289442,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 114,
+      "graphs": 2703062,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 115,
+      "graphs": 4097821,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 116,
+      "graphs": 3154938,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 117,
+      "graphs": 2018558,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 118,
+      "graphs": 1815629,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 119,
+      "graphs": 1494161,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 120,
+      "graphs": 1020980,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 121,
+      "graphs": 1208948,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 122,
+      "graphs": 892919,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 123,
+      "graphs": 1031781,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 124,
+      "graphs": 2265857,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 125,
+      "graphs": 2553105,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 126,
+      "graphs": 2361883,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 127,
+      "graphs": 1658609,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 128,
+      "graphs": 2414567,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 129,
+      "graphs": 2302315,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 130,
+      "graphs": 1739454,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 131,
+      "graphs": 2248182,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 132,
+      "graphs": 3944650,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 133,
+      "graphs": 2464032,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 134,
+      "graphs": 3517863,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 135,
+      "graphs": 3542481,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 136,
+      "graphs": 2041882,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 137,
+      "graphs": 1587557,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 138,
+      "graphs": 3165865,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 139,
+      "graphs": 3306355,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 140,
+      "graphs": 3326774,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 141,
+      "graphs": 4172810,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 142,
+      "graphs": 3166412,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 143,
+      "graphs": 2905814,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 144,
+      "graphs": 3204112,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 145,
+      "graphs": 2218110,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 146,
+      "graphs": 3443165,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 147,
+      "graphs": 2192896,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 148,
+      "graphs": 2167346,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 149,
+      "graphs": 2723129,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 150,
+      "graphs": 2159895,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 151,
+      "graphs": 1882185,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 152,
+      "graphs": 2523635,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 153,
+      "graphs": 2798734,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 154,
+      "graphs": 2619915,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 155,
+      "graphs": 2859805,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 156,
+      "graphs": 2426655,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 157,
+      "graphs": 2636719,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 158,
+      "graphs": 2928692,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 159,
+      "graphs": 2647344,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 160,
+      "graphs": 2412883,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 161,
+      "graphs": 1506801,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 162,
+      "graphs": 2453381,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 163,
+      "graphs": 3263330,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 164,
+      "graphs": 2578365,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 165,
+      "graphs": 3632243,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 166,
+      "graphs": 1747773,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 167,
+      "graphs": 989906,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 168,
+      "graphs": 1434954,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 169,
+      "graphs": 1635287,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 170,
+      "graphs": 1575188,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 171,
+      "graphs": 2066275,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 172,
+      "graphs": 1409497,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 173,
+      "graphs": 1821244,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 174,
+      "graphs": 2018030,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 175,
+      "graphs": 2899382,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 176,
+      "graphs": 3501212,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 177,
+      "graphs": 2496333,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 178,
+      "graphs": 2845783,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 179,
+      "graphs": 2462195,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 180,
+      "graphs": 3182271,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 181,
+      "graphs": 3185120,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 182,
+      "graphs": 5004373,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 183,
+      "graphs": 2031799,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 184,
+      "graphs": 2242964,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 185,
+      "graphs": 2673894,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 186,
+      "graphs": 3086070,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 187,
+      "graphs": 2371239,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 188,
+      "graphs": 2607251,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 189,
+      "graphs": 2847003,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 190,
+      "graphs": 3005211,
+      "failures": 0,
+      "examples": []
+    },
+    {
+      "residue": 191,
+      "graphs": 3821931,
+      "failures": 0,
+      "examples": []
+    }
+  ]
+}
