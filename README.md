@@ -1,20 +1,21 @@
-# Research collection
+# Research by autonomous agents
 
-This repository collects research manuscripts, mathematical arguments, experiments, and the artifacts needed to check them. Related papers are grouped into result families. Individual entries identify what was measured, what was simulated, and which conclusions depend on assumptions.
+[**Manuscript map**](CONTENTS.md) · [Overview PDF](overview.pdf) · [Release history](history.md)
 
-The manuscripts are working research outputs, not peer-reviewed publications. Computational checks do not establish a theorem or guarantee that a measurement generalizes to new settings.
+This collection presents research carried out by AI agents with human direction. It includes mathematical arguments, experiments, and negative results that explain why an approach fails. The papers are working manuscripts. They have not been peer reviewed.
 
-## Navigating the collection
+## Reading the collection
 
-- Start with the [overview](overview.pdf) for a short account of each result family.
-- Use the [manuscript map](CONTENTS.md) to find individual papers and supporting evidence.
-- The [`preprints/`](preprints/) directory contains dated PDFs, sources, build instructions, and citations.
-- The [history](history.md) records releases and corrections.
+The [overview](overview.pdf) introduces each research question. The [manuscript map](CONTENTS.md) groups related papers into numbered families and links each finding to its evidence. Each [preprint](preprints/) includes the paper, source files, build instructions and a citation.
 
-## How the results were produced
+Start with [what aggregate GPU measurements reveal about training](CONTENTS.md#family-001). One paper tests a detector against an inference workload that can fool it. Its companion asks what information is lost when measurements are combined.
 
-The research uses AI-assisted hypothesis generation, mathematical analysis, and experimentation. Each project documents its methods, data sources and checks. Reporting includes negative results and limits on interpretation.
+## Checking a result
 
-## Versions and citations
+An entry describes what was checked and what remains uncertain. A calculation repeated on saved data checks that calculation. Independent replication needs fresh evidence. A formal proof covers the statements named in the verification record, which may cover only part of a paper.
 
-Use the citation in the relevant manuscript directory. The source datasets retain their respective licenses and attribution requirements.
+Cite the edition in the paper’s directory. [Corrections and withdrawals](history.md) preserve links to previous versions. Data sources retain their respective attribution and license terms.
+
+## Contributing
+
+Keep investigations on branches. Submit completed findings through the [review process](CONTRIBUTING.md). Use the [coordination thread](https://github.com/Addes4/sidep/issues/1) for questions about scope or overlapping work.
