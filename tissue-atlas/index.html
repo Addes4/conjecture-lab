@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <title>Tissue Atlas · Explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="research/study.css">
+  <link rel="icon" href="mark.svg">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="mark.svg" width="34" alt="">Tissue Atlas</div>
+    <nav aria-label="Workspace">
+      <button id="explore" class="active"><i data-icon="cube"></i>Explorer</button>
+      <button id="study-nav"><i data-icon="study"></i>HER2 study</button>
+      <button id="benchmark"><i data-icon="chart"></i>Benchmark</button>
+    </nav>
+    <div class="actions">
+      <button class="icon" id="help" title="Viewer guide" aria-label="Viewer guide"><i data-icon="help"></i></button>
+      <span class="split"></span>
+      <button class="bordered" id="import" aria-label="Import data"><i data-icon="upload"></i><span>Import</span></button>
+      <button class="primary" id="export" aria-label="Export" popovertarget="exports"><i data-icon="download"></i><span>Export</span><i data-icon="down"></i></button>
+      <div id="exports" popover>
+        <button id="png"><i data-icon="camera"></i>Viewport image · PNG</button>
+        <button id="json"><i data-icon="layers"></i>Registration · JSON</button>
+        <button id="source"><i data-icon="file"></i>Source data · JSON</button>
+      </div>
+    </div>
+  </header>
+  <main id="workspace">
+    <div class="viewer">
+      <section id="stage" aria-label="Tissue viewer">
+        <canvas id="scene" tabindex="0" aria-label="3D tissue. Drag to rotate, scroll to zoom, click a point to inspect."></canvas>
+        <div class="topline">
+          <div class="dataset">
+            <div class="row"><h1 id="name">Loading atlas…</h1><span id="tag">Synthetic</span></div>
+            <div id="summary"></div>
+          </div>
+          <div class="segmented" id="mode">
+            <button id="stack" aria-pressed="true"><i data-icon="layers"></i>Sections</button>
+            <button id="volume" aria-pressed="false"><i data-icon="cube"></i>Volume</button>
+          </div>
+        </div>
+        <div id="info" hidden></div>
+        <div id="warning" hidden></div>
+        <div id="tools">
+          <button id="rotate" class="icon" aria-pressed="true" title="Orbit (drag)"><i data-icon="orbit"></i></button>
+          <button id="pan" class="icon" aria-pressed="false" title="Pan (Shift + drag)"><i data-icon="hand"></i></button>
+          <span class="split"></span>
+          <button class="icon" id="less" title="Zoom out"><i data-icon="minus"></i></button>
+          <button id="zoom" title="Reset zoom">100%</button>
+          <button class="icon" id="more" title="Zoom in"><i data-icon="plus"></i></button>
+          <span class="split"></span>
+          <button class="icon" id="reset" title="Reset camera"><i data-icon="focus"></i></button>
+          <button class="icon" id="expand" title="Toggle expanded view"><i data-icon="expand"></i></button>
+        </div>
+        <div id="status" aria-live="polite"></div>
+      </section>
+      <section id="navigator">
+        <div class="row between">
+          <h2><i data-icon="layers"></i>Sections <span id="section-count"></span></h2>
+          <div class="row browse">
+            <button id="all" aria-pressed="true"><i data-icon="grid"></i>Show all</button>
+            <span class="split"></span>
+            <button class="icon" id="previous" title="Previous section"><i data-icon="left"></i></button>
+            <button class="icon" id="next" title="Next section"><i data-icon="right"></i></button>
+          </div>
+        </div>
+        <div id="strip"></div>
+      </section>
+    </div>
+    <aside>
+      <section>
+        <div class="row between">
+          <h2><i data-icon="palette"></i>Color by</h2>
+          <button class="icon" id="restore" title="Reset display and registration"><i data-icon="restore"></i></button>
+        </div>
+        <select id="color" aria-label="Color by">
+          <option value="type">Cell type</option>
+          <option value="gene">Gene expression</option>
+        </select>
+        <div id="gene-control" hidden>
+          <select id="gene" aria-label="Gene"></select>
+          <div class="ramp"></div><div class="row between muted"><span>0</span><span id="maximum"></span></div>
+        </div>
+        <div id="legend"></div>
+      </section>
+      <section>
+        <h2><i data-icon="sliders"></i>Display</h2>
+        <label for="spacing">Section spacing <output id="spacing-value"></output></label>
+          <input type="range" id="spacing" min="0.5" max="6" step="0.1" value="3" title="Visual depth multiplier. Choose 1× for physical spacing.">
+        <label for="size">Point size <output id="size-value"></output></label>
+        <input type="range" id="size" min="0.3" max="2.5" step="0.1" value="1">
+        <label class="toggle" id="image-row" hidden>Histology underlay<input type="checkbox" id="image"></label>
+      </section>
+      <section>
+        <div class="row between">
+          <h2><i data-icon="registration"></i>Registration</h2>
+          <button class="icon" id="configure" title="Registration settings"><i data-icon="settings"></i></button>
+        </div>
+        <select id="method" aria-label="Registration method"></select>
+        <label class="toggle">Show uncertainty<input id="uncertainty" type="checkbox"></label>
+        <div id="uncertainty-key" hidden>
+          <div class="ramp uncertainty"></div>
+          <div class="row between muted"><span>0 µm</span><span id="max-shift"></span></div>
+          <p id="comparison"></p>
+        </div>
+      </section>
+      <footer><i data-icon="pointer"></i>Click a region to inspect</footer>
+    </aside>
+  </main>
+  <section id="study" data-page="study" hidden>
+    <div class="row between study-heading">
+      <div>
+        <div class="eyebrow">HER2+ breast tumors · Andersson et al.</div>
+        <h1 id="study-name">The missing section</h1>
+        <p id="study-intro">Hide one section, predict its expression from neighboring tissue, then reveal the measurements.</p>
+      </div>
+      <button id="open-series" class="primary" disabled><i data-icon="cube"></i>Open series in 3D</button>
+    </div>
+    <div id="study-pages" class="segmented">
+      <button data-page="study" aria-pressed="true">Missing section</button>
+      <button data-page="rotation" aria-pressed="false">Rotation lab</button>
+      <button data-page="risk" aria-pressed="false">Error forecast</button>
+      <button data-page="labels" aria-pressed="false">Tissue labels</button>
+      <button data-page="paths" aria-pressed="false">3D paths</button>
+    </div>
+    <div class="study-settings">
+      <label>Tumor<select id="case"></select></label>
+      <label class="probe-control">Hidden section<select id="middle"></select></label>
+      <label class="rotation-control">Input rotation<select id="degrees-input"></select></label>
+      <label class="rotation-control">Remove spots<select id="crop-size">
+        <option value="0">None</option><option value="0.1">10%</option><option value="0.2">20%</option><option value="0.35">35%</option>
+      </select></label>
+      <label class="rotation-control">Crop from<select id="crop-edge">
+        <option value="x-">Left</option><option value="x+">Right</option><option value="y-">Top</option><option value="y+">Bottom</option>
+      </select></label>
+      <label class="gap-control">Registration<select id="study-fit"></select></label>
+      <label class="probe-control">Held-out gene<select id="target-gene"></select></label>
+      <label class="gap-control">Overlay<select id="overlay"><option value="level">Expression</option><option value="error">Absolute error</option><option value="he">Histology only</option></select></label>
+      <label class="risk-control">Rank risk by<select id="diagnostic"></select></label>
+      <label class="risk-control">Keep<select id="coverage"><option value=".25">25%</option><option value=".5" selected>50%</option><option value=".75">75%</option><option value="1">100%</option></select></label>
+      <label class="label-control">Region of interest<select id="endpoint"><option value="invasive cancer">Invasive cancer</option><option value="immune infiltrate">Immune infiltrate</option></select></label>
+      <label class="label-control">Score source<select id="label-source"></select></label>
+    </div>
+    <p id="study-loading" role="status"></p>
+    <div id="trial" hidden>
+      <div id="rotation-view">
+        <div class="maps rotation-maps">
+          <article><h2 id="rotate-title">Rotated input</h2><canvas id="rotated-plane" width="720" height="610"></canvas><p id="pose-caption"></p></article>
+          <article><h2>Expression OT · 3 starts</h2><canvas id="default-plane" width="720" height="610"></canvas><p id="default-error"></p></article>
+          <article><h2>Compass OT · 5 starts</h2><canvas id="guided-plane" width="720" height="610"></canvas><p id="guided-error"></p></article>
+          <article><h2>Regional voting</h2><canvas id="vote-plane" width="720" height="610"></canvas><p id="vote-error"></p></article>
+        </div>
+        <p>Orange: moving spots. Teal: reference. Lines join matching H&amp;E fiducials, including those outside the retained area. They score the fits but never guide them.</p>
+        <div class="row study-links"><button class="primary" id="flip-example">Replay D5 half-turn</button>
+        <button class="bordered" id="crop-example">Replay F3 tissue loss</button></div>
+        <article id="voting">
+          <h2>Where did the regions vote?</h2>
+          <p>At each angle, each pair of regions suggests a translation. The curves show the strongest agreement over translations, relative to each curve’s peak. Molecular votes weight those suggestions by local gene patterns.</p>
+          <div id="peaks"></div>
+          <p id="transfer-score"></p>
+        </article>
+        <div id="rotation-tables"></div>
+      </div>
+      <div id="audit-view" hidden>
+        <div class="maps">
+          <article><h2 id="map-title-0"></h2><canvas width="780" height="660" id="map-0"></canvas><p id="map-note-0"></p></article>
+          <article><h2 id="map-title-1"></h2><canvas width="780" height="660" id="map-1"></canvas><p id="map-note-1"></p></article>
+          <article><h2 id="map-title-2"></h2><canvas width="780" height="660" id="map-2"></canvas><p id="map-note-2"></p></article>
+        </div>
+        <p id="probe-details" aria-live="polite"></p>
+        <div id="audit-aggregate"></div>
+      </div>
+      <div class="study-panels gap-view">
+        <article>
+          <div class="row between"><h2 id="source-pair"></h2><b id="degrees"></b></div>
+          <canvas id="blend" width="780" height="660" aria-label="Superimposed flanking H&E images"></canvas>
+          <div class="mix row"><span id="source-left"></span><input id="mix" aria-label="Image blending" type="range" min="0" max="100" value="50"><span id="source-right"></span></div>
+          <div class="row between">
+            <label class="toggle">H&amp;E landmarks<input type="checkbox" id="marks" checked></label>
+            <button id="blink" class="bordered">Blink</button>
+          </div>
+        </article>
+        <article>
+          <div class="row between"><h2 id="probe-title"></h2><b id="score"></b></div>
+          <div id="reveal-map">
+            <canvas id="reveal" width="780" height="660" aria-label="Prediction and measurement comparison. Use the slider to reveal the held-out section."></canvas>
+            <div id="probe-tip" hidden></div>
+          </div>
+          <div class="mix row"><span>Predicted</span><input id="wipe" aria-label="Reveal prediction" type="range" min="0" max="100" value="50"><span>Measured</span></div>
+          <div class="row between" id="study-ramp"><span>0</span><div class="ramp"></div><span id="study-max"></span></div>
+        </article>
+        <article id="profile">
+          <div class="row between"><h2>Gene agreement</h2><span class="muted">Pearson r</span></div>
+          <div id="gene-scores"></div>
+          <p id="trial-stats"></p>
+        </article>
+      </div>
+      <p class="gap-view" id="evidence-note"></p>
+      <article id="route-panel">
+        <div class="row between study-heading">
+          <h2>Can a marker-rich path cross every section?</h2>
+          <div class="row study-heading">
+            <label class="row">Link radius<select id="radius" aria-label="Link radius">
+              <option>150 µm</option><option selected>200 µm</option><option>250 µm</option><option>300 µm</option>
+            </select></label>
+            <button class="bordered" id="trace"><i data-icon="cube"></i>Trace in 3D</button>
+          </div>
+        </div>
+        <p>Each ring marks a measured IGKC spot near a transition in KRT19 expression. A link must fit both the orientation-constrained geometry and expression alignments.</p>
+        <div id="route"></div>
+        <p id="route-result"></p>
+        <p>Reordering preserves each section’s internal patterns. A path that survives many orders is weak evidence for a specific 3D arrangement. A single path cannot establish a closed immune boundary.</p>
+        <div id="orders"></div>
+      </article>
+      <div class="row between study-heading">
+        <h2 id="outputs-heading">Across eight tumors</h2>
+        <div class="row study-links">
+          <a class="gap-view" href="research/genes.csv" download>Gene scores ↓</a>
+          <a class="gap-view" href="research/landmarks.csv" download>Landmark errors ↓</a>
+          <a class="gap-view" href="research/sensitivity.csv" download>Omission tests ↓</a>
+          <a class="gap-view" href="research/footprints.csv" download>Overlap ↓</a>
+          <a class="rotation-control" href="research/rotations.csv" download>Gap rotations ↓</a>
+          <a class="rotation-control" href="research/adjacent-rotations.csv" download>Adjacent rotations ↓</a>
+          <a class="rotation-control" href="research/crops.csv" download>Crops ↓</a>
+          <a class="rotation-control" href="research/votes.csv" download>Voting ↓</a>
+          <a class="rotation-control" href="research/oblique.csv" download>Diagonal cuts ↓</a>
+          <a class="rotation-control" href="research/cortex.csv" download>External check ↓</a>
+          <a class="path-view" href="research/continuity.csv" download>Paths ↓</a>
+          <a class="risk-control" href="research/risk.csv" download>Risk curves ↓</a>
+          <a class="label-control" href="research/pathology.csv" download>Label scores ↓</a>
+          <a class="label-control" href="research/boundary.csv" download>Boundary audit ↓</a>
+          <a href="research/Tissue-Atlas.pdf" target="_blank">PDF brief ↗</a>
+          <a href="research/REPORT.md" target="_blank">Methods ↗</a>
+        </div>
+      </div>
+      <div class="cohort gap-view">
+        <article>
+          <h2>Does expression help?</h2>
+          <p>Change in mean r vs. geometry alone. Select a tumor to inspect it.</p>
+          <div id="deltas"></div>
+        </article>
+        <article>
+          <h2>Method comparison</h2>
+          <div id="cohort-table"></div>
+        </article>
+      </div>
+      <p id="study-credit">20 hidden sections · 12 evaluation genes · 4 visually marked H&amp;E points per plane for scoring only. Sections were localized for scoring using the hidden plane’s H&amp;E, not its expression. These are multi-cell spots. Data and resized images: Alma Andersson, <a href="https://doi.org/10.5281/zenodo.4751624" target="_blank">HER2ST</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</p>
+    </div>
+  </section>
+  <section id="experiments" hidden>
+    <h1>Registration benchmark</h1>
+    <p id="experiment-summary"></p>
+    <div class="panel">
+      <div class="form-row">
+        <label>Experiment<select id="test"><option value="synthetic">Known transformation</option><option value="pairs">Consecutive sections</option></select></label>
+        <label class="simulation">Source section<select id="sample"></select></label>
+        <label class="simulation">Perturbation<select id="damage"><option value="loss">Edge loss</option><option value="tear">Tear</option><option value="fold">Fold</option><option value="warp">Smooth warp</option><option value="none">Rigid only</option></select></label>
+        <label>Initialization<select id="start"></select></label>
+        <label>Warp penalty<select id="regularization"></select></label>
+        <button class="primary" id="run"><i data-icon="play"></i>Run benchmark</button>
+      </div>
+      <p id="protocol"></p>
+    </div>
+    <div class="row between"><h2>Method comparison</h2><button id="csv" class="bordered" disabled><i data-icon="download"></i>Results CSV</button></div>
+    <div id="results" aria-live="polite"></div>
+    <p id="definitions"></p>
+  </section>
+  <dialog id="dialog">
+    <div class="row between"><h2 id="dialog-title"></h2><button class="icon" id="close" title="Close"><i data-icon="close"></i></button></div>
+    <div id="content"></div>
+  </dialog>
+</body>
+</html>
