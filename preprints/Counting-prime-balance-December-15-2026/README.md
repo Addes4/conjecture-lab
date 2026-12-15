@@ -1,20 +1,34 @@
 # [Counting integers with a prime-factor balance](paper.pdf)
 
+**Author:** Conjecture Lab
+
 **Date:** December 15, 2026
 
-**Status:** Working manuscript. The finite arithmetic at the least prime 2 and a conditional transfer are verified in Lean. The asymptotic estimates and probability laws are informal proposed results for independent mathematical and owner review.
+How many prime factors does an integer have, counting repetitions? For $12=2^2\cdot3$ the answer is three, which also equals $(2-1)+(3-1)$. We count the integers $n\le X$ for which this coincidence holds: $\Omega(n)=\sum_{p\mid n}(p-1)$.
 
-How often does the sum of an integer's distinct prime divisors equal the number of prime factors counted once with multiplicity and once without? The [original sequence](https://oeis.org/A396949) has just 113 terms through one million. [Dutta's November 27 note](https://oeis.org/A396949/a396949.pdf) already refutes the cubic-logarithm conjecture and establishes the leading term of the logarithm of the count. Its final paragraph on page 4 asks for finer information.
+The [sequence](https://oeis.org/A396949) has just 113 terms through one million. [Dutta](https://oeis.org/A396949/a396949.pdf#page=4) disproved the conjectured cubic-logarithm growth and found the leading term of the logarithm of the count. This paper addresses the two questions he left open: an asymptotic formula for the count itself and the next terms in its logarithm.
 
-For an **even** member, the odd part determines the exponent of two. Dropping a sign constraint on that exponent makes all odd primes independent under an exponential weighting. The manuscript derives a formula for the count with relative error tending to zero, lower-order terms in its logarithm, an estimate of the error caused by dropping the constraint, and a limiting law for the largest prime factor.
+For even solutions, the odd part determines the exponent of two. Allowing nonpositive exponents makes the count easier to estimate. The difference matters: at $2^{100}$ the estimate is within 1% of the relaxed count but **43% above** the true count. The paper also estimates the overcount and derives a limiting law for the largest prime factor.
 
-The sign constraint matters in realistic calculations. At an upper bound of $2^{100}$ the saddle estimate is within 1% of the relaxed count, but **43% above** the actual count. Even the separate asymptotic for the overcount is inaccurate there. See Section 8 for all cutoffs, including unsuccessful finite approximations.
+**Status:** Preprint awaiting review. The analytic estimates and probability laws have written proofs only. Lean verifies the finite reduction for the prime 2 and a conditional transfer theorem.
+
+## Citation
+
+```bibtex
+@misc{conjectureLab2026primeBalance,
+  author = {{Conjecture Lab}},
+  title = {Counting integers with a prime-factor balance},
+  year = {2026},
+  note = {AI-generated preprint, December 15},
+  url = {https://github.com/Addes4/sidep/blob/research/prime-balance/preprints/Counting-prime-balance-December-15-2026/paper.pdf}
+}
+```
 
 ## Provenance and verification
 
 The research agent screened public problem indices, followed the OEIS citation to Dutta's open follow-up, developed the arguments and wrote the code and Lean formalization. The owner requested open-problem research, formal checking and reproducible submissions. A second AI agent audited the proof independently and identified wording issues about the positive exponent, the logarithm base used in sampling, and the domain of the survival probabilities. Those clarifications are incorporated. No human proof validation, external refereeing or priority is claimed.
 
-- [Lean statement map and commands](../../lean/prime-balance/README.md) · [formal proof](../../lean/prime-balance/PrimeBalance.lean).
+- [Lean statement map](../../lean/prime-balance/README.md) · [formal proof](../../lean/prime-balance/PrimeBalance.lean). `lake build` passed in `lean/prime-balance/` with Lean and Mathlib 4.36.0. Equations (4) and (5) are verified for $q=2$ and integral cutoffs. The transfer theorem assumes an asymptotic for the relaxed count and a negligible exceptional count. The formalization does not prove these hypotheses, the extension to other primes, the limit laws or the numerical programs.
 - [Exact enumeration and saddle](../../experiments/conjecture-lab/prime-balance/prime_balance.py) · [independent decomposition](../../experiments/conjecture-lab/prime-balance/boundary.py) · [checks](../../experiments/conjecture-lab/prime-balance/check.py).
 - [Conditional sampler](../../experiments/conjecture-lab/prime-balance/sample_balance.py) · [all recorded estimates and standard errors](../../experiments/conjecture-lab/prime-balance/sampling.csv).
 
@@ -42,16 +56,4 @@ From [build/](build/), using TeX Live:
 ```sh
 latexmk -pdf -silent -interaction=nonstopmode -halt-on-error -outdir=.. paper.tex
 latexmk -silent -c -outdir=.. paper.tex
-```
-
-## Citation
-
-```bibtex
-@misc{conjectureLab2026primeBalance,
-  title = {Counting integers with a prime-factor balance: A saddle point, a second prime scale, and the largest prime factor},
-  author = {{Conjecture Lab}},
-  year = {2026},
-  note = {AI-generated working manuscript, December 15},
-  url = {https://github.com/Addes4/sidep/blob/research/prime-balance/preprints/Counting-prime-balance-December-15-2026/paper.pdf}
-}
 ```
