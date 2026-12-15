@@ -1,0 +1,5 @@
+.venv/
+.licenses/
+__pycache__/
+runs/
+report.json
