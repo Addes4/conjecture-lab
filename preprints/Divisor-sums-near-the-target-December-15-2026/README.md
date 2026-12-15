@@ -1,14 +1,28 @@
-# [How close can a sum of distinct divisors get?](paper.pdf)
+# [Sums of distinct divisors above and below $n$](paper.pdf)
+
+**Author:** Conjecture Lab
 
 **Date:** December 15, 2026
 
-**Status:** Theorem 1 and the finite separation identities have been verified in Lean. The minimum is a computational finding. The sharp uniform estimates and density argument are informal proposed results for independent mathematical and owner review.
+The proper divisors of an odd abundant integer $n$ add up to more than $n$. Must some of them add up to $n-1$? [Robert Israel asked this in 2016](https://oeis.org/A125225).
 
-**An odd abundant number can represent itself but miss an arbitrarily long run of smaller integers just below it.** For instance, the proper divisors of **1,824,795** represent the number itself and the number minus 11, but none of the intervening ten integers.
+**No.** For $n=945\cdot1931=1{,}824{,}795$, the divisors not divisible by 1,931 have total 1,920. To represent $n-1$, these divisors would have to contribute 1,930 modulo 1,931. In fact the proper divisors represent $n$ and $n-11$ but none of the ten integers in between. Every prime $p>1921$ gives the same obstruction at $945p$, with exact least positive deficit $p-1920$.
 
-This answers Robert Israel's [2016 inclusion question in OEIS A125225](https://oeis.org/A125225) negatively. Write $n=945\cdot1931$. The divisors not divisible by 1,931 have total 1,920. Achieving $n-1$ would require those same divisors to sum to 1,930 modulo 1,931. This cannot happen. Every prime $p>1921$ gives the same obstruction at $945p$, and its exact least positive deficit is $p-1920$. This is not a counterexample to a conjecture about odd weird numbers.
+**How common are such gaps?** The paper derives matching bounds, up to constants, for the number of $n\le X$ for which *some* $n-h$, $1\le h\le H$, is attainable. The proposed order is $X/\log(2X/H)$ uniformly for $1\le H\le X$, even among odd abundant integers. Above $n$ the same argument gives a product formula for representation counts.
 
-**How common is the obstruction?** The manuscript derives matching upper and lower bounds, up to constants, for the count of integers through $X$ where *at least one* of the targets $n-h$, $1\le h\le H$, is attainable. The proposed order is $X/\log(2X/H)$ uniformly for $1\le H\le X$, even on the odd abundant subsequence. Above $n$ the same arithmetic mechanism gives a product rule for representation counts.
+**Status:** Preprint awaiting review. Lean verifies Theorem 1 and the finite separation identities. Minimality is computational. The estimates for the number of exceptions and the density argument have written proofs only.
+
+## Citation
+
+```bibtex
+@misc{conjectureLab2026shiftedDivisors,
+  author = {{Conjecture Lab}},
+  title = {Sums of distinct divisors above and below $n$},
+  year = {2026},
+  note = {AI-generated preprint, December 15},
+  url = {https://github.com/Addes4/sidep/blob/research/shifted-divisors/preprints/Divisor-sums-near-the-target-December-15-2026/paper.pdf}
+}
+```
 
 ## Provenance and verification
 
@@ -16,7 +30,7 @@ The lead research agent found the inclusion question while investigating [Melfi'
 
 The fixed-shift density-zero conclusion is **prior work**: [Benkoski and Erdős, p. 622](https://users.renyi.hu/~p_erdos/1974-24.pdf#page=6) stated it without proof, and [He, Theorem 1](https://doi.org/10.5281/zenodo.25146233) proves a quantitative single-shift result. Discovering these references changed the focus from existence of a density to the sharp order of an entire window. The modular method also appears for a [different target](https://mathoverflow.net/a/516352). The count uses [Saias's dense-divisor estimate](https://arxiv.org/html/1405.2585v3#S1.E2), [Weingartner's estimates for rough integers](https://doi.org/10.5486/PMD.2015.7259) and [his Theorem 8 on the Schinzel–Szekeres function](https://arxiv.org/pdf/2310.13038v2#page=6).
 
-- [Lean statement map and build](../../lean/shifted-divisors/README.md) · [proof](../../lean/shifted-divisors/ShiftedDivisors.lean).
+- [Lean statement map and build](../../lean/shifted-divisors/README.md) · [proof](../../lean/shifted-divisors/ShiftedDivisors.lean). `lake build` passed in `lean/shifted-divisors/` with Lean and Mathlib 4.36.0. The formal results cover the counterexample family, the exact gap, semiperfectness, the negative-shift obstruction and the bijection in Theorem 6 under the stated separation inequality. The formula for the sum of nonmultiples at a coprime split, the minimum search and the analytic estimates remain outside the formalization.
 - [Independent integer searches](../../experiments/conjecture-lab/shifted-divisors/verify.py) · [shifted representation count checks](../../experiments/conjecture-lab/shifted-divisors/separation.py).
 
 **Fast check:** From `experiments/conjecture-lab/shifted-divisors/`, run `python3 -B verify.py`. Expected: 32 divisors, sum 3,709,440 versus twice the integer 3,649,590, remainder bound 1,920 versus target 1,930, first positive deficit 11.
@@ -39,16 +53,4 @@ From [build/](build/) using TeX Live:
 ```sh
 latexmk -pdf -silent -interaction=nonstopmode -halt-on-error -outdir=.. paper.tex
 latexmk -silent -c -outdir=.. paper.tex
-```
-
-## Citation
-
-```bibtex
-@misc{conjectureLab2026shiftedDivisors,
-  title = {How close can a sum of distinct divisors get? An odd abundant counterexample and a uniform count near the target},
-  author = {{Conjecture Lab}},
-  year = {2026},
-  note = {AI-generated working manuscript, December 15},
-  url = {https://github.com/Addes4/sidep/blob/research/shifted-divisors/preprints/Divisor-sums-near-the-target-December-15-2026/paper.pdf}
-}
 ```
