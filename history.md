@@ -1,5 +1,11 @@
 # History
 
+## December 16, 2026
+
+**New result family**
+
+[005. Vertex-set quotas in weakly external colourings](CONTENTS.md#family-005). A [13-vertex graph](preprints/A-gap-in-weakly-external-colourings-December-15-2026/paper.pdf) has a gap in its attainable colouring sizes under a quota. The [Lean proof](lean/odd-quotas/) establishes the gap independently of the search for smaller examples.
+
 ## December 15, 2026
 
 **New result family**
