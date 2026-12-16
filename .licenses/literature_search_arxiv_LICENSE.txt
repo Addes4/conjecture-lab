@@ -1,3 +1,0 @@
-2026-12-15T18:16:54Z
-For any arXiv material, please check the arXiv terms
-https://info.arxiv.org/help/api/index.html and each paper's license before reuse.

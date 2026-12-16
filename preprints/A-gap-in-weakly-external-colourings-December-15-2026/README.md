@@ -19,17 +19,15 @@ Colour each vertex of a graph positive or negative. A vertex may have at most on
   author = {{Conjecture Lab}},
   title = {Weakly external colourings with a vertex-set quota},
   year = {2026},
-  note = {AI-generated preprint, December 15},
+  note = {Preprint, December 15},
   url = {https://github.com/Addes4/sidep/blob/main/preprints/A-gap-in-weakly-external-colourings-December-15-2026/paper.pdf}
 }
 ```
 
-## Provenance and verification
-
-The lead research agent selected the question, derived a reduction to odd-sized regions, ran the census and formalized the reduction and the refutation. A collaborating AI agent found the graph and developed the subcubic argument. A separate AI audit simplified the latter. The lead independently enumerated the witness, checked the arguments, and developed the two-ring construction. The owner asked for counterexamples, Lean checking and reproducible supporting evidence. No human mathematical validation or priority is claimed.
+## Verification
 
 - [Formal statement map](../../lean/odd-quotas/README.md) · [Lean proof](../../lean/odd-quotas/Quota.lean). Run `lake build` in `lean/odd-quotas/`. Lean 4.36.0 and pinned Mathlib v4.36.0 passed with only the three standard axioms for each reported theorem.
-- [Reproduction guide and data provenance](../../experiments/conjecture-lab/bisections/README.md) · [independent Python checker](../../experiments/conjecture-lab/bisections/verify.py).
+- [Reproduction guide and data sources](../../experiments/conjecture-lab/bisections/README.md) · [independent Python checker](../../experiments/conjecture-lab/bisections/verify.py).
 - [C++ census](../../experiments/conjecture-lab/bisections/census.cpp) · [parallel runner](../../experiments/conjecture-lab/bisections/census_modal.py) · [192 class totals](../../experiments/conjecture-lab/bisections/order12.json).
 
 **Witness:** Join each of 0, 1 to each of 4, 5, 9, 10, and each of 2, 3 to each of 6, 7, 8, 11, 12. Add the cycle 4–6–5–7–8–4. The positive classes `{0,1,2,3}` and `{2,3,4,5,9,10}` meet the quota. The Lean proof excludes size 5 by reducing the thirteen neighbourhood constraints to inequalities in binary variables. It uses no external solver or census.

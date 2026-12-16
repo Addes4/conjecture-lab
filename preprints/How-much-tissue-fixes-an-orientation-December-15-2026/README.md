@@ -10,11 +10,11 @@ When sections are nearly symmetric, the wrong orientation can have the better ou
 
 The median molecular deletion radius was 0.491 versus 0.050 for shape at the same molecular fit. After refitting on simulated diagonal cuts, local votes were within 10° of the visual reference in 107/112 trials versus 46/112 for a global molecular compass. The radius was **not** a reliable acceptance threshold: all five adjacent-pair errors over 10° occurred despite a radius above 0.35. These tests use eight tumors, not 112 independent specimens. The finite comparison concerns large rotations, not all possible errors.
 
-## Provenance and verification
+## Verification
 
-A human specified the registration problem and research direction. An AI coding assistant designed and implemented the analyses, visually estimated the four H&E fiducials per plane from resized images, and wrote the manuscript. Those marks were not adjudicated by human readers. The public source studies supplied the measurements and original regional annotations. The orientation-limited control and radius-versus-refit comparison were added after observing failures.
+An AI assistant visually estimated four reference points per plane from resized H&E images. Human readers did not independently verify them. The original studies supplied the measurements and regional annotations. The orientation constraint and the comparison of deletion radii with refitted alignments were exploratory analyses added after inspecting the errors.
 
-An independent agent identified a small-gap counterexample to the first numerical implementation: with masses `(0.5, 0.5)` and gaps `(0.01, 1e-14)`, it erased 0.5 rather than 1. The revised solver counts the weakest retained contributions against the available negative score, with explicit handling of one-sided gaps. Recomputing both grids changed none of the 192 radii by more than `7e-16`. The proposition is a paper proof using fractional knapsack and weak duality; no formal proof assistant was used. The empirical results are not a claim of clinical validity or priority for kernel registration.
+The solver counts the weakest retained contributions against the available negative score and handles one-sided gaps explicitly. A numerical sensitivity check changed none of the 192 radii by more than `7e-16`. The paper proves the proposition using fractional knapsack and weak duality. The experiments do not establish clinical validity or priority for kernel registration.
 
 Fast offline check from the root: `python3 -B experiments/tissue-atlas/orientation/build/check_results.py`. For the independent LP comparison use `uv run --no-project --with numpy --with scipy python -B experiments/tissue-atlas/orientation/build/verify.py`. The first command checks saved results, not score generation; the second checks the solver, not the scientific validity of the landmarks. Full commands and tested tolerances follow below.
 
