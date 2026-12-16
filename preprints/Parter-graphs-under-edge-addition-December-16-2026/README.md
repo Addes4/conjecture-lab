@@ -46,6 +46,6 @@ gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=png16m -dTextAlphaBits=4 -dGraphicsAlph
   title = {Parter graphs under edge addition: every yes--no pattern occurs},
   year = {2026},
   note = {Preprint, December 16},
-  url = {https://github.com/Addes4/sidep/tree/research/short-counterexamples/preprints/Parter-graphs-under-edge-addition-December-16-2026}
+  url = {https://github.com/Addes4/conjecture-lab/blob/17f523db8456f204e707b3ff5fd1d51adda2da33/preprints/Parter-graphs-under-edge-addition-December-16-2026/paper.pdf}
 }
 ```
