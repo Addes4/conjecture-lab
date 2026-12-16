@@ -210,16 +210,21 @@ count $L$ and the level $h$ of the first endpoint. At a first branch,
 it also determines the largest child-tree order and its multiplicity.
 \end{lemma}
 \begin{proof}
-The order follows from total size. For $n\ge2$,
+The order follows from total size. Lillo and Rosas
+\cite[Remark~7.8]{LR} give the following identity and the recovery
+of the leaf count for $n\ge3$:
 \begin{equation}\label{eq:leaves}
  e_{n-1}(T)=\frac{L}{(n-1)n}+\frac{\ind_{\{\text{root unary}\}}}{n}.
 \end{equation}
 The root component can omit one leaf; the only other possibility is
 the entire child tree at a unary root. Formula~\eqref{eq:fringe}
 gives these contributions. The root is unary precisely when
-$e_{n-1}>1/n$, so $L$ is determined. The case $n=1$ is immediate.
+$e_{n-1}>1/n$, so $L$ is determined. The identity also holds for
+$n=2$: the unique tree has one leaf and $e_1=1$. The case $n=1$ is
+immediate.
 
-We need the following bound, with $a=|R|$:
+To go beyond the leaf count and recover the initial path and largest
+child trees, we use the following bound, with $a=|R|$:
 \begin{equation}\label{eq:probability}
  r_a^d(R)=\frac1{a+d},\qquad
  0<r_k^d(R)\le\frac1{k+2d+1}\quad(1\le k<a).
@@ -1365,7 +1370,7 @@ A. Lillo and M. Rosas,
 \emph{Record partitions determine rooted forests: a Hopf-algebraic approach},
 \href{https://arxiv.org/abs/2612.18870v1}{arXiv:2612.18870v1},
 December 11, 2026.
-See especially Sections~6 and~8 and the
+See especially Sections~6 and~8, Remark~7.8 and the
 \href{https://github.com/adrianlillo/record_symmetric_function}{accompanying computations}.
 \end{thebibliography}
 \end{document}
