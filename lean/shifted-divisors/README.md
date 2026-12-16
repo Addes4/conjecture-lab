@@ -27,6 +27,7 @@ The [original module](ShiftedDivisors.lean) uses Mathlib's `Nat.divisors` and `N
 | [Mertens](ShiftedDivisors/Mertens.lean): `Mertens.A_bounds`, `Mertens.V_bounds`, `Mertens.mass_split`, `Mertens.moment_split` | Two-sided estimates for finite sums and products over primes, and local conservation identities. |
 | [DenseLower](ShiftedDivisors/DenseLower.lean): `DenseLower.crossingMass_bounds`, `DenseLower.weighted_window`, `DenseLower.denseRoughUpTo_card_lower` | Global stopping estimates, a positive weighted slice of 11-dense integers with prime factors above 7 and a pointwise lower count. |
 | [RoughLower](ShiftedDivisors/RoughLower.lean): `roughUpTo_card_lower_rpow`, `roughUpTo_sigma_tail_cube`, `goodRoughProducts_card_lower` | Lower count of rough integers, averaging away large divisor sums, and distinct surviving products under explicit slice conditions. |
+| [Lower](ShiftedDivisors/Lower.lean): `dense945Products_count_lower`, `window_bounds`, `positive_shift_bounds` | Lemma 5 and the complete uniform Theorem 2 inequality chain for real $X\ge1890$, $1\le H\le X$. Theorem 6 sharpness holds already for odd abundant integers with some positive proper representation count at $n+h$ but no representation of $h$, for $X\ge1890$ and $2\le H\le X$. Both comparison constants are independent of $X,H$. |
 
 The proof uses finite telescoping and Chebyshev estimates to supply the inequalities needed in place of stronger quoted asymptotics. It does not assert a formalization of every stronger theorem in the cited literature.
 
@@ -36,4 +37,4 @@ The proof uses finite telescoping and Chebyshev estimates to supply the inequali
 
 The optional command `python3 -B ShiftedDivisors/Minimum/generate.py` compares regenerated hints byte for byte. Neither the generator nor an external census is part of the proof. The `IsLeast` result does not verify the paper's separate descriptive census totals or computational Table 1.
 
-The individual follow-up modules built successfully and their printed axiom checks reported only `propext`, `Classical.choice` and `Quot.sound`. The [checklist](PROGRESS.md) distinguishes these from the remaining uniform lower-bound assembly and clean integration check.
+The clean remote build passed, including all thirteen principal `#print axioms` reports in `DivisorProofs.lean`, each with `[propext, Classical.choice, Quot.sound]`. The [checklist](PROGRESS.md) records the input digest, versions and remaining scope boundaries.
