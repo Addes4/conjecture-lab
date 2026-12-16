@@ -1,0 +1,43 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scaled=.96]{helvet}
+\usepackage{microtype}
+\input{graphs}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\definecolor{quiet}{HTML}{405B70}
+\definecolor{rulecolour}{HTML}{CAD7DC}
+\newcommand{\state}[5]{%
+  \node[inner sep=0pt] at (#1,291) {\resizebox{230bp}{!}{\edgegraph{#2}}};
+  \node[font=\bfseries\fontsize{21}{24}\selectfont,text=#5] at (#1,187) {#4};
+  \node[font=\fontsize{15}{18}\selectfont,text=quiet] at (#1,158) {#3 edges};
+}
+\begin{document}
+\sffamily
+\begin{tikzpicture}[x=1bp,y=1bp,text=graphink]
+  \path[fill=white] (0,0) rectangle (960,540);
+  \node[anchor=west,font=\bfseries\fontsize{13}{16}\selectfont,text=positive]
+    at (41,499) {\textls[100]{PARTER GRAPHS\quad / \quad 10 VERTICES}};
+  \node[anchor=west,font=\bfseries\fontsize{33}{39}\selectfont]
+    at (40,454) {One edge breaks it. A second restores it.};
+  \draw[rulecolour,line width=.9bp] (44,411)--(916,411);
+  \state{167}{0}{14}{YES}{positive}
+  \state{480}{1}{15}{NO}{negative}
+  \state{793}{2}{16}{YES}{positive}
+  \foreach \pos in {323.5,636.5}{
+    \draw[quiet,line width=1.5bp,line cap=round] (\pos-15,291)--(\pos+15,291)
+      (\pos+8,298)--(\pos+15,291)--(\pos+8,284);
+  }
+  \draw[rulecolour,line width=.9bp] (44,127)--(916,127);
+  \node[anchor=west,font=\bfseries\fontsize{17}{22}\selectfont] at (41,94)
+    {Can a real symmetric matrix with this graph have an inverse with a zero diagonal?};
+  \node[anchor=west,font=\fontsize{15}{20}\selectfont,text=quiet] at (41,62)
+    {Each edge must have a nonzero weight. All weights and diagonal entries may be chosen anew.};
+  \node[anchor=west,font=\fontsize{11}{14}\selectfont,text=quiet] at (41,25)
+    {Starting graph: Arunkumar \& Samanta, 2026\quad / \quad Question: Raickwade, Conjecture 2};
+  \node[anchor=east,font=\bfseries\fontsize{11}{14}\selectfont] at (919,25)
+    {\textls[60]{CONJECTURE LAB}};
+\end{tikzpicture}
+\end{document}

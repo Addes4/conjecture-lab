@@ -1,0 +1,28 @@
+% The two copies of K_{2,3} face each other. The verticals are the only
+% optional edges; every vertex has the same position in all three panels.
+\definecolor{graphink}{HTML}{143555}
+\definecolor{inserted}{HTML}{D84C22}
+\definecolor{positive}{HTML}{006D60}
+\definecolor{negative}{HTML}{AC3515}
+\newcommand{\edgegraph}[1]{%
+  \begin{tikzpicture}[x=1cm,y=1cm,draw=graphink,line cap=round,line width=1pt]
+    \foreach \side in {-1,1}{
+      \foreach \dist in {1.15,1.80,2.55}{
+        \draw (\side*.62,1.40)--(\side*\dist,0)--(\side*.62,-1.40);
+      }
+    }
+    \foreach \level in {-1.40,1.40}{
+      \draw (-.62,\level)--(.62,\level);
+    }
+    \ifnum#1>0 \draw[inserted,line width=2.8pt] (-.62,1.40)--(-.62,-1.40);\fi
+    \ifnum#1>1 \draw[inserted,line width=2.8pt] (.62,1.40)--(.62,-1.40);\fi
+    \foreach \side in {-1,1}{
+      \foreach \dist in {1.15,1.80,2.55}{
+        \filldraw[fill=white] (\side*\dist,0) circle (2.65pt);
+      }
+      \foreach \level in {-1.40,1.40}{
+        \fill[graphink] (\side*.62,\level) circle (3.6pt);
+      }
+    }
+  \end{tikzpicture}%
+}
