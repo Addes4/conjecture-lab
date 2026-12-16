@@ -20,3 +20,11 @@ The modules include `#print axioms` commands. Each reported declaration below us
 In `Sidep.Quota.Witness`, `four` and `six` give legal colourings and `not_five` excludes the intermediate size. The declarations `counterexample` and `refute_universal` establish the failure of the quota conjecture. Separately, `Sidep.Quota.graph_reduction` reduces the tests to the unrestricted case and minimum quotas on odd sets.
 
 The degree threshold and the infinite family have written proofs. Minimality depends on a [computational census](../experiments/conjecture-lab/bisections/).
+
+## [006. Sums of distinct divisors near their target](../CONTENTS.md#family-006)
+
+[Paper](../preprints/Divisor-sums-near-the-target-December-15-2026/paper.pdf) · [Statement map](shifted-divisors/) · [ShiftedDivisors.lean](shifted-divisors/ShiftedDivisors.lean)
+
+In `Sidep.ShiftedDivisors`, `family` and `sharp_gap` establish the obstruction and exact deficit for $945p$ with prime $p>1921$. The declaration `semiperfect_multiple` covers all positive multiples of 945. Under the separation inequality in the statement map, `representation_product` counts representations by splitting a choice of divisors into two independent choices.
+
+The [minimum searches](../experiments/conjecture-lab/shifted-divisors/verify.py) are computational. The estimates for the frequency of attainable shifts and the density conclusions have written proofs.

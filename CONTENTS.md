@@ -77,3 +77,19 @@ For graphs of maximum degree at most five, the answer is yes under the local rul
 **Evidence.** Lean verifies the counterexample to [Conjecture 9.5](https://arxiv.org/html/2612.19394v1#S9.Thmtheorem5) and a reduction to odd-sized sets. We also enumerated all 8,192 colourings. The paper gives written proofs that the quota property holds through maximum degree three and can fail at four. The search for smaller examples provides computational evidence for minimality.
 
 [Source and citation](preprints/A-gap-in-weakly-external-colourings-December-15-2026/) · [Lean statements](lean/odd-quotas/) · [Witness and search protocol](experiments/conjecture-lab/bisections/)
+
+<a id="family-006"></a>
+
+## 006. Sums of distinct divisors near their target
+
+*Number theory · Additive combinatorics*
+
+An integer is abundant if its positive divisors smaller than itself add up to more than the integer. For an odd abundant number, can some of those divisors always add up to one less than the number?
+
+### [Sums of distinct divisors above and below n](preprints/Divisor-sums-near-the-target-December-15-2026/paper.pdf)
+
+**1,824,795** answers [Robert Israel’s question](https://oeis.org/A125225) in the negative. Distinct proper divisors can sum to the number itself. The next attainable sum below it is **1,824,784**, leaving a gap of ten integers. For every prime $p>1921$, the first attainable sum below $945p$ falls short by exactly $p-1920$.
+
+**Evidence.** Lean verifies the infinite family, the exact gap and the representation count identity under its stated hypothesis. Two searches agreed that all 3,629 smaller odd abundant integers can represent their predecessor. This minimality result is computational. The paper uses written arguments to estimate how often at least one nearby target can be reached.
+
+[Source and citation](preprints/Divisor-sums-near-the-target-December-15-2026/) · [Lean statements](lean/shifted-divisors/) · [Minimum searches](experiments/conjecture-lab/shifted-divisors/verify.py) · [Representation tests](experiments/conjecture-lab/shifted-divisors/separation.py)

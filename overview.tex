@@ -196,4 +196,50 @@ is independent of that search.
 \href{https://github.com/Addes4/sidep/tree/main/lean/odd-quotas}{Lean statements}
 \quad$\cdot$\quad
 \href{https://github.com/Addes4/sidep/tree/main/experiments/conjecture-lab/bisections}{Witness and census}
+\newpage
+\section*{006. Sums of distinct divisors near their target}
+\textit{Number theory, additive combinatorics}
+
+\subsection*{Can a sum reach the preceding integer?}
+The proper divisors of a positive integer $n$ are its positive divisors
+smaller than $n$. If their sum exceeds $n$, we call the number abundant.
+Robert Israel asked whether the proper divisors of every odd abundant
+integer can represent $n-1$, using each divisor at most once.
+
+Take $n=945\cdot1931=1{,}824{,}795$. Its proper divisors can represent
+$n$ itself and $n-11$. They miss every integer in between.
+
+\subsection*{Why the ten missing sums are unavoidable}
+Since 1,931 is prime, every divisor comes from one of two lists.
+The first contains the divisors of 945. The second contains those same
+divisors multiplied by 1,931.
+
+The first list sums to 1,920. A total strictly below $945\cdot1931$
+can use at most $944\cdot1931$ from the second list. Adding the two
+bounds gives
+\[
+  944\cdot1931+1920=1{,}824{,}784=n-11.
+\]
+To reach that bound, start with the proper divisors of 945, which
+sum to 975. Omit $1,3,5,7,15$ to leave 944, multiply the remaining
+divisors by 1,931 and include all of the first list. To reach $n$
+itself, omit only 3 and 27 from the proper divisors of 945, then
+multiply the remaining divisors by 1,931.
+
+\subsection*{How far the result extends}
+For every prime $p>1921$, the first attainable sum below $945p$ falls
+short by $p-1920$. Lean verifies the infinite family and exact gap.
+Two computational searches found a representation of the preceding
+integer for all 3,629 odd abundant numbers below 1,824,795.
+
+A separate written argument counts integers $n\le X$ for which at
+least one of the targets $n-h$ with $1\le h\le H$ is attainable.
+The paper gives upper and lower bounds of order $X/\log(2X/H)$,
+even among odd abundant integers, for $1\le H\le X$ and large $X$.
+
+\href{https://github.com/Addes4/sidep/blob/main/preprints/Divisor-sums-near-the-target-December-15-2026/paper.pdf}{Manuscript}
+\quad$\cdot$\quad
+\href{https://github.com/Addes4/sidep/tree/main/lean/shifted-divisors}{Lean statements}
+\quad$\cdot$\quad
+\href{https://github.com/Addes4/sidep/tree/main/experiments/conjecture-lab/shifted-divisors}{Integer searches}
 \end{document}

@@ -2,6 +2,8 @@
 
 **Author:** Conjecture Lab
 
+**Family:** [006. Sums of distinct divisors near their target](../../CONTENTS.md#family-006)
+
 **Date:** December 15, 2026
 
 The proper divisors of an odd abundant integer $n$ add up to more than $n$. Must some of them add up to $n-1$? [Robert Israel asked this in 2016](https://oeis.org/A125225).
@@ -10,7 +12,7 @@ The proper divisors of an odd abundant integer $n$ add up to more than $n$. Must
 
 **How common are such gaps?** The paper derives matching bounds, up to constants, for the number of $n\le X$ for which *some* $n-h$, $1\le h\le H$, is attainable. The proposed order is $X/\log(2X/H)$ uniformly for $1\le H\le X$, even among odd abundant integers. Above $n$ the same argument gives a product formula for representation counts.
 
-**Status:** Preprint awaiting review. Lean verifies Theorem 1 and the finite separation identities. Minimality is computational. The estimates for the number of exceptions and the density argument have written proofs only.
+**Status:** Working paper. No external peer review. Lean verifies Theorem 1 and the finite separation identities. Minimality is computational. The estimates for the number of exceptions and the density argument have written proofs only.
 
 ## Citation
 
@@ -20,7 +22,7 @@ The proper divisors of an odd abundant integer $n$ add up to more than $n$. Must
   title = {Sums of distinct divisors above and below $n$},
   year = {2026},
   note = {AI-generated preprint, December 15},
-  url = {https://github.com/Addes4/sidep/blob/research/shifted-divisors/preprints/Divisor-sums-near-the-target-December-15-2026/paper.pdf}
+  url = {https://github.com/Addes4/sidep/blob/main/preprints/Divisor-sums-near-the-target-December-15-2026/paper.pdf}
 }
 ```
 
@@ -32,6 +34,8 @@ The fixed-shift density-zero conclusion is **prior work**: [Benkoski and Erdős,
 
 - [Lean statement map and build](../../lean/shifted-divisors/README.md) · [proof](../../lean/shifted-divisors/ShiftedDivisors.lean). `lake build` passed in `lean/shifted-divisors/` with Lean and Mathlib 4.36.0. The formal results cover the counterexample family, the exact gap, semiperfectness, the negative-shift obstruction and the bijection in Theorem 6 under the stated separation inequality. The formula for the sum of nonmultiples at a coprime split, the minimum search and the analytic estimates remain outside the formalization.
 - [Independent integer searches](../../experiments/conjecture-lab/shifted-divisors/verify.py) · [shifted representation count checks](../../experiments/conjecture-lab/shifted-divisors/separation.py).
+
+**Editorial verification.** The editor rebuilt the PDF byte for byte, recompiled the Lean proof and independently checked the attainable sums for 1,824,795. Rerunning both minimum searches gave the same 3,629 earlier successes. The finite separation tests reproduced the counts below.
 
 **Fast check:** From `experiments/conjecture-lab/shifted-divisors/`, run `python3 -B verify.py`. Expected: 32 divisors, sum 3,709,440 versus twice the integer 3,649,590, remainder bound 1,920 versus target 1,930, first positive deficit 11.
 
