@@ -6,11 +6,11 @@
 
 How many prime factors does an integer have, counting repetitions? For $12=2^2\cdot3$ the answer is three, which also equals $(2-1)+(3-1)$. We count the integers $n\le X$ for which this coincidence holds: $\Omega(n)=\sum_{p\mid n}(p-1)$.
 
-The [sequence](https://oeis.org/A396949) has just 113 terms through one million. [Dutta](https://oeis.org/A396949/a396949.pdf#page=4) disproved the conjectured cubic-logarithm growth and found the leading term of the logarithm of the count. This paper addresses the two questions he left open: an asymptotic formula for the count itself and the next terms in its logarithm.
+The [sequence](https://oeis.org/A396949) has just 113 terms through one million. [Dutta](https://oeis.org/A396949/a396949.pdf#page=4) disproved the conjectured cubic-logarithm growth and found the leading term of the logarithm of the count. See also [Mapika's derivation](https://github.com/Mapika/open-math-agents/blob/8d8290c9290eb1543601fa5a9d5a2781e34d4799/research/prime-factor-counting-growth/count.md). Dutta's equation (4) and the calculation following it already eliminate the exponent of two and derive the logarithmic cost for a fixed prime support. Here we sum over all supports and quantify the error from dropping the positivity constraint.
 
 For even solutions, the odd part determines the exponent of two. Allowing nonpositive exponents makes the count easier to estimate. The difference matters: at $2^{100}$ the estimate is within 1% of the relaxed count but **43% above** the true count. The paper also estimates the overcount and derives a limiting law for the largest prime factor.
 
-**Status:** Preprint awaiting review. The analytic estimates and probability laws have written proofs only. Lean verifies the finite reduction for the prime 2 and a conditional transfer theorem.
+**Status:** Preprint under review. [Full Lean verification](../../lean/prime-balance/PROGRESS.md) is required before publication. The analytic and probabilistic conclusions are not yet formally established end to end.
 
 ## Citation
 

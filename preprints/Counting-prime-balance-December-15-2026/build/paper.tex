@@ -59,8 +59,9 @@ disproved \cite{dutta,prior}. Dutta \cite[Theorem~2]{dutta} proved
 \[
                       \log A(2^t)\sim\sqrt{t\log t}.
 \]
-He left open the secondary terms in this estimate and an asymptotic
-equivalent for $A(X)$ itself \cite[p.~4]{dutta}. The two questions
+See also Mapika \cite{mapika} for a derivation of this leading term.
+Dutta left open the secondary terms and an asymptotic equivalent for
+$A(X)$ itself \cite[p.~4]{dutta}. The two questions
 differ substantially: even a factor of $t$ in $A(2^t)$ changes its
 logarithm by just $\log t$. Theorem~\ref{thm:count} addresses both.
 
@@ -75,12 +76,12 @@ gives $e=2,1,0$, respectively. The first two yield $12$ and $18$, while
 $27$ cannot be the odd part of an even solution. Odd solutions must be
 counted separately: $9$ itself qualifies as well.
 
-Dutta uses the prime $2$ to absorb excess multiplicity. We eliminate
-its exponent before choosing the other primes. Temporarily allowing
-$e\le0$ leaves a single size constraint on $m$, with a separate
-contribution from each odd prime. The resulting count has the right
-asymptotic size. To measure its error, we repeat the construction with
-$3$ in place of $2$.
+For a fixed support, Dutta \cite[p.~4, equation~(4) and the calculation
+that follows]{dutta} already eliminates the exponent of $2$ and obtains
+the logarithmic cost with increments $\log_2(p/2)$. We sum over all
+supports, temporarily allowing $e\le0$, and estimate the contribution
+of the excluded exponents. To find its main term we repeat the
+construction with $3$ in place of $2$.
 
 \subsection*{The counting formula}
 
@@ -680,7 +681,11 @@ saddle point alone, without an independent count of solutions.
 June 11, 2026. Entry consulted December 15, 2026.
 \bibitem{dutta} M. Dutta, \href{https://oeis.org/A396949/a396949.pdf}
 {\emph{The counting conjecture for OEIS A396949}}, November 27, 2026,
-Theorems 1--2 and the final paragraph of p.~4.
+Theorems 1--2, equation~(4) and the final paragraph of p.~4.
+\bibitem{mapika} Mapika,
+\href{https://github.com/Mapika/open-math-agents/blob/8d8290c9290eb1543601fa5a9d5a2781e34d4799/research/prime-factor-counting-growth/count.md}
+{\emph{Counting the integers with $\omega(k)+\Omega(k)=\operatorname{sopf}(k)$}},
+open-math-agents, revision \texttt{8d8290c}.
 \bibitem{prior} Left to Solve, \href{https://lefttosolve.com/p/oeis-a396949}
 {A396949: Lean refutation of the cubic-logarithm estimate},
 \href{https://github.com/lefttosolve2/open-math-agents/pull/16199}
