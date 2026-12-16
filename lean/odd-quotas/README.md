@@ -37,6 +37,6 @@ lake exe cache get
 LEAN_NUM_THREADS=1 lake build
 ```
 
-`QuotaProofs.lean` imports the proof modules and runs `#print axioms` on the principal conclusions. Use the generated `Case*.lean` files as included; the C++ and Python hint generators are **not** dependencies of the proof. The certificate checks do not use `native_decide`.
+`QuotaProofs.lean` imports the proof modules and runs `#print axioms` on the principal conclusions. The clean Linux build passed with zero warnings. All ten reports in the entry point returned `[propext, Classical.choice, Quot.sound]`. Use the generated `Case*.lean` files as included; the C++ and Python hint generators are **not** dependencies of the proof. The certificate checks do not use `native_decide`.
 
 **Scope boundary:** the graph counts in the published Table 2, the distributed job totals and negative-control observations are still experimental results. The mathematical minimum is addressed directly by a universal finite-graph theorem, rather than by equating the size of an external search with coverage.
