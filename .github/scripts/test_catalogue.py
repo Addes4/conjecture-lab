@@ -17,7 +17,7 @@ class CatalogueTest(unittest.TestCase):
         for name in ("experiments", "lean"):
             (self.root / name).mkdir()
             (self.root / name / "README.md").write_text("# Guide")
-        for name in ("README.md", "AGENTS.md", "CONTRIBUTING.md"):
+        for name in ("AGENTS.md", "CONTRIBUTING.md"):
             (self.root / name).write_text("[Read](CONTENTS.md)")
         (self.root / "history.md").write_text("[Entry](CONTENTS.md#family-001)")
         (self.root / "overview.tex").write_text(r"\section*{001. Example}")
@@ -25,13 +25,45 @@ class CatalogueTest(unittest.TestCase):
         (self.paper / "paper.pdf").write_bytes(b"%PDF-1.7")
         (self.paper / "build" / "paper.tex").write_text("Example")
         (self.paper / "README.md").write_text(
-            "[Map](../../CONTENTS.md#family-001)\n**Status:** Working paper\n## Provenance\nAgent study.\n## Build\n```bibtex\n")
+            "[Map](../../CONTENTS.md#family-001)\n**Status:** Working paper\n## Verification\nEnumeration reproduced.\n## Build\n```bibtex\n")
         self.index = self.root / "CONTENTS.md"
         self.index.write_text('<a id="family-001"></a>\n## 001. Example\n'
-                              '### [Paper](preprints/Example-December-15-2026/paper.pdf)\n')
+                              '### [Paper](preprints/Example-December-15-2026/paper.pdf)\n\n'
+                              '**Does it work?** Yes.\n\n**Checks** · [Data](experiments/)\n')
+        self.front = self.root / "README.md"
+        self.front.write_text("Intro\n<!-- results:start -->\n<!-- results:end -->\nAfter\n")
+        check(self.root, update=True)
 
     def test_valid(self):
         self.assertEqual(check(self.root), (1, 1))
+
+    def test_change_needs_refresh(self):
+        self.index.write_text(self.index.read_text().replace("Yes.", "Uncertain."))
+        with self.assertRaisesRegex(ValueError, "Stale results"):
+            check(self.root)
+        check(self.root, update=True)
+        result = self.front.read_text()
+        self.assertIn("[Does it work?](CONTENTS.md#family-001) | Uncertain.", result)
+        self.assertIn("[PDF](preprints/Example-December-15-2026/paper.pdf)", result)
+        self.assertTrue(result.startswith("Intro\n") and result.endswith("\nAfter\n"))
+        check(self.root, update=True)
+        self.assertEqual(self.front.read_text(), result)
+
+    def test_missing_evidence(self):
+        self.index.write_text(self.index.read_text().replace("[Data](experiments/)", "Data"))
+        with self.assertRaisesRegex(ValueError, "Missing evidence"):
+            check(self.root, update=True)
+
+    def test_lean_claim_needs_map(self):
+        self.index.write_text(self.index.read_text().replace("[Data]", "[Partial Lean]"))
+        with self.assertRaisesRegex(ValueError, "Lean statement map"):
+            check(self.root, update=True)
+
+    def test_missing_marker_preserves_readme(self):
+        self.front.write_text("No markers")
+        with self.assertRaisesRegex(ValueError, "results block"):
+            check(self.root, update=True)
+        self.assertEqual(self.front.read_text(), "No markers")
 
     def test_two_agents_allocate_same_family(self):
         self.index.write_text(self.index.read_text() * 2)
@@ -54,7 +86,7 @@ class CatalogueTest(unittest.TestCase):
             check(self.root)
 
     def test_unknown_family(self):
-        (self.root / "README.md").write_text("[Entry](CONTENTS.md#family-002)")
+        self.front.write_text(self.front.read_text() + "[Entry](CONTENTS.md#family-002)")
         with self.assertRaisesRegex(ValueError, "unknown family"):
             check(self.root)
 
@@ -63,10 +95,10 @@ class CatalogueTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unexpected project"):
             check(self.root)
 
-    def test_missing_provenance(self):
+    def test_missing_verification(self):
         readme = self.paper / "README.md"
-        readme.write_text(readme.read_text().replace("## Provenance", "## Notes"))
-        with self.assertRaisesRegex(ValueError, "Missing provenance"):
+        readme.write_text(readme.read_text().replace("## Verification", "## Notes"))
+        with self.assertRaisesRegex(ValueError, "Missing verification"):
             check(self.root)
 
     def test_broken_experiment_link(self):

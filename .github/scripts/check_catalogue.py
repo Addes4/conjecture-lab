@@ -1,5 +1,6 @@
 """Check the publication index, manuscript packages and their local links offline."""
 
+import argparse
 import re
 from datetime import datetime
 from pathlib import Path
@@ -9,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[2]
 FAMILY = re.compile(r'<a id="family-(\d{3,})"></a>\s+## (\d{3,})\. ', re.M)
 PAPER = re.compile(r'^### \[.+?\]\((preprints/[^/]+/paper\.pdf)\)', re.M)
 LINK = re.compile(r'\]\(([^)\s]+)\)')
+SUMMARY = re.compile(r'\n\n\*\*([^*\n]+\?)\*\* (.+)\n\n\*\*Checks\*\* · (.+)')
+START, END = "<!-- results:start -->", "<!-- results:end -->"
 
 
 def require(condition, message):
@@ -21,8 +24,8 @@ def check_pdf(path):
         require(stream.read(5) == b"%PDF-", f"Invalid PDF header in {path}")
 
 
-def check_links(root, doc, families):
-    for url in LINK.findall(doc.read_text()):
+def check_links(root, doc, families, text=None):
+    for url in LINK.findall(doc.read_text() if text is None else text):
         target = urlsplit(url)
         if target.scheme or target.netloc:
             continue
@@ -64,7 +67,28 @@ def check_paper_name(directory):
         raise ValueError(f"Invalid manuscript date in {directory.name}") from exc
 
 
-def check(root):
+def result_row(number, entry, body):
+    match = SUMMARY.match(body)
+    require(match, f"Missing question, finding or checks for {entry}")
+    question, finding, checks = match.groups()
+    require("|" not in match[0], f"Use &#124; for a vertical bar in the summary of {entry}")
+    require(LINK.search(checks), f"Missing evidence link for {entry}")
+    if "Lean" in checks:
+        require(re.search(r'\[[^]]*Lean[^]]*\]\(lean/[^)]+\)', checks),
+                f"Link the Lean statement map for {entry}")
+    return f"| [{question}](CONTENTS.md#family-{number}) | {finding} | [PDF]({entry}) · {checks} |"
+
+
+def render_results(readme, rows):
+    require(readme.count(START) == readme.count(END) == 1 and readme.index(START) < readme.index(END),
+            "Expected one results block in README.md")
+    before = readme.split(START)[0]
+    after = readme.split(END)[1]
+    table = "\n".join(["| Question | Finding | Evidence |", "| --- | --- | --- |", *rows])
+    return before + START + "\n\n" + table + "\n\n" + END + after
+
+
+def check(root, *, update=False):
     root = root.resolve()
     supporting_docs = list(check_layout(root))
     contents = (root / "CONTENTS.md").read_text()
@@ -75,6 +99,7 @@ def check(root):
         require((root / target).exists(), f"Broken overview link: {target}")
     families = set()
     papers = {}
+    rows = []
     headings = list(FAMILY.finditer(contents))
     require(headings and len(headings) == contents.count('id="family-'), "Bad family heading")
     for i, heading in enumerate(headings):
@@ -84,16 +109,18 @@ def check(root):
         require(f"CONTENTS.md#family-{number}" in history, f"Missing history for {number}")
         require(r"\section*{" + number + "." in overview, f"Missing overview for {number}")
         end = headings[i + 1].start() if i + 1 < len(headings) else len(contents)
-        entries = PAPER.findall(contents[heading.end():end])
+        entries = list(PAPER.finditer(contents, heading.end(), end))
         require(entries, f"No manuscripts in family {number}")
-        for entry in entries:
+        for paper in entries:
+            entry = paper[1]
             require(entry not in papers, f"Duplicate paper {entry}")
             papers[entry] = number
+            rows.append(result_row(number, entry, contents[paper.end():end]))
 
     released = {f"preprints/{p.name}/paper.pdf" for p in (root / "preprints").iterdir()
                 if p.is_dir()}
     require(set(papers) == released, f"Unmatched papers: {set(papers) ^ released}")
-    docs = [root / name for name in ("README.md", "CONTENTS.md", "history.md",
+    docs = [root / name for name in ("CONTENTS.md", "history.md",
                                      "AGENTS.md", "CONTRIBUTING.md")]
     for entry, number in papers.items():
         path = root / entry
@@ -105,13 +132,23 @@ def check(root):
         text = readme.read_text()
         for marker in (f"../../CONTENTS.md#family-{number}", "**Status:**", "## Build", "```bibtex"):
             require(marker in text, f"{readme} missing {marker}")
-        provenance = re.search(r"^## Provenance(?: and verification)?[ \t]*$(.*?)(?=^## |\Z)", text, re.M | re.S)
-        require(provenance and provenance[1].strip(), f"Missing provenance for {entry}")
+        verification = re.search(r"^## Verification[ \t]*$(.*?)(?=^## |\Z)", text, re.M | re.S)
+        require(verification and verification[1].strip(), f"Missing verification for {entry}")
     for doc in docs + supporting_docs:
         check_links(root, doc, families)
+    front = root / "README.md"
+    original = front.read_text()
+    expected = render_results(original, reversed(rows))
+    check_links(root, front, families, expected if update else original)
+    if update:
+        front.write_text(expected)
+    else:
+        require(original == expected, "Stale results table. Run python3 .github/scripts/check_catalogue.py --update")
     return len(families), len(papers)
 
 
 if __name__ == "__main__":
-    families, papers = check(ROOT)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--update", action="store_true", help="Refresh the results table in README.md")
+    families, papers = check(ROOT, update=parser.parse_args().update)
     print(f"Checked {families} result families and {papers} manuscript packages.")

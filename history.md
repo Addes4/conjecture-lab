@@ -2,6 +2,10 @@
 
 ## December 16, 2026
 
+**Editorial update**
+
+The [catalogue](CONTENTS.md) now connects each finding to its checks. The collection credits AI assistance centrally. The [previous editions](https://github.com/Addes4/sidep/tree/1390aca67b5083de32664dc5976f8714d3ccc295/preprints) retain the original wording. Scientific claims, data and proof coverage are unchanged.
+
 **New result family**
 
 [006. Sums of distinct divisors near their target](CONTENTS.md#family-006). The [paper](preprints/Divisor-sums-near-the-target-December-15-2026/paper.pdf) gives a family of odd abundant numbers with an exact gap below each number. The [Lean proof](lean/shifted-divisors/) covers the family and the finite counting identity.
@@ -22,7 +26,7 @@
 
 **Replication materials**
 
-Code, data and tests are now organized by study under [experiments](experiments/). Each published manuscript records contributor roles and the scope of verification. The scientific claims and paper editions are unchanged.
+Code, data and tests are now organized by study under [experiments](experiments/). Each manuscript links to its verification record. The scientific claims and paper editions are unchanged.
 
 **New result family**
 

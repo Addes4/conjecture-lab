@@ -8,7 +8,7 @@ These directories contain the measurements, analysis programs and checks behind 
 | [Can related contracts predict costly trades?](../CONTENTS.md#family-002) | Observations from 60 one-hour sessions. The study simulates execution under several queue assumptions. | [Data and refit](market-paradox/maker/) · [Independent check](market-paradox/maker/audit.py) |
 | [How much tissue fixes an orientation?](../CONTENTS.md#family-003) | Finite comparisons and simulated cuts in eight tumors. The visual reference points were estimated by an AI assistant. | [Reproduction protocol](tissue-atlas/research/REPORT.md#reproduction) · [Check the saved results](tissue-atlas/orientation/build/check_results.py) |
 | [Can a quota create a gap in colouring sizes?](../CONTENTS.md#family-005) | Exhaustive enumeration of the 13-vertex witness. The large census is a separate computation. | [Protocol](conjecture-lab/bisections/) · [Witness check](conjecture-lab/bisections/verify.py) |
-| [Can distinct divisors represent the preceding integer?](../CONTENTS.md#family-006) | Two integer searches for the first odd abundant exception and tests of the counting formula. | [Protocol](../preprints/Divisor-sums-near-the-target-December-15-2026/#provenance-and-verification) · [Witness check](conjecture-lab/shifted-divisors/verify.py) |
+| [Can distinct divisors represent the preceding integer?](../CONTENTS.md#family-006) | Two integer searches for the first odd abundant exception and tests of the counting formula. | [Protocol](../preprints/Divisor-sums-near-the-target-December-15-2026/#verification) · [Witness check](conjecture-lab/shifted-divisors/verify.py) |
 
 ## Quick checks
 
