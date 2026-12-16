@@ -4,7 +4,7 @@
 
 ## Small independent check
 
-From this directory, using Python 3 and a C++20 compiler:
+From this directory, using Python 3.10 or later and a C++20 compiler:
 
 ```sh
 python3 -B verify.py

@@ -61,3 +61,19 @@ When the authors simulated diagonal cuts and fitted the sections again, local mo
 **Evidence.** We checked the proof for fixed regional scores and a finite set of competitors, reproduced both grids and recalculated the refit analysis. Cropping changes the regions themselves. The 112 trials reuse eight tumors and rely on visually estimated reference points.
 
 [Source and citation](preprints/How-much-tissue-fixes-an-orientation-December-15-2026/) · [Deletion calculations and checks](experiments/tissue-atlas/orientation/) · [Data and replication](experiments/tissue-atlas/research/REPORT.md)
+
+<a id="family-005"></a>
+
+## 005. Vertex-set quotas in weakly external colourings
+
+*Graph theory · Combinatorics*
+
+Colour the vertices of a graph positive or negative. Each vertex may have at most one more neighbour of its own sign than of the other sign. If two colourings obey this rule, can every intermediate number of positive vertices occur?
+
+### [Weakly external colourings with a vertex-set quota](preprints/A-gap-in-weakly-external-colourings-December-15-2026/paper.pdf)
+
+For graphs of maximum degree at most five, the answer is yes under the local rule alone. A quota on a chosen set of vertices changes the answer. In a graph with 13 vertices, allow at most four positives among nine marked vertices. The possible totals are **4, 6, 7 and 8**. Every one of the eleven otherwise legal colourings with five positives puts all five inside the marked set.
+
+**Evidence.** Lean verifies the counterexample to [Conjecture 9.5](https://arxiv.org/html/2612.19394v1#S9.Thmtheorem5) and a reduction to odd-sized sets. We also enumerated all 8,192 colourings. The paper gives written proofs that the quota property holds through maximum degree three and can fail at four. The search for smaller examples provides computational evidence for minimality.
+
+[Source and citation](preprints/A-gap-in-weakly-external-colourings-December-15-2026/) · [Lean statements](lean/odd-quotas/) · [Witness and search protocol](experiments/conjecture-lab/bisections/)

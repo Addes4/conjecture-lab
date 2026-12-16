@@ -7,7 +7,7 @@
 \setlength{\parskip}{6pt}
 \title{Research collection\\[4pt]\large Overview of result families}
 \author{}
-\date{December 15, 2026}
+\date{December 16, 2026}
 \begin{document}
 \maketitle
 \vspace{-1.5em}
@@ -142,4 +142,58 @@ visually by an AI assistant without independent adjudication.
 \href{https://github.com/Addes4/sidep/tree/main/experiments/tissue-atlas/orientation}{Calculations and checks}
 \quad$\cdot$\quad
 \href{https://github.com/Addes4/sidep/blob/main/experiments/tissue-atlas/research/REPORT.md}{Experimental study}
+\newpage
+\section*{005. Vertex-set quotas in weakly external colourings}
+\textit{Graph theory, combinatorics}
+
+\subsection*{Can a quota rule out an intermediate size?}
+Colour each vertex of a graph positive or negative. Each vertex may
+have at most one more neighbour of its own sign than of the other sign.
+For example, a vertex with four neighbours must have at least two of
+the opposite sign. Such a colouring is called weakly external.
+
+When each vertex has at most five neighbours, Iarochkin and coauthors
+proved that the possible numbers of positive vertices form an interval.
+They asked whether this remains true when a quota limits the number
+of positives in a marked set. The quota must allow at least half the
+marked set, rounded down.
+
+\subsection*{A gap at five}
+Mark nine vertices in a graph of thirteen and allow at most four marked
+vertices to be positive. The paper constructs a graph where the local
+rule allows eleven colourings with five positives. All eleven put every
+positive in the marked set. At size six, two positives can move outside
+the marked set and the quota becomes feasible again.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Number of positive vertices & 4 & 5 & 6 & 7 & 8 & 9 \\
+\midrule
+Local rule alone & 1 & 11 & 120 & 120 & 11 & 1 \\
+Local rule and quota & 1 & 0 & 57 & 63 & 11 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table counts colourings. All other sizes have count zero.
+This example refutes the quota conjecture. The theorem for the local
+rule alone still applies.
+
+\subsection*{Scope of the proof}
+Lean verifies the gap at five and a separate reduction of the search
+to odd-sized marked sets together with the unrestricted case. An
+independent enumeration checked all 8,192 colourings of the example.
+
+The written arguments establish that the quota property holds through
+maximum degree three and can fail at degree four, even for connected
+planar bipartite graphs. A computational search found no smaller
+counterexample through twelve vertices. The formal proof of the gap
+is independent of that search.
+
+\href{https://github.com/Addes4/sidep/blob/main/preprints/A-gap-in-weakly-external-colourings-December-15-2026/paper.pdf}{Manuscript}
+\quad$\cdot$\quad
+\href{https://github.com/Addes4/sidep/tree/main/lean/odd-quotas}{Lean statements}
+\quad$\cdot$\quad
+\href{https://github.com/Addes4/sidep/tree/main/experiments/conjecture-lab/bisections}{Witness and census}
 \end{document}
