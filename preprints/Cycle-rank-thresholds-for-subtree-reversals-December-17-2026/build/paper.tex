@@ -1,0 +1,392 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs,geometry,microtype,tikz}
+\definecolor{ink}{RGB}{18,65,94}
+\definecolor{accent}{RGB}{177,64,23}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Cycle-rank thresholds for two subtree reversals},
+  pdfauthor={Conjecture Lab}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\geometry{margin=26mm}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=8000
+\widowpenalty=8000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\av}{av}
+\newcommand{\drop}{\delta}
+
+\title{Cycle-rank thresholds for two subtree reversals}
+\author{Conjecture Lab}
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Counting a connected vertex set once for each of its spanning trees
+can lower the average set size. Contracting an edge can raise the average
+order of a tree subgraph. How many independent cycles do these effects
+require? We give a computer-assisted proof that the minimum is three
+in bridgeless graphs. If a cycle must visit every vertex, the minimum
+is four: the spanning cycle itself plus three chords.
+Both thresholds hold for each effect separately and for the two together.
+Below the thresholds, contraction lowers the mean by at least half
+a vertex, with equality precisely on cycles of length at least four.
+The lower bounds use integer polynomial certificates for unbounded
+path lengths. A 3,506-vertex bipartite graph witnesses both reversals at
+rank three.
+\end{abstract}
+
+\section{Two averages and one edge}
+
+Choose a nonempty vertex set that induces a connected graph, giving every
+such set equal probability. Let $\av(G)$ be its mean size. Alternatively,
+choose uniformly from the nonempty tree subgraphs, including singletons,
+and write $\mu(G)$ for the mean number of vertices. The latter rule
+weights a set $S$ by the number of spanning trees of $G[S]$. Extra weight
+on sets supporting many trees need not favour larger sets.
+
+All graphs are finite, simple and connected. Contracting $e$ identifies
+its ends, removes the resulting loop and replaces each set of parallel
+edges by one edge. Put $\drop_e(G)=\mu(G)-\mu(G/e)$. We call
+\[
+    \mu(G)<\av(G) \qquad\text{and}\qquad \drop_e(G)<0
+\]
+the two \emph{reversals}. The second means that losing a vertex makes a
+random subtree larger on average. For it to occur we only require one
+choice of $e$.
+
+The \emph{cycle rank} $r=|E(G)|-|V(G)|+1$ counts the edges outside any
+spanning tree. A bridge is an edge whose removal disconnects the graph.
+A 2-connected graph has at least three vertices and stays connected
+after any one vertex is removed.
+A Hamiltonian cycle visits every vertex exactly once. If we specify such a
+cycle, all remaining edges are its chords, so there are $r-1$ chords.
+
+\begin{theorem}\label{thm:threshold}
+The least cycle rank for either reversal, and for both on the same graph,
+is three among bridgeless graphs, three among 2-connected graphs, and
+four among Hamiltonian graphs. In each class the minimum can be attained
+by a bipartite graph of maximum degree three.
+\end{theorem}
+
+\begin{theorem}\label{thm:margin}
+Suppose $G$ contains a cycle. If $G$ is bridgeless with $r\le 2$, or
+Hamiltonian with $r\le3$, then
+\[
+   \mu(G)>\av(G), \qquad \drop_e(G)\ge\tfrac12
+   \quad\text{for every }e\in E(G).
+\]
+Equality in the second inequality holds exactly when $G$ is a cycle
+of length at least four, in which case it holds for every edge.
+\end{theorem}
+
+\paragraph{What was known.}
+Cambie, Jooken and Wagner \cite[Conjecture 1.8 and Question 1.9]{cjw}
+proposed $\drop_e(G)\ge1/3$ and asked if $\mu(G)\ge\av(G)$.
+Kramer \cite{kramer} found a contraction reversal on a pendant edge
+of a unicyclic graph. ElonSG \cite{elon} gave a rank-two comparison
+reversal using a bridge. Rank two is least for the unrestricted
+comparison by the unicyclic result in \cite{one}; see also Ma and
+Zhang \cite{ma}. Schubr \cite[Theorem 12 and Corollary 13]{schubr}
+established stronger distributional comparisons for trees with pendant
+cycles and for unicyclic graphs. These cover the comparison on two
+cycles meeting in one vertex. A previous paper \cite{three} gives a
+Hamiltonian example with three chords. We show that \emph{no} spanning
+cycle with at most two chords has either reversal.
+
+\section{Why rank three can suffice}\label{sec:witness}
+
+Take four vertices $A,B,C,D$ and six internally disjoint paths, with
+no interior vertex among the four. The labels below are lengths in
+\emph{edges}. The two dots on the upper path are its only interior
+vertices. Contract their common edge $e$.
+
+\begin{center}
+\begin{tikzpicture}[line cap=round,line join=round,thick]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (5.5,0);
+  \coordinate (C) at (0,-1.65);
+  \coordinate (D) at (5.5,-1.65);
+  \coordinate (P) at (1.65,.77);
+  \coordinate (Q) at (3.85,.77);
+  \draw[ink] (A)--node[above]{1}(B);
+  \draw[ink] (A)--node[left]{251}(C) (B)--node[right]{251}(D);
+  \draw[ink] (A)--(P) (Q)--(B);
+  \draw[accent,very thick] (P)--node[above]{$e$}(Q);
+  \draw[ink] (C) .. controls +(1.5,.81) and +(-1.5,.81) ..
+    node[above]{1501} (D);
+  \draw[ink] (C) .. controls +(1.5,-.81) and +(-1.5,-.81) ..
+    node[below]{1501} (D);
+  \foreach \point in {A,B,C,D,P,Q}{\fill (\point) circle (1.9pt);}
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$};
+  \node[left] at (C) {$C$}; \node[right] at (D) {$D$};
+  \node[anchor=west,align=left,font=\small] at (6.7,-.75)
+    {Two $AB$ paths: $1,3$\\Two $CD$ paths: $1501,1501$\\
+     One each of $AC,BD$: $251$};
+\end{tikzpicture}
+\end{center}
+
+There are 3,506 vertices and 3,508 edges. The four terminals lie on
+a square with two opposite sides doubled; subdividing the six paths
+does not change its cycle rank. All lengths are odd, so the colouring
+with $A,D$ in one class and $B,C$ in the other extends along each path.
+Only the terminals have degree three. Deleting a terminal leaves the
+other three connected, and deleting an interior vertex only breaks
+one route around the square. In either case every remaining fragment
+attaches to a surviving terminal. Thus the graph is 2-connected.
+It is not Hamiltonian: a spanning cycle would have to follow both long
+$CD$ paths, using up both cycle incidences at $C$ and $D$.
+
+Write $N$ for the number of objects and $R$ for the sum of their orders.
+Contraction shortens the three-edge route to two edges without creating
+a duplicate. The exact counts are
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Objects & $N$ & $R$ & $R/N$ (rounded)\\
+\midrule
+Connected sets of $G$ & 5785296700290 & 14752495749687126 & 2549.998127\\
+Trees of $G$ & 10047585056849 & 25619759064882928 & 2549.842467\\
+Trees of $G/e$ & 5803159085809 & 14805262138742965 & 2551.241818\\
+\bottomrule
+\end{tabular}
+\end{center}
+Cross multiplication gives $\av(G)-\mu(G)>0.155$ and
+$\mu(G/e)-\mu(G)>1.399$. The checks in Section~\ref{sec:check}
+use the integers, not the rounded entries.
+
+The example arose while trying to prove positivity at rank three.
+Some coefficients of the proposed certificate were negative. This
+alone decides nothing; varying the relative lengths of the two long
+routes and the connecting paths then gave actual reversals. For the
+comparison alone, lengths $1,2,601,601,101,101$ in the order
+$AB,AB,CD,CD,AC,BD$ give a 1,405-vertex example with
+$\av(G)-\mu(G)>0.074$. We make no claim of minimum vertex count.
+
+\newpage
+\paragraph{The Hamiltonian upper bound.}
+On a cycle numbered $0$ to $5101$, add $(0,51)$, $(675,678)$ and
+$(1302,1353)$, then contract $(676,677)$ as in \cite[Section 3]{three}.
+The chords have disjoint ends of opposite parity, so the original
+graph is bipartite with maximum degree three. To three decimals,
+$\av(G)=3877.737$, $\mu(G)=3877.214$ and $\mu(G/e)=3879.603$.
+Together with Theorem~\ref{thm:margin}, these examples prove
+Theorem~\ref{thm:threshold}.
+
+\section{Counting with a fixed number of paths}\label{sec:paths}
+
+Subdividing edges preserves rank. Start with a multigraph on
+\emph{terminals} and replace each edge by a path of $k+1$ edges with
+$k$ fresh interior vertices. Call this a \emph{section}. A loop returns
+to its start. Simplicity requires $k\ge2$ on loops and permits at most
+one direct edge per pair. We allow degree-two terminals so the same
+rules apply after contraction.
+
+\begin{lemma}[Section count]\label{lem:sections}
+For either law, the count $N$ and order sum $R$ are polynomials of
+degree at most two and three respectively in each individual $k$.
+They are given by the following rules.
+\end{lemma}
+\begin{proof}
+Represent a class by its pair $(N,R)$. Add for alternatives; for
+independent choices on disjoint vertex sets multiply by
+\[
+ (N,R)(M,S)=(NM,\,RM+NS).
+\]
+Choose a nonempty set $U$ of terminals. Mark those sections along
+which the two ends are joined through the entire section. For connected
+sets this means every interior vertex is selected and both ends occur.
+For trees all the edges of that section must be used. The marked edges
+must form a connected graph on $U$; for trees require exactly $|U|-1$
+marked edges as well. Loops have two incidences at their one terminal.
+
+Start with $(1,|U|)$ and multiply the following factors, counting only
+interior vertices. Set $h=k$ for sets and $h=k+1$ for trees.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Section & Count & Order sum\\
+\midrule
+Neither end present & $1$ & $0$\\
+One end present & $k+1$ & $\binom{k+1}{2}$\\
+Both ends present, marked & $1$ & $k$\\
+Both ends present, unmarked & $\binom{h+1}{2}$ & $2\binom{h+1}{3}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+With one end selected the possible interiors are prefixes. With both
+ends selected but not joined, two prefixes retain $j$ vertices in $j+1$
+ways. For sets $0\le j<k$. Trees also allow $j=k$ by omitting one
+edge. This description applies to a loop by reading the two directions
+from its root. The unmarked pieces attach at just one end each, so
+they can neither connect distinct components nor create further cycles.
+The marking is uniquely determined by the object.
+
+Finally, objects containing no terminal are nonempty intervals in one
+interior. Add $\bigl(\binom{k+1}{2},\binom{k+2}{3}\bigr)$ separately
+for each section. These formulas give the degree bounds.
+\end{proof}
+
+\section{The lower bounds}\label{sec:lower}
+
+A connected bridgeless graph is a single vertex, which has neither
+reversal, or has minimum degree at least two. On a cycle $C_n$
+there are $n$ trees of each order from
+$1$ to $n$, including the $n$ spanning paths. Thus $\mu(C_n)=(n+1)/2$.
+Every proper connected set supports exactly one tree, and only the
+full set receives extra weight, so $\mu(C_n)>\av(C_n)$. Contraction
+lowers the mean by $1/2$ for $n\ge4$ and by $2/3$ for $n=3$, since
+the latter contracts to a single edge.
+
+For the remaining graphs the following list suffices. Write $ij$ for a
+section from terminal $i$ to terminal $j$. A lower bound in the table
+is on the number of \emph{interior vertices}. A star fixes that number
+to zero; a numerical zero permits any nonnegative length parameter.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Model & Sections in order & Lower bounds or fixed entries\\
+\midrule
+Two loops & $00,00$ & $2,2$\\
+Theta & $01,01,01$ & $0,1,1$\\
+Shared end & $01,01,02,02,12$ & $*,1,*,1,0$\\
+Disjoint, not crossing & $01,01,23,23,02,13$ & $*,1,*,1,0,0$\\
+Crossing & $01,02,03,12,13,23$ & $*,0,0,0,0,*$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Indeed $\sum_v(\deg v-2)=2r-2$. Rank one forces a cycle. At rank
+two, suppress degree-two vertices. Either one vertex has degree four,
+giving the two loops, or two vertices have degree three. In the latter
+case a loop at either would leave only one edge between them, a bridge.
+This leaves the theta graph. Its first section may be chosen as a
+shortest one, so only it needs to allow size zero.
+
+A Hamiltonian graph of rank three has two chords on a specified
+spanning cycle. They either share an end or have four distinct ends.
+In the first case the three intervening arcs give a triangle, with
+two sides doubled by the chords. In the second case the chords either
+double opposite sides of the quadrilateral or form its diagonals.
+These are the last three rows. An arc parallel to a chord must have
+at least one interior vertex.
+
+\paragraph{What the certificate proves.}
+Write subscripts $T,S$ for trees and sets, and $D$ for trees after
+contraction. All denominators are positive. We test
+\[
+ P=R_TN_S-N_TR_S,\qquad
+ Q=2(R_TN_D-N_TR_D)-N_TN_D.
+\]
+For $P$ put $k=a+x$ at every free entry with lower bound $a$, using
+distinct variables $x\ge0$. For $Q$ first partition each free entry
+into the allowed members of $0,1,2$ and the range $3+x$.
+Fixed entries remain zero. In each resulting box test each section
+once. Contracting any edge of a nondirect section has the same effect
+up to isomorphism: it shortens the section by one. For a direct section
+identify its two terminals and remove that section.
+
+Simplify the result by discarding self-edges and retaining one copy of
+each direct edge. A loop with one interior vertex represents two parallel
+edges to that vertex and becomes a single leaf edge. Longer sections
+retain their distinct interiors. These are all possible simplifications:
+an interior vertex is shared by no other section. The split at size three
+keeps these decisions constant throughout a box, even for a contracted
+triangle. The remaining free variables occur in the same order in both
+graphs.
+
+\section{Finite arithmetic and checks}\label{sec:check}
+
+The following table gives the exact coefficient test. The terms in $P$
+are the nonzero monomials after collecting like powers. The box count
+is the product of the numbers of allowed choices per entry; the last
+column multiplies this by the number of sections.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & Terms in $P$ & Boxes & Tests of $Q$\\
+\midrule
+Two loops & 29 & 4 & 8\\
+Theta & 111 & 36 & 108\\
+Shared end & 149 & 36 & 180\\
+Disjoint, not crossing & 481 & 144 & 864\\
+Crossing & 637 & 256 & 1536\\
+\midrule
+Total & 1407 & 476 & 2696\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In every entry all coefficients of the tested polynomials are
+nonnegative and the constant coefficient is strictly positive. Here
+is pseudocode for reproducing the finite part of the proof:
+\begin{quote}\small
+For each row, compute the two moment pairs by Lemma~\ref{lem:sections}
+at the indicated shifts; test $P$. For each box recompute the tree
+pair. For each section, construct the simplified contraction as above,
+compute its tree pair, and test $Q$. In either test, subtract
+coefficient arrays before checking any signs, treating absent
+coefficients as zero.
+\end{quote}
+The accompanying implementation uses integer arithmetic. For a local
+factor component $p$ of degree at most three it obtains $6p(x)$ by
+interpolation at $0,1,2,3$ and uses the binomial theorem to shift the
+origin. These are evaluations of local formulas, not assumptions of
+simplicity at the interpolation points. Scaling both components by
+$6$ per section only multiplies each sign test by a positive constant.
+Consequently $P,Q>0$ on the full nonnegative orthants. Thus the drop
+is strictly greater than $1/2$ in all five models; only the cycles
+identified above give equality. This proves Theorem~\ref{thm:margin}
+and completes Theorem~\ref{thm:threshold}.
+
+\paragraph{Checks and limits.}
+The proof relies on the coefficient calculation. As a separate check,
+for each row we expanded the graph at its lower bounds and again with
+one added to each free size. Integer Laplacian cofactors over vertex
+subsets reproduced both moments and the tree moments after 44 explicit
+contractions. This sample is not the proof for unbounded sizes.
+
+For Section~\ref{sec:witness} we also conditioned on which of $C,D$
+occur. The graph consists of three routes between these two hubs,
+one having the extra $AB$ detour. With both hubs present, a tree joins
+them by exactly one route, a connected set by at least one. Enumerating
+intervals on the central route and prefixes on the others gives the same
+table as the four-terminal formula. The partitions differ but use the
+same gap identity. For the 5,102-vertex example we used the six chord
+ends and all nine sections to reproduce the counts of \cite{three}.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{cjw} S. Cambie, J. Jooken and S. Wagner.
+\href{https://arxiv.org/abs/2508.20593v2}{On the extrema of the mean
+subtree order of graphs}. arXiv:2508.20593v2, 2026.
+\bibitem{kramer} A. M. Kramer.
+\href{https://hexagonmath.org/2611.00151v2}{Contracting a pendant edge
+can increase the mean subtree order}. Hexagon 2611.00151v2, 2026.
+\bibitem{elon} ElonSG. \href{https://github.com/the-omega-institute/trureturing/issues/31895}
+{Counterexample to Cambie--Jooken--Wagner Question 1.9}, 19 November 2026.
+See the \href{https://the-omega-institute.github.io/trureturing-mdbook/Problems/cambie-jooken-wagner-mean-order-comparison.html}
+{TrureTuring dossier} for implementation and verification credits.
+\bibitem{one} Anonymous submission, credited to OpenAI Codex.
+\href{https://projectdiderot.com/papers/a5341dd6-bb4c-4425-8224-62190f6e6210}
+{Mean subtree order in graphs with one cycle}. Diderot OA:a5341dd6, 2026.
+\bibitem{ma} H. Ma and W. Zhang.
+\href{https://doi.org/10.5281/zenodo.24648590}{Comparing mean subtree and
+connected-set orders: a sharp boundary for Cambie, Jooken and Wagner's
+question}. Zenodo, 2026.
+\bibitem{schubr} S. Schubr.
+\href{https://doi.org/10.5281/zenodo.25037961}{The Cameron--Mol edge-addition
+conjecture and order comparisons for random subtrees}. Edition 4, 2026.
+\bibitem{three} Conjecture Lab.
+\href{https://github.com/Addes4/conjecture-lab/blob/35350ba232a719176b9d1352b4efa453182ac55b/preprints/Three-chords-and-two-reversals-December-17-2026/paper.pdf}
+{Three chords and two reversals for random subtrees}. Working paper,
+17 December 2026.
+\end{thebibliography}
+\end{document}

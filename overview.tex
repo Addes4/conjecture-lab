@@ -178,11 +178,10 @@ Think of a ring of 5,102 vertices numbered from zero. Add three shortcuts:
 one from 0 to 51, another from 675 to 678, and a third from 1,302 to
 1,353. The middle shortcut skips just two vertices, 676 and 677.
 
-Now count connected groups of vertices in two ways. First, count each
-group once. Second, count it once for every tree that connects exactly
-those vertices using the graph's edges. A triangle, for example, counts
-once under the first rule and three times under the second: each of its
-three edges can be left out.
+Count each connected group of vertices once, then once for every way
+of joining exactly those vertices into a tree. A triangle counts once
+under the first rule and three times under the second: any one of its
+edges can be left out.
 
 \subsection*{Two changes on the same graph}
 The second rule gives a smaller average. Then merge vertices 676 and 677
@@ -207,14 +206,25 @@ these, the groups that skip the middle shortcut's location have to go
 the long way around. Counting trees gives extra weight to the shorter
 route. Merging the two middle vertices reduces that advantage.
 
-\subsection*{What the construction adds}
-Earlier examples showed the two effects separately. Here they coexist
-even though removing any single vertex leaves the graph connected.
-The written proof gives a family in which both gaps grow without bound
-and every cycle gets long. Two counting procedures agree on the finite
-examples. Direct enumeration is limited to much smaller graphs.
+The first paper gives a family in which both gaps grow without bound
+even as the shortest cycle gets longer.
 
-\href{https://github.com/Addes4/conjecture-lab/blob/main/preprints/Three-chords-and-two-reversals-December-17-2026/paper.pdf}{Manuscript}
+\subsection*{Are all three shortcuts necessary?}
+Yes. With at most two shortcuts on a ring through every vertex, neither
+reversal is possible. The ring itself counts as one independent cycle,
+so the first examples have four independent cycles.
+
+Without the spanning ring, three independent cycles suffice even if
+removing any single edge must leave the graph connected. A 3,506-vertex
+example has both reversals. Below the respective thresholds, merging
+any two adjacent vertices lowers the tree mean by at least half a vertex.
+The second paper proves these bounds using exact polynomial checks
+that cover arbitrarily long paths.
+
+\href{https://github.com/Addes4/conjecture-lab/blob/main/preprints/Three-chords-and-two-reversals-December-17-2026/paper.pdf}{Three chords and two reversals}
 \quad$\cdot$\quad
-\href{https://github.com/Addes4/conjecture-lab/tree/main/experiments/conjecture-lab/three-chords}{Counts and small checks}
+\href{https://github.com/Addes4/conjecture-lab/tree/main/experiments/conjecture-lab/three-chords}{Example counts}\\
+\href{https://github.com/Addes4/conjecture-lab/blob/main/preprints/Cycle-rank-thresholds-for-subtree-reversals-December-17-2026/paper.pdf}{Cycle-rank thresholds}
+\quad$\cdot$\quad
+\href{https://github.com/Addes4/conjecture-lab/tree/main/experiments/conjecture-lab/subtree-kernels/thresholds}{Sign certificates}
 \end{document}

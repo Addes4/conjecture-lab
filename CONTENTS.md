@@ -81,3 +81,17 @@ In the 5,102-vertex example, the three averages are **3,877.737**, **3,877.214**
 **Evidence.** [Kramer](https://hexagonmath.org/2611.00151v2) and [ElonSG](https://github.com/the-omega-institute/trureturing/issues/31895) gave the two reversals separately. The written proof gives both on the same graph, with both gaps growing without bound even as the shortest cycle grows. The finite checks compare two counting methods and enumerate small cases. They do not establish the general theorem, which has no Lean formalization.
 
 [Source and citation](preprints/Three-chords-and-two-reversals-December-17-2026/) · [Checker](experiments/conjecture-lab/three-chords/verify.py)
+
+### [Cycle-rank thresholds for two subtree reversals](preprints/Cycle-rank-thresholds-for-subtree-reversals-December-17-2026/paper.pdf)
+
+**How many shortcuts does a ring need before merging two neighbours can raise the mean tree size?** Exactly **three**. With at most two shortcuts, every such merge lowers the mean by at least half a vertex.
+
+**Checks** · [Exact examples and polynomial certificates](experiments/conjecture-lab/subtree-kernels/thresholds/)
+
+The cycle rank counts the edges left over after choosing a spanning tree. A ring through every vertex already contributes one, so the three shortcuts bring its rank to **four**. If we require only that removing any one edge leaves the graph connected, the minimum rank drops to **three**. A 3,506-vertex graph achieves both reversals at that rank and remains connected even after any one vertex is removed.
+
+These minima also hold for the mean comparison alone and for both reversals together. Below the respective thresholds, the tree mean exceeds the connected-set mean in graphs containing a cycle. The half-vertex bound applies to every edge, even when two shortcuts cross or share an endpoint. Only cycles of length four or more attain equality.
+
+**Evidence.** The computer-assisted proof reduces arbitrarily long paths to five graph shapes and exact polynomial sign checks. The 2,696 contraction cases cover whole ranges of lengths. A separate check of 44 individual contractions tests the implementation. The proof has no Lean formalization. The minima concern cycle rank, not vertex count.
+
+[Source and citation](preprints/Cycle-rank-thresholds-for-subtree-reversals-December-17-2026/) · [Certificate checker](experiments/conjecture-lab/subtree-kernels/thresholds/certify.py)
