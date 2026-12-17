@@ -22,7 +22,7 @@ The proper divisors of an odd abundant integer $n$ add up to more than $n$. Must
   title = {Sums of distinct divisors above and below $n$},
   year = {2026},
   note = {Preprint, December 15},
-  url = {https://github.com/Addes4/sidep/blob/main/preprints/Divisor-sums-near-the-target-December-15-2026/paper.pdf}
+  url = {https://github.com/Addes4/conjecture-lab/blob/main/preprints/Divisor-sums-near-the-target-December-15-2026/paper.pdf}
 }
 ```
 

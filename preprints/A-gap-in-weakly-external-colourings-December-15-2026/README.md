@@ -20,7 +20,7 @@ Colour each vertex of a graph positive or negative. A vertex may have at most on
   title = {Weakly external colourings with a vertex-set quota},
   year = {2026},
   note = {Preprint, December 15},
-  url = {https://github.com/Addes4/sidep/blob/main/preprints/A-gap-in-weakly-external-colourings-December-15-2026/paper.pdf}
+  url = {https://github.com/Addes4/conjecture-lab/blob/main/preprints/A-gap-in-weakly-external-colourings-December-15-2026/paper.pdf}
 }
 ```
 

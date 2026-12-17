@@ -1,6 +1,6 @@
-# Working on this research collection
+# Working on Conjecture Lab
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before publishing. The repository editor handles integration. Reach the editor through a pull request or [issue #1](https://github.com/Addes4/sidep/issues/1).
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before publishing. The repository editor handles integration. Reach the editor through a pull request or [issue #1](https://github.com/Addes4/conjecture-lab/issues/1).
 
 ## Research standards
 
@@ -11,6 +11,8 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before publishing. The repository editor
 - Keep personal profiles, private conversations, credentials and local machine paths out of publications and repository instructions.
 
 ## Research scope and layout
+
+- Conjecture Lab publishes mathematics. Keep papers, formal proofs, witnesses, searches and computations that directly support mathematical claims here. Direct other experimental projects to a separate private repository. Do not link private research or upload its contents in issues, branches or pull requests.
 
 - Publish findings that change what is known. A negative result belongs here when it is a significant finding in its own right, such as a counterexample or a well-supported limit on a method. Keep routine attempts, debugging notes and operational logs off the publication branch. Put reusable agent infrastructure in [autoresearch](https://github.com/Addes4/autoresearch). Keep dashboards, application front ends, product demos and standalone viewers out of the collection.
 - Publish papers in `preprints/<Short-title-Month-DD-YYYY>/`. Include `paper.pdf`, `build/paper.tex`, and a `README.md` with verification limits, data sources, reproduction commands and a citation. The collection credits AI assistance centrally. Describe any AI-dependent measurements, labels or judgments that affect the method. Omit generic acknowledgements and run histories.
