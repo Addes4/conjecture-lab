@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,microtype,tikz}
+\input{graphs}
+\usepackage[colorlinks=true,urlcolor=graphink,linkcolor=graphink,citecolor=graphink]{hyperref}
+\hypersetup{pdftitle={Parter graphs under edge addition: every yes-no pattern occurs},
+  pdfauthor={Conjecture Lab},bookmarksnumbered=true}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\geometry{margin=26mm}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=8000
+\widowpenalty=8000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\propP}{\textup{(P)}}
+\newcommand{\panel}[3]{%
+  \begin{minipage}{.305\linewidth}\centering
+  \resizebox{.86\linewidth}{!}{\edgegraph{#1}}\par\smallskip
+  \sffamily #2 edges\quad\textbf{#3}
+  \end{minipage}}
+
+\title{Parter graphs under edge addition:\\every yes--no pattern occurs}
+\author{Conjecture Lab}
+\date{December 16, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Can we choose an invertible real symmetric matrix with a given graph
+so that deleting any one row and its matching column makes it singular?
+As edges are added one at a time, the answers can follow any prescribed
+finite sequence. The graphs can remain planar and $2$-connected, with
+maximum degree at most five. The key construction forces a set of
+disjoint optional edges to be present all together or not at all.
+\end{abstract}
+
+\section{A property that can disappear and return}
+
+Assign a real number to each vertex of a finite simple graph $G$ and a
+\emph{nonzero} real number to each edge. Form a symmetric matrix $A$ with
+the vertex numbers on the diagonal, the edge numbers in the two
+corresponding positions, and zeros elsewhere. Write $A(v)$ for the
+matrix obtained by deleting row and column $v$.
+We call $G$ a \emph{Parter graph}, or say it has property \propP, if
+there is a choice with
+\[
+       \det A\ne 0,\qquad \det A(v)=0\quad\text{for every }v.
+\]
+By the cofactor formula this says exactly that $X=A^{-1}$ exists and
+has zero diagonal. After adding an edge we may choose \emph{all} the
+numbers again. We cannot simply give the new edge weight zero.
+
+\begin{figure}[ht]
+\centering
+\panel{0}{14}{\textcolor{positive}{Yes}}\hfill
+\panel{1}{15}{\textcolor{negative}{No}}\hfill
+\panel{2}{16}{\textcolor{positive}{Yes}}
+\caption{Two copies of $K_{2,3}$ linked by the horizontal edges. Joining
+the two solid vertices on either side destroys \propP. Joining both
+pairs restores it. The starting graph is $G_{3,2}$ of
+Arunkumar and Samanta~\cite[Section~4.2]{AS}.}
+\label{fig:ten}
+\end{figure}
+
+Raickwade~\cite[Conjecture~2]{R} conjectured that adding \emph{any} one
+missing edge preserves \propP. The first step of Figure~\ref{fig:ten}
+refutes this. An earlier public argument~\cite{Omega} already gives a
+different ten-vertex refutation, using a bipartition and three rows
+forced onto two columns. We study how far the failure extends: even
+widely separated edges can be forced to change together, and successive
+additions can produce any pattern of answers.
+
+\newpage
+\section{Why three paths force agreement}
+
+For a witnessing matrix $A$ put $w_{uv}=A_{uv}X_{uv}$ at distinct vertices,
+so nonedges have weight zero. These auxiliary weights may be negative.
+Since $AX=I$, symmetry and $X_{vv}=0$ give the rule
+\begin{equation}\label{eq:sum}
+                  \sum_{u\ne v} w_{uv}=1 \qquad\text{at every }v .
+\end{equation}
+In general an edge can have auxiliary weight zero. The next lemma
+identifies a situation where the weight detects its presence.
+
+\begin{lemma}\label{lem:half}
+Let $a\ne b$. Suppose three distinct vertices each have neighbourhood
+exactly $\{a,b\}$.
+Then $X_{ab}\ne0$. Each of the six edges from these vertices to $a,b$
+has auxiliary weight $1/2$. In particular $w_{ab}=0$ if and only if
+$ab$ is absent.
+\end{lemma}
+\begin{proof}
+For any of the three vertices $v$, write $d=A_{vv}$,
+$u=A_{va}$ and $t=A_{vb}$. The entries of $AX$ in row $v$ and columns
+$a,b$ give
+\[
+ dX_{va}=-tX_{ab},\qquad dX_{vb}=-uX_{ab}.
+\]
+Multiplying by $u,t$ respectively and adding gives $d=-2utX_{ab}$,
+by~\eqref{eq:sum}. If $X_{ab}=0$, all three rows have zero diagonal
+and are supported on just two columns, contradicting invertibility.
+Thus $d\ne0$. Dividing $d w_{va}=d w_{vb}$ by $d$ shows that the two
+weights are equal, and they sum to one.
+\end{proof}
+
+\paragraph{The middle picture.}
+Look at the top horizontal edge of Figure~\ref{fig:ten}. Its right
+endpoint receives $3/2$ from its three open neighbours, so the
+horizontal edge must contribute $-1/2$. At the left endpoint the same
+$3/2$ and $-1/2$ already add up to one. This leaves zero for the new
+vertical edge, which the lemma forbids.
+
+\paragraph{A ring of pairs.}
+Start with a cycle in the order
+$a_1,b_1,a_2,b_2,\ldots,a_h,b_h$, where $h\ge2$. Call $b_i a_{i+1}$
+a \emph{link}, using cyclic indices. Mark some pairs $a_i,b_i$.
+At each marked pair replace $a_i b_i$ by three paths of length two with
+distinct new internal vertices. We may put back any of the deleted edges;
+these are the \emph{optional} edges. Unmarked pairs keep their original edge.
+
+For a marked pair put $s_i=w_{a_i b_i}$. Each of its two vertices
+receives $3/2$ from the paths, so its incident link has weight
+\begin{equation}\label{eq:link}
+                           -1/2-s_i .
+\end{equation}
+Consecutive marked pairs therefore have equal $s_i$. An intervening
+unmarked pair also transmits equality: the two link weights on its sides
+both equal one minus the weight of its own edge, by~\eqref{eq:sum}.
+These comparisons use only vertices with no extra incident edges.
+
+Consequently, in a single ring, if \propP\ holds then either all optional
+edges are present or all are absent. This excludes every choice of real
+weights for a mixed selection, not merely a particular perturbation of
+the first matrix.
+
+\newpage
+\section{Choosing the weights}
+
+\begin{theorem}\label{thm:ring}
+For a ring as above, \propP\ holds exactly when all optional edges are
+absent or all are present. In either case an integer matrix suffices, with
+every entry of absolute value at most four.
+\end{theorem}
+\begin{proof}
+It remains to construct the two matrices. Take $r=3$ if all optional
+edges are absent and $r=4$ if all are present. Put $p_i=3$ at a marked
+pair and $p_i=0$ otherwise. Use the following entries:
+\begin{itemize}
+\item At each new path vertex, put $1$ on the diagonal and on both incident edges.
+\item At $a_i,b_i$ put $p_i$ on each diagonal and $p_i-r$ between the two
+vertices. This last entry is zero precisely at the absent optional edges.
+\item Give each link weight $r$, except the closing link $b_h a_1$,
+which receives $r-2$.
+\end{itemize}
+Order the new vertices first, then the $a$'s, then the $b$'s. In block form,
+\[
+ A=\begin{pmatrix} I&U\\ U^\top&D\end{pmatrix},\qquad
+ S=D-U^\top U=\begin{pmatrix}0&C\\ C^\top&0\end{pmatrix}.
+\]
+Indeed, each new vertex at pair $i$ subtracts one from all four entries
+of its two-by-two block. The matrix $C$ has $-r$ on the diagonal,
+$r$ immediately below it, and $r-2$ in the top right corner; all other
+entries are zero. Only the identity and the full cycle contribute to
+its determinant. Deletion of a row and the same column breaks the cycle:
+\[
+ \det C=(-r)^h+(-1)^{h-1}r^{h-1}(r-2)=2(-1)^h r^{h-1},
+ \qquad \det C(i)=(-r)^{h-1}.
+\]
+Thus $C$ is invertible and $(C^{-1})_{ii}=-1/2$. Block elimination gives
+\[
+ S^{-1}=\begin{pmatrix}0&C^{-\top}\\ C^{-1}&0\end{pmatrix},\qquad
+ A^{-1}=\begin{pmatrix}
+ I+US^{-1}U^\top &-US^{-1}\\
+ -S^{-1}U^\top&S^{-1}
+ \end{pmatrix}.
+\]
+The lower-right block has zero diagonal. Each row of $U$ picks out one
+pair $a_i,b_i$, so the corresponding diagonal entry of the upper-left
+block is $1+2(-1/2)=0$.
+\end{proof}
+
+For Figure~\ref{fig:ten}, $h=2$ and both pairs are marked. The calculation
+reduces to
+\[
+ C=\begin{pmatrix}-r&r-2\\r&-r\end{pmatrix},\qquad
+ C^{-1}=\frac1{2r}\begin{pmatrix}-r&2-r\\-r&-r\end{pmatrix}.
+\]
+The determinant of $A$ is $\det S=(\det C)^2$, so the two choices give
+$36$ and $64$, respectively. With $h=k\ge2$ and every pair marked, the
+same construction gives
+$5k$ vertices and $k$ optional edges. Of the $2^k$ possible selections,
+exactly two work.
+
+\newpage
+\section{Prescribing the answers}
+
+\begin{theorem}\label{thm:classes}
+Given a partition of $\{1,\ldots,m\}$ into $s\ge1$ nonempty classes, there
+is a graph $G$ on $5m+4s$ vertices with pairwise disjoint nonedges
+$e_1,\ldots,e_m$ such that, for every $J\subseteq\{1,\ldots,m\}$,
+\[
+ G+\{e_j:j\in J\}\text{ has \propP}
+ \quad\Longleftrightarrow\quad J\text{ is a union of classes}.
+\]
+All resulting graphs are planar, $2$-connected and
+of maximum degree at most five. With extra vertices, the optional edges
+can be made pairwise as far apart as desired.
+\end{theorem}
+\begin{proof}
+For a class of size $k$ take a ring with its first $k$ pairs marked and
+its last two pairs unmarked. Use the $a$-vertices of the last two pairs
+as entrance and exit, respectively. For $s\ge2$, join the exit of each
+ring to the entrance of the next cyclically. For $s=2$ this gives two
+distinct edges. Equation~\eqref{eq:link} still compares successive marked
+pairs along the first $k$ pairs, so each class must be unanimous.
+
+Conversely, for a union of classes use the block sum $A$ of the separate
+ring matrices. Its inverse $X$ vanishes between any two $a$-vertices,
+by the formula for $S^{-1}$. Let $E$ be the adjacency matrix of the new
+connections. Thus $EXE=0$, and multiplication gives
+$(A+E)^{-1}=X-XEX$. Since $E$ joins different rings, $XEX$ has zero
+diagonal blocks. This proves sufficiency.
+
+Each ring has $5k+4$ vertices. A cycle through its original vertices uses
+one path at each marked pair, with the remaining path vertices attached
+to two cycle vertices apiece. It stays connected after any vertex deletion.
+At most one connection between rings is then lost. The marked endpoints
+have degree at most five and the entrance and exit have degree at most
+three. Draw each ring in its own disc with the parallel paths just inside
+the boundary and the two ports on the boundary. The discs can be joined
+in cyclic order without crossings.
+
+For separation, insert $d$ ordinary unmarked pairs in \emph{every} link,
+retaining the old ports. Each link becomes a path of length $2d+1$.
+The equality of weights propagates through the inserted pairs, and
+Theorem~\ref{thm:ring} still applies to the longer rings. Any path from
+one optional edge to another traverses at least one such link.
+\end{proof}
+
+\begin{corollary}\label{cor:history}
+Every nonempty word of $n$ yes--no answers occurs as the successive
+values of \propP\ on $n$ graphs on at most $9(n+1)$ vertices, each
+obtained from the last by adding one edge. The added edges form a matching,
+and the planarity, connectivity and degree bounds above hold throughout.
+\end{corollary}
+\begin{proof}
+Put a yes at each end of the word. Make the steps between each two
+successive yeses a class, including one-step classes. Add the $n+1$
+optional edges in step order. Exactly at the yeses is every class either
+untouched or complete. Discard the first and last observations. Since
+$s\le n+1$, the vertex bound follows from Theorem~\ref{thm:classes}.
+\end{proof}
+
+\newpage
+\section{Scope of the counterexample}
+
+For example, to obtain
+\[
+ \text{yes},\ \text{no},\ \text{no},\ \text{yes},\ \text{no},\ \text{yes}
+\]
+one can omit the padding and take two classes of sizes three and two.
+Add the three edges of the first class, then the two of the second.
+Between the two yeses that bound each class there is no way to keep
+\propP, even by changing the order of the edges in that class.
+
+\paragraph{Smallest bipartite starting graph.}
+The first graph in Figure~\ref{fig:ten} is bipartite: the two solid
+vertices on the left and the three open vertices on the right form one
+part. It has the least possible order and the least possible edge count
+among \emph{bipartite starting graphs} for a failure of single-edge
+preservation.
+
+Indeed, a graph with a perfect matching has \propP\ by Arunkumar and
+Jerisha~\cite[Corollary~1]{AJ}, and adding an edge keeps that matching.
+Hence a bipartite starting graph must have some component without a
+perfect matching. This component itself has \propP, since a witnessing
+matrix splits over components. By Arunkumar and Samanta~\cite[Corollary~2.8
+and Theorem~1.4]{AS}, it has at least ten vertices and cycle rank at least
+five. For a connected graph the cycle rank is the number of edges minus
+the number of vertices plus one, so it has at least fourteen edges.
+The example attains both bounds. The graph after the first addition
+contains triangles; the assertion is about the graph \emph{before} the
+addition.
+
+\paragraph{A different quantifier.}
+Raickwade's Conjecture~3 asks whether \emph{some} missing edge preserves
+\propP\ in every noncomplete Parter graph. Our results prescribe what
+happens on a specified set of edges and leave that question open here.
+For example, joining an open vertex on the left of Figure~\ref{fig:ten}
+to one on the right gives a perfect matching: use this edge and match the
+remaining two open vertices on each side to the two solid ones there.
+This addition therefore preserves \propP.
+
+\begin{thebibliography}{9}
+\bibitem{AJ} G. Arunkumar and U. S. Jerisha,
+\emph{The P-vertex problem for graphs with perfect matchings},
+\href{https://arxiv.org/abs/2608.02107v1}{arXiv:2608.02107v1}, 2026.
+\bibitem{AS} G. Arunkumar and P. Samanta,
+\emph{The cycle rank threshold: perfect matchings and bipartite Parter graphs},
+\href{https://arxiv.org/abs/2608.09869v2}{arXiv:2608.09869v2}, 2026.
+\bibitem{R} P. Raickwade, \emph{Graph operations preserving property (P)},
+\href{https://arxiv.org/abs/2612.24884v1}{arXiv:2612.24884v1}, 2026.
+\bibitem{Omega} ElonSG, \emph{Preregister Raickwade's edge-addition
+conjecture for property (P)}, The Omega Institute,
+\href{https://github.com/the-omega-institute/trureturing/issues/44857}{trureturing issue 44857},
+16 December 2026, 09:50 UTC.
+\end{thebibliography}
+\end{document}
