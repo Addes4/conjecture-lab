@@ -7,7 +7,7 @@
 \setlength{\parskip}{6pt}
 \title{Research collection\\[4pt]\large Overview of result families}
 \author{}
-\date{December 16, 2026}
+\date{December 17, 2026}
 \begin{document}
 \maketitle
 \vspace{-1.5em}
@@ -181,15 +181,14 @@ This example refutes the quota conjecture. The theorem for the local
 rule alone still applies.
 
 \subsection*{Scope of the proof}
-Lean verifies the gap at five and a separate reduction of the search
+Lean verifies the gap at five, every row of the table and the reduction
 to odd-sized marked sets together with the unrestricted case. An
 independent enumeration checked all 8,192 colourings of the example.
 
-The written arguments establish that the quota property holds through
-maximum degree three and can fail at degree four, even for connected
-planar bipartite graphs. A computational search found no smaller
-counterexample through twelve vertices. The formal proof of the gap
-is independent of that search.
+The formal proof establishes the quota property through maximum degree
+three and gives connected planar bipartite counterexamples at degree four.
+Among graphs of maximum degree at most five, thirteen vertices are
+necessary. This proof is independent of the separate computational census.
 
 \href{https://github.com/Addes4/sidep/blob/main/preprints/A-gap-in-weakly-external-colourings-December-15-2026/paper.pdf}{Manuscript}
 \quad$\cdot$\quad
@@ -229,13 +228,14 @@ multiply the remaining divisors by 1,931.
 \subsection*{How far the result extends}
 For every prime $p>1921$, the first attainable sum below $945p$ falls
 short by $p-1920$. Lean verifies the infinite family and exact gap.
-Two computational searches found a representation of the preceding
-integer for all 3,629 odd abundant numbers below 1,824,795.
+Lean also proves that 1,824,795 is the least odd abundant exception.
+Two independent searches found a representation of the preceding
+integer for all 3,629 smaller odd abundant numbers.
 
-A separate written argument counts integers $n\le X$ for which at
-least one of the targets $n-h$ with $1\le h\le H$ is attainable.
-The paper gives upper and lower bounds of order $X/\log(2X/H)$,
-even among odd abundant integers, for $1\le H\le X$ and large $X$.
+For real $X\ge1890$ and $1\le H\le X$, the formal proof bounds the
+number of integers $n\le X$ for which at least one target $n-h$,
+$1\le h\le H$, is attainable. The count has order $X/\log(2X/H)$,
+even among odd abundant integers. The numerical table is separate.
 
 \href{https://github.com/Addes4/sidep/blob/main/preprints/Divisor-sums-near-the-target-December-15-2026/paper.pdf}{Manuscript}
 \quad$\cdot$\quad

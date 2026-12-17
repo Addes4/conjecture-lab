@@ -90,11 +90,11 @@ Colour the vertices of a graph positive or negative. Each vertex may have at mos
 
 **Can a quota create a gap in graph colouring sizes?** Yes. On a **13-vertex graph**, a quota permits four or six positive vertices but rules out five.
 
-**Checks** · [Partial Lean](lean/odd-quotas/) · [Enumeration](experiments/conjecture-lab/bisections/verify.py)
+**Checks** · [Lean proofs](lean/odd-quotas/) · [Enumeration](experiments/conjecture-lab/bisections/verify.py)
 
 For graphs of maximum degree at most five, the local rule alone permits every intermediate size. On the example graph, allow at most four positives among nine marked vertices. The possible totals become **4, 6, 7 and 8**. Every one of the eleven otherwise legal colourings with five positives puts all five inside the marked set.
 
-**Evidence.** Lean verifies the counterexample to [Conjecture 9.5](https://arxiv.org/html/2612.19394v1#S9.Thmtheorem5) and a reduction to odd-sized sets. We also enumerated all 8,192 colourings. The paper gives written proofs that the quota property holds through maximum degree three and can fail at four. The search for smaller examples provides computational evidence for minimality.
+**Evidence.** Lean verifies the counterexample to [Conjecture 9.5](https://arxiv.org/html/2612.19394v1#S9.Thmtheorem5), the counts for all 8,192 colourings and the minimum of 13 vertices among graphs of maximum degree at most five. The quota property holds through maximum degree three and can fail at four, even for connected planar bipartite graphs. The proof of minimality is independent of the separate computational census.
 
 [Source and citation](preprints/A-gap-in-weakly-external-colourings-December-15-2026/) · [Witness and search protocol](experiments/conjecture-lab/bisections/)
 
@@ -110,10 +110,10 @@ An integer is abundant if its positive divisors smaller than itself add up to mo
 
 **Can distinct divisors of an odd abundant number always sum to its predecessor?** No. Distinct proper divisors of **1,824,795** can sum to the number itself but to none of the ten integers just below it.
 
-**Checks** · [Partial Lean](lean/shifted-divisors/) · [Integer searches](experiments/conjecture-lab/shifted-divisors/verify.py)
+**Checks** · [Lean proofs](lean/shifted-divisors/) · [Integer searches](experiments/conjecture-lab/shifted-divisors/verify.py)
 
 This answers [Robert Israel’s question](https://oeis.org/A125225). The next attainable sum below the example is **1,824,784**. For every prime $p>1921$, the first attainable sum below $945p$ falls short by exactly $p-1920$.
 
-**Evidence.** Lean verifies the infinite family, the exact gap and the representation count identity under its stated hypothesis. Two searches agreed that all 3,629 smaller odd abundant integers can represent their predecessor. This minimality result is computational. The paper uses written arguments to estimate how often at least one nearby target can be reached.
+**Evidence.** Lean verifies that 1,824,795 is the least odd abundant exception, proves the infinite family and exact gap, and establishes the uniform bounds for nearby sums and the representation count identity under its stated hypothesis. Two separate searches found representations for all 3,629 smaller odd abundant integers. The descriptive search totals remain computational.
 
 [Source and citation](preprints/Divisor-sums-near-the-target-December-15-2026/) · [Representation tests](experiments/conjecture-lab/shifted-divisors/separation.py)

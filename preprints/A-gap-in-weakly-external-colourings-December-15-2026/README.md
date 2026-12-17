@@ -10,7 +10,7 @@ Colour each vertex of a graph positive or negative. A vertex may have at most on
 
 **No.** In the graph in Figure 1, allow at most four positives among vertices 0 through 8. Sizes 4 and 6 work, but every one of the eleven colourings of size 5 puts all five positives in that set. The paper also gives connected planar bipartite counterexamples of maximum degree four and proves the interval property in maximum degree three.
 
-**Status:** Working paper. No external peer review. Lean verifies the counterexample (Theorem 1) and the reduction to odd sets (Lemma 5). The degree threshold (Theorems 3 and 4) has a written proof. Minimum order thirteen is a computational finding.
+**Status:** Working paper. No external peer review. Lean verifies the graph theorems, the witness counts in Table 1 and the minimum of 13 vertices among graphs of maximum degree at most five. Table 2 records a separate computational census.
 
 ## Citation
 
@@ -26,7 +26,7 @@ Colour each vertex of a graph positive or negative. A vertex may have at most on
 
 ## Verification
 
-- [Formal statement map](../../lean/odd-quotas/README.md) · [Lean proof](../../lean/odd-quotas/Quota.lean). Run `lake build` in `lean/odd-quotas/`. Lean 4.36.0 and pinned Mathlib v4.36.0 passed with only the three standard axioms for each reported theorem.
+- [Formal statement map](../../lean/odd-quotas/README.md) · [Proof entry point](../../lean/odd-quotas/QuotaProofs.lean). The formal follow-up proves the threshold, the planar family and minimum order. Run `LEAN_NUM_THREADS=1 lake build` in `lean/odd-quotas/` with the pinned toolchain and dependencies.
 - [Reproduction guide and data sources](../../experiments/conjecture-lab/bisections/README.md) · [independent Python checker](../../experiments/conjecture-lab/bisections/verify.py).
 - [C++ census](../../experiments/conjecture-lab/bisections/census.cpp) · [parallel runner](../../experiments/conjecture-lab/bisections/census_modal.py) · [192 class totals](../../experiments/conjecture-lab/bisections/order12.json).
 
@@ -36,7 +36,7 @@ Colour each vertex of a graph positive or negative. A vertex may have at most on
 
 **Fast check:** With Python 3.10 or later, from `experiments/conjecture-lab/bisections/`, run `python3 -B verify.py`. All 8,192 colourings are tested; the observed charges are `[-5, -1, 1, 3]`. The checker also enumerates the order-18 two-ring example and validates the class totals (not the individual graphs in the large census).
 
-**Search limits:** Through twelve vertices, the census tested 519,561,323 unlabelled graphs without finding a failure. At order thirteen the graph was found by construction, not a full census. The claim of minimum order depends on the graph generator and checker. A smaller witness would overturn minimality without affecting the formal refutation. The star-cover exchange and the quota argument for claws in Theorem 4 remain outside the formalization.
+**Search limits.** The census examined 519,561,323 unlabelled graphs through twelve vertices. At order thirteen the witness came from a construction. The [Lean proof of minimality](../../lean/odd-quotas/Quota/Minimum/README.md) covers every eligible graph through order twelve without relying on the census totals or generator.
 
 ## Build
 
