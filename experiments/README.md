@@ -7,6 +7,7 @@ Each study includes a small example that can be checked locally. The [Lean state
 | [Can a quota create a gap in colouring sizes?](../CONTENTS.md#family-005) | Exhaustive enumeration of the 13-vertex witness. The large census is a separate computation. | [Protocol](conjecture-lab/bisections/) · [Witness check](conjecture-lab/bisections/verify.py) |
 | [Can distinct divisors represent the preceding integer?](../CONTENTS.md#family-006) | Two integer searches for the first odd abundant exception and tests of the counting formula. | [Protocol](../preprints/Divisor-sums-near-the-target-December-15-2026/#verification) · [Witness check](conjecture-lab/shifted-divisors/verify.py) |
 | [Can deleting almost any edge raise the average subtree size?](../CONTENTS.md#family-007) | Counts for a 20-vertex graph and rational bounds for a larger construction. | [Protocol](conjecture-lab/subtree-deletion/) · [Checker](conjecture-lab/subtree-deletion/verify.py) |
+| [Can both subtree comparisons fail on one graph?](../CONTENTS.md#family-008) | Counts by chord endpoints and inner-cycle intervals, plus exhaustive small examples. | [Protocol](conjecture-lab/three-chords/) · [Checker](conjecture-lab/three-chords/verify.py) |
 
 ## Quick checks
 
@@ -17,8 +18,11 @@ python3 experiments/conjecture-lab/bisections/verify.py
 python3 experiments/conjecture-lab/shifted-divisors/verify.py --minimum
 python3 experiments/conjecture-lab/shifted-divisors/separation.py
 python3 experiments/conjecture-lab/subtree-deletion/verify.py
+python3 experiments/conjecture-lab/three-chords/verify.py
+python3 experiments/conjecture-lab/three-chords/check_arcs.py
+python3 experiments/conjecture-lab/three-chords/check_small.py
 ```
 
 The colouring check enumerates all 8,192 colourings of the witness and validates the saved census totals. It does not repeat the large census. The divisor searches agree on 3,629 smaller odd abundant integers before the first exception. The separation check tests the counting identity on finite examples. The [formal proofs](../lean/) cover the colouring and divisor results.
 
-The subtree checker reproduces the deletion counts and tests the bounds at parameter 64. The general arguments are written proofs.
+The deletion checker reproduces the example counts and tests the bounds at parameter 64. The three-chord checks compare two ways of counting the same objects and enumerate vertex and edge subsets on tiny graphs. The general arguments in both papers are written proofs.

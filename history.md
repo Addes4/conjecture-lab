@@ -4,6 +4,10 @@
 
 **New result family**
 
+[008. Two comparisons for random subtrees](CONTENTS.md#family-008). The [paper](preprints/Three-chords-and-two-reversals-December-17-2026/paper.pdf) combines two previously separate reversals on a cycle with three chords. [Exact counts](experiments/conjecture-lab/three-chords/) check the finite examples.
+
+**New result family**
+
 [007. Mean subtree order under edge deletion](CONTENTS.md#family-007). The [paper](preprints/Deleting-edges-and-mean-subtree-order-December-17-2026/paper.pdf) gives a sharp two-edge guarantee for cacti with cycles and a highly connected family in which almost every deletion has the opposite effect. [Exact checks](experiments/conjecture-lab/subtree-deletion/) support the finite examples.
 
 **Formal verification**

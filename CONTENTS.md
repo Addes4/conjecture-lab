@@ -61,3 +61,23 @@ Finding one edge that lowers the average while keeping the graph connected is di
 **Evidence.** The written proof gives the sharp two-edge guarantee when no edge belongs to two cycles. It also gives one lowering edge when every cyclic block is a cycle, a clique or a complete bipartite graph. [Conjecture 1.6(i)](https://arxiv.org/abs/2508.20593v2) for general graphs remains open here. Exact arithmetic checks the finite illustration and the bounds at parameter 64; neither theorem is formally verified.
 
 [Source and citation](preprints/Deleting-edges-and-mean-subtree-order-December-17-2026/) · [Checker](experiments/conjecture-lab/subtree-deletion/verify.py)
+
+<a id="family-008"></a>
+
+## 008. Two comparisons for random subtrees
+
+*Graph theory · Combinatorics*
+
+Count each connected set of vertices once. Now count it once for every way of joining its vertices into a tree using the available edges. The second rule can give a smaller average size. What happens if we then merge two adjacent vertices?
+
+### [Three chords and two reversals for random subtrees](preprints/Three-chords-and-two-reversals-December-17-2026/paper.pdf)
+
+**Can merging two vertices make the average subtree larger?** Yes. On a cycle with **three shortcuts**, counting trees instead of connected sets lowers the average, then merging two adjacent vertices raises the tree average above both original values.
+
+**Checks** · [Two exact counts and small examples](experiments/conjecture-lab/three-chords/)
+
+In the 5,102-vertex example, the three averages are **3,877.737**, **3,877.214** and **3,879.603**, rounded to three decimal places. The graph stays connected after removal of any single vertex. The original graph is bipartite; the contracted graph need not be.
+
+**Evidence.** [Kramer](https://hexagonmath.org/2611.00151v2) and [ElonSG](https://github.com/the-omega-institute/trureturing/issues/31895) gave the two reversals separately. The written proof gives both on the same graph, with both gaps growing without bound even as the shortest cycle grows. The finite checks compare two counting methods and enumerate small cases. They do not establish the general theorem, which has no Lean formalization.
+
+[Source and citation](preprints/Three-chords-and-two-reversals-December-17-2026/) · [Checker](experiments/conjecture-lab/three-chords/verify.py)

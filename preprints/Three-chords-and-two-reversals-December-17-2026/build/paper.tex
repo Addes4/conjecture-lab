@@ -1,0 +1,311 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,geometry,microtype,booktabs,tikz}
+\definecolor{ink}{RGB}{18,65,94}
+\definecolor{accent}{RGB}{177,64,23}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Three chords and two reversals for random subtrees},
+  pdfauthor={Conjecture Lab}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\geometry{margin=27mm}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=8000
+\widowpenalty=8000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\av}{av}
+
+\title{Three chords and two reversals for random subtrees}
+\author{Conjecture Lab}
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Counting a connected vertex set once for each of its spanning trees can
+reduce the average size. On the same graph, contracting one edge can
+increase the average order of a tree subgraph. Both reversals were known
+separately for graphs with bridges. We obtain both on a cycle with
+three noncrossing chords. Even for bipartite graphs of maximum degree
+three with shortest cycle tending to infinity, both gaps can grow
+without bound. For any fixed minimum girth they can grow linearly
+in the number of vertices.
+\end{abstract}
+
+\section{Two ways to sample a graph}
+
+For a finite simple connected graph $G$, write $\av(G)$ for the mean
+cardinality of a uniform nonempty vertex set inducing a connected graph.
+Write $\mu(G)$ for the mean number of vertices in a uniform nonempty
+tree subgraph. Singletons count in both laws. In the latter, a set
+$S$ receives weight equal to the number of spanning trees of $G[S]$.
+Can this extra weight favour smaller sets? And can identifying the two
+ends of a single edge raise the mean despite losing a vertex?
+
+On a single graph with 5,102 vertices, the mean falls from $3{,}877.737$
+to $3{,}877.214$ when we count trees instead of sets. Contracting one
+edge then raises the tree mean to $3{,}879.603$. These values are
+rounded; Section~\ref{sec:finite} gives the exact counts.
+
+\paragraph{Construction.}
+Start with a cycle of length $8t$, labelled $0,\ldots,8t-1$ in order,
+where $t\ge2$ is an integer. Keep the edges $i(i+1)$ for
+$i=0,t,2t$ and put an additional path between the ends of each.
+Give these paths respectively $d,b,d$ new internal vertices, all
+distinct, and call the graph $G(t,d,b)$. Here $d,b\ge1$.
+Using the extra paths instead of the three edges gives a cycle through
+every vertex, with just the three retained edges as chords.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=.85cm,line cap=round,line join=round,thick]
+\draw[ink] (0,0)--(9,0) .. controls (10,-1.7) and (-1,-1.7) .. (0,0);
+\foreach \x/\lab in {0/d,3.75/b,7.5/d}{
+  \draw[accent] (\x,0) .. controls +(0,1.35) and +(0,1.35) .. (\x+1.5,0);
+  \fill (\x,0) circle (1.7pt);
+  \fill (\x+1.5,0) circle (1.7pt);
+  \node at (\x+.75,1.30) {$\lab$};
+}
+\node[above] at (2.625,0) {$t-2$};
+\node[above] at (6.375,0) {$t-2$};
+\node[below] at (4.5,-1.26) {$6t-2$};
+\end{tikzpicture}
+\caption{The three straight edges under the arches are the chords.
+Labels count interior vertices. For the 5,102-vertex example take
+$t=625$, $d=50$ and $b=2$, and contract the edge between the two
+interior vertices of the middle arch.}
+\end{figure}
+
+The graph is 2-connected, outerplanar and of maximum degree three.
+Every cycle either uses one arch and its chord, or goes around the
+base cycle, choosing a route at each arch. Its girth (shortest cycle
+length) is therefore $\min\{d+2,b+2,8t\}$. Even $d,b$ give a bipartite
+graph. For $b\ge2$, let $e$ join two internal vertices of the middle
+arch. No parallel edges arise and $G/e=G(t,d,b-1)$, still 2-connected.
+We assert bipartiteness for $G$, not for $G/e$. In particular the
+contraction is of an edge on a cycle, and the resulting graph is
+unambiguous under either convention about parallel edges.
+
+\paragraph{Earlier results.}
+Cambie, Jooken and Wagner \cite[Conjecture 1.8 and Question 1.9]{cjw}
+proposed the bound $\mu(G)-\mu(G/e)\ge1/3$ and asked whether
+$\mu(G)\ge\av(G)$. Kramer \cite{kramer} refuted the first by contracting
+a pendant edge. ElonSG's construction \cite{elon} refuted the second
+with a triangle joined by a bridge to a cycle with two attached paths.
+Subsequent work \cite{one,ma,schubr} includes several variants and
+positive results for graphs with one cycle. Schubr gives an example on
+3,551 vertices. We adapt the marked-cycle idea, including Kramer's choice
+of the three positions, to obtain both effects without a cut vertex.
+
+\begin{theorem}\label{thm:both}
+Let $s$ tend to infinity through even integers. In
+$G=G(s^6,s^2,s)$, each of
+\[
+  \av(G)-\mu(G),\qquad \mu(G/e)-\mu(G)
+\]
+equals $\frac{208}{1083}s^3+O(s^2)$. In particular, both are positive
+for all sufficiently large $s$ and the girth is $s+2$.
+For every prescribed lower bound on girth there are also bipartite
+graphs of this form on which both differences grow linearly in the
+number of vertices.
+\end{theorem}
+
+\section{Why the two signs agree}
+
+The two large outer arches favour intervals reaching both of them.
+Among these intervals the ones that \emph{miss} the middle mark are
+longer on average: they have to go the long way round. Counting trees
+places more weight on intervals that take the short route. Shortening
+the middle arch by one vertex cancels exactly this extra factor in the
+main term.
+
+For an arch with $k$ internal vertices define
+\[
+  A_k=1+\binom{k+1}{2},\qquad B_k=A_k+k+1.
+\]
+If its two endpoints must be connected within the section, there
+are $A_k$ support choices and $B_k$ tree choices. If some internal
+vertices are absent, they form a nonempty interval and the edge set
+is forced. If all are present there is one support but $k+2$ spanning
+trees of the small cycle. With just one endpoint present there are
+$k+1$ possible prefixes in either law. Crucially $B_{k-1}=A_k$.
+
+\begin{lemma}\label{lem:asymptotic}
+Uniformly for $1\le b\le d\le t$, let $G=G(t,d,b)$ and put
+\[
+  f(w)=\frac{7+(347/3)w}{1+19w}.
+\]
+Then
+\[
+ \av(G)=t f(A_b)+O(d+t/d^2),\qquad
+ \mu(G)=t f(B_b)+O(d+t/d^2).
+\]
+\end{lemma}
+\begin{proof}
+The selected vertices on the base cycle form a cyclic interval,
+the whole cycle, or the empty set, since each detour connects
+neighbours. On a proper nonempty interval every consecutive pair
+must be joined in its own section. Denote the factors for the
+outer and middle arches by $u,w$ respectively, using $A$ throughout
+for supports and $B$ throughout for trees.
+
+For the leading counts require the marks $0,2t$ and classify by
+whether $t$ occurs. Up to $O(t)$ boundary intervals, each mark occurs
+together with its successor. The unweighted numbers of proper
+intervals and sums of their base orders are as follows:
+\[
+\begin{array}{lrr}
+\toprule
+ & \text{number} &\text{order sum}\\
+\midrule
+ 0,2t\text{ present} &20t^2+O(t)&(368/3)t^3+O(t^2)\\
+ 0,t,2t\text{ present}&19t^2+O(t)&(347/3)t^3+O(t^2)\\
+ 0,2t\text{ present},\ t\text{ absent}&t^2+O(t)&7t^3+O(t^2)\\
+\bottomrule
+\end{array}
+\]
+Indeed, as in \cite[Lemma 2.1]{kramer}, the omitted interval lies
+inside a gap of length $a$ edges between consecutive required marks.
+It contributes $\binom{a}{2}$ choices and $\binom{a+1}{3}$ omitted
+vertices in total. Use gaps $(2t,6t)$ and $(t,t,6t)$ and subtract.
+
+The last two rows receive multipliers $u^2w$ and $u^2$ respectively.
+Here are bounds on all errors in this replacement. Intervals that
+separate the ends of a marked edge have an endpoint fixed and number
+$O(t)$. Each has at most $u^2w$ extensions: a section with just one end
+selected has $k+1$ choices, and $A_k-(k+1)=k(k-1)/2\ge0$ with
+$B_k\ge A_k$. For the remaining intervals missing an outer mark
+there are $O(t^2)$ choices with at
+most $uw$ extensions each. A full base support contributes at most
+$u^2w$ choices. For a tree with all base vertices present, exactly
+one base section does not join its ends internally, since the sections
+form a ring. Each ordinary edge offers one such break and a marked
+section of size $k$ has $\binom{k+2}{2}\le B_k$ separated choices
+(omit the chord and take disjoint prefixes). This gives $O(tu^2w)$
+full-base trees. Objects missing the base entirely are intervals
+inside one arch, just $O(d^2)$ choices.
+
+Thus the number of objects and the sum of their \emph{base} orders
+are respectively
+\[
+\begin{split}
+  &u^2t^2(1+19w)+O(tu^2w+t^2uw),\\
+  &u^2t^3(7+(347/3)w)+O(t^2u^2w+t^3uw).
+\end{split}
+\]
+Omitting any nonempty interval among the $6t-2$ interior vertices of
+the long ordinary section keeps all six endpoints. Thus the denominator
+is at least $\binom{6t-1}{2}u^2w$. The relative count error is
+$O(1/t+1/u)$, independent of the middle factor $w$. Dividing the
+order sum by the count gives the mean base order $tf(w)+O(1+t/u)$.
+Since $u\ge d^2/2$ and the extra vertices change the mean by at most
+$2d+b$, both estimates are uniform.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:both}]
+By $B_{b-1}=A_b$, both differences for $2\le b\le d\le t$ are
+\begin{equation}\label{eq:gap}
+ t\big(f(A_b)-f(B_b)\big)+O(d+t/d^2)
+ =\frac{52(b+1)t}{3(1+19A_b)(1+19B_b)}+O(d+t/d^2).
+\end{equation}
+For $b=s$, $d=s^2$, $t=s^6$, the displayed main term is
+$(208/1083)s^3+O(s^2)$, while the error is $O(s^2)$.
+Alternatively, fix any even $b\ge2$ with $b+2$ at least the
+prescribed girth. Take $d$ even and asymptotic to $t^{1/3}$.
+The leading coefficient of $t$ is then strictly positive,
+the error is $O(t^{1/3})$ and $|V(G)|\sim 8t$.
+\end{proof}
+
+\section{Finite witnesses}\label{sec:finite}
+
+Here are two examples, with $(t,d,b)=(215,40,1)$ and $(625,50,2)$,
+respectively. Write $N$ for the number of objects and $R$ for the sum
+of their orders, so the mean is $R/N$. The final row is obtained by
+contracting the edge between the two new middle vertices in the
+second example. Number the outer cycle from zero in the direction of
+the first arch, starting at vertex zero of the base cycle. The three
+chords in this example are $(0,51)$, $(675,678)$ and $(1302,1353)$.
+Contract $(676,677)$.
+
+\begin{center}\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+Vertices & Objects & $N$ & $R$ & Mean (rounded)\\
+\midrule
+1,801 & Connected sets & 1213540515342 & 1657444497776341 & 1,365.792\\
+      & Trees          & 2645328180646 & 3612866746739746 & 1,365.754\\
+\midrule
+5,102 & Connected sets & 48959971376256 & 189853873988732906 & 3,877.737\\
+      & Trees          & 92201178532132 & 357483736561704462 & 3,877.214\\
+5,101 & Trees          & 52983573979951 & 205555206898873251 & 3,879.603\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+By cross multiplication the first support mean exceeds the tree mean
+by between $0.038$ and $0.039$. On the second graph this difference
+lies between $0.52$ and $0.53$; contraction increases the tree mean
+by between $2.38$ and $2.39$. Neither size is claimed minimal.
+
+\paragraph{Reproducing the table.}
+Use the six chord endpoints as terminals. The numbers of internal
+vertices between successive terminals, starting under the first
+chord, are
+\[
+ (d,t-2,b,t-2,d,6t-2).
+\]
+For choices on disjoint interiors multiply pairs by
+$(N,R)(N',R')=(NN',RN'+N'R)$. Sum pairs for alternative cases.
+Without terminals, sum $(\binom{k+1}{2},\binom{k+2}{3})$ over the six
+interiors of lengths $k$. A nonempty proper set of terminals must be
+one of the 30 cyclic intervals. Start with $(1,\text{number of terminals
+selected})$. Multiply by the following local factors, requiring each
+section with both ends selected to join them.
+
+With neither end selected use $(1,0)$; with one use
+$(k+1,\binom{k+1}{2})$. A plain section joining its two ends contributes
+$(1,k)$. For a chorded section joining its ends, choices missing an
+internal interval contribute
+\[
+  P_k=\left(\binom{k+1}{2},\,k(k+1)(k-1)/3\right)
+\]
+by summing over the two retained prefixes. Add $(1,k)$ for supports
+or $(k+2,k(k+2))$ for trees.
+
+If all terminals occur, use these rules with exactly one separated
+section for trees, and zero or one for supports. For supports only a
+plain section can separate and it contributes $P_k$. For trees, any
+section can separate: omit its chord if present, and use
+$P_k+(k+1,k(k+1))$, the last term allowing all internal vertices
+with a single missing path edge. All counts include singletons.
+
+\begin{thebibliography}{9}
+\bibitem{cjw} S. Cambie, J. Jooken and S. Wagner.
+\href{https://arxiv.org/abs/2508.20593v2}{On the extrema of the mean
+subtree order of graphs}. arXiv:2508.20593v2, 16 September 2026.
+\bibitem{kramer} A. M. Kramer.
+\href{https://hexagonmath.org/2611.00151v2}{Contracting a pendant
+edge can increase the mean subtree order}. Hexagon 2611.00151v2,
+6 November 2026.
+\bibitem{elon} ElonSG. \href{https://github.com/the-omega-institute/trureturing/issues/31895}
+{Counterexample to Cambie--Jooken--Wagner Question 1.9}, 19 November
+2026. See the \href{https://the-omega-institute.github.io/trureturing-mdbook/Problems/cambie-jooken-wagner-mean-order-comparison.html}
+{TrureTuring dossier} for implementation and verification credits.
+\bibitem{one} Anonymous submission, credited to OpenAI Codex.
+\href{https://projectdiderot.com/papers/a5341dd6-bb4c-4425-8224-62190f6e6210}
+{Mean subtree order in graphs with one cycle}. Diderot OA:a5341dd6,
+20 November 2026.
+\bibitem{ma} H. Ma and W. Zhang.
+\href{https://doi.org/10.5281/zenodo.24648590}{Comparing mean subtree
+and connected-set orders: a sharp boundary for Cambie, Jooken and
+Wagner's question}. Zenodo, 29 November 2026.
+\bibitem{schubr} S. Schubr.
+\href{https://doi.org/10.5281/zenodo.25037961}{The Cameron--Mol
+edge-addition conjecture and order comparisons for random subtrees}.
+Edition 4, 10 December 2026.
+\end{thebibliography}
+\end{document}
