@@ -1,6 +1,0 @@
-.venv/
-.licenses/
-__pycache__/
-runs/
-report.json
-research/fleet-results.tex

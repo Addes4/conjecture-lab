@@ -5,144 +5,14 @@
 \geometry{margin=28mm}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
-\title{Research collection\\[4pt]\large Overview of result families}
-\author{}
-\date{December 17, 2026}
+\hypersetup{pdftitle={Conjecture Lab | Research overview},pdfauthor={}}
+\newcommand{\masthead}{%
+  {\Large\bfseries Conjecture Lab}\hfill
+  \href{https://github.com/Addes4/conjecture-lab/blob/main/CONTENTS.md}{Manuscript map}\quad
+  {\small December 17, 2026}\par
+  \vspace{2pt}\hrule\vspace{4pt}}
 \begin{document}
-\maketitle
-\vspace{-1.5em}
-This overview accompanies the
-\href{https://github.com/Addes4/sidep/blob/main/CONTENTS.md}{manuscript map}.
-Entries distinguish proofs under explicit assumptions, measured observations,
-and numerical experiments. The manuscripts are working papers.
-
-\section*{001. Compute verification from aggregate telemetry}
-\textit{Statistical signal processing, machine learning, AI governance}
-
-An inspector can observe aggregate hardware telemetry but cannot read
-weights, code or customer data. What evidence would justify distinguishing
-training from inference? The following manuscripts study different parts of
-this question. The first tests classifiers. The second asks whether a
-particular measurement can even be reconstructed.
-
-\subsection*{What survives aggregation?}
-The study uses 1,910 public GPU-current traces from two acquisition
-campaigns, 378 single-GPU validation runs and 192 simultaneous four-GPU
-trials. In all 48 matched four-board comparisons, changing the inference
-batch size on one board produced greater variation across GPU activity
-levels than changing one board from inference to training.
-
-In a separate digital simulation, eight-source balanced accuracy was
-60.6\% when a quadratic meter was applied to the combined waveform, but
-87.6\% when measurements taken separately were combined. The direction
-of the bias reversed in the second campaign. Neither protocol measured
-an entire facility.
-
-\href{https://github.com/Addes4/sidep/blob/main/preprints/What-survives-aggregation-December-15-2026/paper.pdf}{Empirical manuscript}
-\quad$\cdot$\quad
-\href{https://github.com/Addes4/sidep/tree/main/experiments/compute-fingerprint/research}{Data and replication}
-
-\subsection*{What separate meters cannot recover}
-For signals in a space of dimension at least two, the list of individual
-energies determines an interval of possible aggregate energies. Its endpoints
-give a sharp minimax reconstruction error. For independent centered sources
-with common covariance of effective dimension $r$, the relative RMS error
-of discarding cross terms is $\sqrt{2(1-1/N)/r}$ at source count $N$.
-The note also studies how to allocate a budget of signed random projections
-across channels. The error bound concerns the measurement itself.
-
-\href{https://github.com/Addes4/sidep/blob/main/preprints/What-separate-meters-cannot-recover-December-15-2026/paper.pdf}{Mathematical manuscript}
-\quad$\cdot$\quad
-\href{https://github.com/Addes4/sidep/blob/main/experiments/compute-fingerprint/sketch.py}{Numerical experiment}
-\newpage
-\section*{002. Demand and adverse selection in prediction markets}
-\textit{Market microstructure, applied statistics}
-
-\subsection*{Which side gets hit, and does it cost the maker?}
-A trader offers to sell a contract for 55 cents. Prices on related
-contracts rise. A buyer may soon take the offer. Should the trader
-withdraw it? The decision depends on how much the contract will be
-worth after the trade.
-
-The study uses contracts linked to the same closing price. One contract
-pays if the price lies inside a range. Two others pay if it exceeds the
-lower and upper ends of that range. The difference between the two
-threshold prices provides a second estimate of the range price.
-
-\subsection*{Forecasting demand}
-Across 133,015 evaluable quote sides, a trade reached the quoted
-price 775 times within the observation window. Adding related-market
-information to local quotes, order flow and queue information lowered
-average daily log loss from 0.03120 to 0.03021. A lower score means
-the predicted probabilities better matched what happened.
-
-A separate diagnostic asked which side attracted demand. Among the
-742 windows in which exactly one side was reached, including the
-directions of price differences raised day-weighted accuracy from
-70.5\% to 76.9\%. Those windows can only be identified afterwards.
-
-\subsection*{Deciding whether to withdraw}
-For each of 3,034 observed transactions, the study valued the contract
-at the midpoint of the quotes 30 seconds later. Each rule assigned
-zero to a trade it would have refused. The more elaborate rule changed
-the average gross value by $-0.014$ cents per original transaction
-relative to the local rule. The 95\% interval ran from $-0.038$ to
-$+0.009$ cents. Adjusting for different refusal rates also gave an
-inconclusive result.
-
-The estimates use 30 test dates. The models were refitted on released
-data. A trade at the quoted price does not establish that a particular
-order would have executed. The archive leaves queue position uncertain.
-
-\href{https://github.com/Addes4/sidep/blob/main/preprints/Which-side-gets-hit-December-15-2026/paper.pdf}{Manuscript}
-\quad$\cdot$\quad
-\href{https://github.com/Addes4/sidep/tree/main/experiments/market-paradox/maker}{Data and replication}
-\newpage
-\section*{003. Orientation of incomplete tissue sections}
-\textit{Spatial statistics, computational imaging}
-
-\subsection*{How much tissue fixes an orientation?}
-A section of tissue can be turned almost upside down and still match
-the outline of a neighboring section. A local pattern of gene expression
-can help distinguish those orientations. How much of that pattern
-would have to disappear for the other orientation to win?
-
-\subsection*{Removing evidence from a fixed comparison}
-Imagine assigning each region a weight and recording how strongly it
-favors the fitted orientation over one rival. To erase the smallest
-total weight, remove the strongest support per unit of weight first.
-Part of the last region can suffice. The paper proves this rule and
-gives a lower bound that matches the cost of the removal.
-
-For 48 pairs of sections from eight tumors, the authors tested 2,997
-alternative rotations and translations per pair. The median weight
-needed for a rival to tie or win was 49.1\% using molecular patterns
-and 5.0\% using shape. Both comparisons started from a pose chosen
-using molecular evidence, which favors the molecular score.
-
-The proof assumes that each region retains its original contribution
-per unit of weight and that the list of competitors stays fixed.
-
-\subsection*{Fitting again after a cut}
-Removing tissue can change the regions and their contributions.
-The authors simulated a 35\% cut in four directions on each of 28
-neighboring pairs. They rebuilt the regions and estimated the
-orientation again. Local molecular votes came within $10^\circ$ of
-the visual reference in 107 of 112 trials. A method based on molecular
-centers did so in 46.
-
-All five errors above $10^\circ$ occurred in pairs where the fixed
-comparison required removing more than 35\% of the weight. A rule
-that accepted every such fit would have missed all five errors.
-The trials reuse eight tumors, and the reference points were estimated
-visually by an AI assistant without independent adjudication.
-
-\href{https://github.com/Addes4/sidep/blob/main/preprints/How-much-tissue-fixes-an-orientation-December-15-2026/paper.pdf}{Manuscript}
-\quad$\cdot$\quad
-\href{https://github.com/Addes4/sidep/tree/main/experiments/tissue-atlas/orientation}{Calculations and checks}
-\quad$\cdot$\quad
-\href{https://github.com/Addes4/sidep/blob/main/experiments/tissue-atlas/research/REPORT.md}{Experimental study}
-\newpage
+\masthead
 \section*{005. Vertex-set quotas in weakly external colourings}
 \textit{Graph theory, combinatorics}
 
@@ -190,12 +60,13 @@ three and gives connected planar bipartite counterexamples at degree four.
 Among graphs of maximum degree at most five, thirteen vertices are
 necessary. This proof is independent of the separate computational census.
 
-\href{https://github.com/Addes4/sidep/blob/main/preprints/A-gap-in-weakly-external-colourings-December-15-2026/paper.pdf}{Manuscript}
+\href{https://github.com/Addes4/conjecture-lab/blob/main/preprints/A-gap-in-weakly-external-colourings-December-15-2026/paper.pdf}{Manuscript}
 \quad$\cdot$\quad
-\href{https://github.com/Addes4/sidep/tree/main/lean/odd-quotas}{Lean statements}
+\href{https://github.com/Addes4/conjecture-lab/tree/main/lean/odd-quotas}{Lean statements}
 \quad$\cdot$\quad
-\href{https://github.com/Addes4/sidep/tree/main/experiments/conjecture-lab/bisections}{Witness and census}
+\href{https://github.com/Addes4/conjecture-lab/tree/main/experiments/conjecture-lab/bisections}{Witness and census}
 \newpage
+\masthead
 \section*{006. Sums of distinct divisors near their target}
 \textit{Number theory, additive combinatorics}
 
@@ -237,9 +108,9 @@ number of integers $n\le X$ for which at least one target $n-h$,
 $1\le h\le H$, is attainable. The count has order $X/\log(2X/H)$,
 even among odd abundant integers. The numerical table is separate.
 
-\href{https://github.com/Addes4/sidep/blob/main/preprints/Divisor-sums-near-the-target-December-15-2026/paper.pdf}{Manuscript}
+\href{https://github.com/Addes4/conjecture-lab/blob/main/preprints/Divisor-sums-near-the-target-December-15-2026/paper.pdf}{Manuscript}
 \quad$\cdot$\quad
-\href{https://github.com/Addes4/sidep/tree/main/lean/shifted-divisors}{Lean statements}
+\href{https://github.com/Addes4/conjecture-lab/tree/main/lean/shifted-divisors}{Lean statements}
 \quad$\cdot$\quad
-\href{https://github.com/Addes4/sidep/tree/main/experiments/conjecture-lab/shifted-divisors}{Integer searches}
+\href{https://github.com/Addes4/conjecture-lab/tree/main/experiments/conjecture-lab/shifted-divisors}{Integer searches}
 \end{document}

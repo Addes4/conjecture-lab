@@ -95,7 +95,7 @@ def check(root, *, update=False):
     overview = (root / "overview.tex").read_text()
     history = (root / "history.md").read_text()
     check_pdf(root / "overview.pdf")
-    for target in re.findall(r"https://github.com/Addes4/sidep/(?:tree|blob)/main/([^}]+)", overview):
+    for target in re.findall(r"https://github.com/Addes4/conjecture-lab/(?:tree|blob)/main/([^}]+)", overview):
         require((root / target).exists(), f"Broken overview link: {target}")
     families = set()
     papers = {}

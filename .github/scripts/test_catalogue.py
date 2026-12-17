@@ -124,6 +124,6 @@ class CatalogueTest(unittest.TestCase):
 
     def test_broken_overview_target(self):
         (self.root / "overview.tex").write_text(
-            r"\section*{001. Example}\href{https://github.com/Addes4/sidep/tree/main/old/path}{Study}")
+            r"\section*{001. Example}\href{https://github.com/Addes4/conjecture-lab/tree/main/old/path}{Study}")
         with self.assertRaisesRegex(ValueError, "Broken overview link"):
             check(self.root)

@@ -1,4 +1,4 @@
-name: Research collection
+name: Conjecture Lab
 on:
   pull_request:
     branches: [main]
@@ -14,6 +14,7 @@ jobs:
           persist-credentials: false
       - run: python3 .github/scripts/check_catalogue.py
       - run: python3 -m unittest discover -s .github/scripts
-      - run: python3 experiments/compute-fingerprint/check_spread.py
+      - run: python3 experiments/conjecture-lab/bisections/verify.py
+      - run: python3 experiments/conjecture-lab/shifted-divisors/verify.py --minimum
+      - run: python3 experiments/conjecture-lab/shifted-divisors/separation.py
       - run: node --test .github/scripts/test_retry.mjs
-      - run: node --test experiments/tissue-atlas/atlas.test.mjs experiments/tissue-atlas/research/research.test.mjs
