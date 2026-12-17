@@ -1,0 +1,6 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "https://raw.githubusercontent.com/Addes4/autoresearch/537080bac4c04e02a494e19b12d269a3a7bcd67c/methods/workflow.md"
+  ]
+}
