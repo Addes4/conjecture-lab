@@ -1,0 +1,697 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs,geometry,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,65,94}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Counting integers with a prime-factor balance},
+  pdfauthor={Conjecture Lab},bookmarksnumbered=true}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\geometry{margin=27mm}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\li}{\operatorname{li}}
+\newcommand{\R}{\mathbb R}
+
+\title{Counting integers with a prime-factor balance}
+\author{Conjecture Lab}
+\date{December 15, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A(X)$ count the positive integers $n\le X$ for which
+$\Omega(n)=\sum_{p\mid n}(p-1)$, where $\Omega$ counts prime factors
+with multiplicity. We give a saddle-point formula for $A(X)$ with
+relative error $o(1)$ and determine the next two terms beyond Dutta's
+leading estimate for $\log A(X)$. The odd part of an even solution
+determines the exponent of $2$. We quantify the error made by dropping
+the positivity constraint on this exponent and obtain a Gumbel limit
+for the largest prime factor of a uniformly chosen solution.
+\end{abstract}
+
+\section{Introduction}
+
+Write $\omega(n)$ for the number of distinct prime factors of $n$ and
+$\Omega(n)$ for their number counted with multiplicity. We study
+\[
+ A(X)=\#\left\{1\le n\le X:\ \omega(n)+\Omega(n)=\sum_{p\mid n}p\right\}.
+\]
+Equivalently, the total number of prime factors must equal the sum
+of $p-1$ over the distinct primes dividing $n$. For example,
+$12=2^2\cdot3$ qualifies since $3=(2-1)+(3-1)$. We include $1$ by the
+empty-sum convention.
+
+There are just $113$ solutions up to one million. The conjectured
+order $(\log X)^3$ in Tsutsumi's OEIS entry \cite{oeis} has been
+disproved \cite{dutta,prior}. Dutta \cite[Theorem~2]{dutta} proved
+\[
+                      \log A(2^t)\sim\sqrt{t\log t}.
+\]
+See also Mapika \cite{mapika} for a derivation of this leading term.
+Dutta left open the secondary terms and an asymptotic equivalent for
+$A(X)$ itself \cite[p.~4]{dutta}. The two questions
+differ substantially: even a factor of $t$ in $A(2^t)$ changes its
+logarithm by just $\log t$. Theorem~\ref{thm:count} addresses both.
+
+\paragraph{Eliminating the exponent of two.}
+For an odd integer $m$, the only possible positive exponent $e$ for
+which $2^e m$ is a solution is
+\[
+                  e=1+\sum_{p\mid m}(p-1-v_p(m)),
+\]
+where $v_p(m)$ denotes the exponent of $p$ in $m$. For $m=3,9,27$ this
+gives $e=2,1,0$, respectively. The first two yield $12$ and $18$, while
+$27$ cannot be the odd part of an even solution. Odd solutions must be
+counted separately: $9$ itself qualifies as well.
+
+For a fixed support, Dutta \cite[p.~4, equation~(4) and the calculation
+that follows]{dutta} already eliminates the exponent of $2$ and obtains
+the logarithmic cost with increments $\log_2(p/2)$. We sum over all
+supports, temporarily allowing $e\le0$, and estimate the contribution
+of the excluded exponents. To find its main term we repeat the
+construction with $3$ in place of $2$.
+
+\subsection*{The counting formula}
+
+Fix a prime $q$. Let $A_{\ge q}(X)$ count solutions with no prime factor
+below $q$, including $1$. Thus $A_{\ge2}=A$ and $A_{\ge3}$ counts odd
+solutions. Unsubscripted logarithms are natural. Put
+\[
+ t_q=\log_q X,\quad y_q=t_q-(q-1),\qquad
+ b_p=p-1,\quad a_p=\log_q(p/q)\quad(p>q).
+\]
+Let $m$ run over positive integers all of whose prime factors exceed
+$q$, and put $e_p=v_p(m)$. Define the balance $D$ and the cost $C$ by
+\[
+ D=\sum_{p\mid m}(b_p-e_p),\qquad
+ C=D+\log_q m=\sum_{p\mid m}(b_p+a_pe_p).
+\]
+If $q$ is present, its exponent must be $q-1+D$. Since
+$\log_q(q^{q-1+D}m)=q-1+C$, ignoring the sign of the exponent gives
+the count $B_q(y_q)$, where $B_q(y)=\#\{m:C\le y\}$.
+
+Weight each $m$ by $e^{-sC}$. The logarithm of the total weight is
+$K_q(s)$ below. Choose $s_q$ so that the weighted mean cost equals
+the cutoff $y_q$:
+\begin{equation}\label{eq:saddle}
+ \begin{gathered}
+ K_q(s)=\sum_{p>q}\log\left(1+\frac{e^{-sb_p}}{e^{sa_p}-1}\right),
+ \qquad -K_q'(s_q)=y_q,\quad s_q>0,\\
+ M_q(X)=\frac{\exp(K_q(s_q)+s_q y_q)}
+ {s_q\sqrt{2\pi K_q''(s_q)}} .
+ \end{gathered}
+\end{equation}
+The series converges for $s>0$, and $s_q$ is unique for $y_q>0$
+(Section~\ref{sec:tilt}).
+
+\begin{theorem}[Relative and logarithmic estimates]\label{thm:count}
+For every fixed prime $q$, as $X\to\infty$,
+\[
+ A_{\ge q}(X)\sim M_q(X).
+\]
+Writing $t=\log_q X$ and $R=\log t$, we have
+\begin{equation}\label{eq:second}
+ \log A_{\ge q}(X)=
+ \sqrt{\frac{t}{R}}\left(R-\frac72\log R+
+                  4\log 2+2\log(\log q)+\frac32+o(1)\right).
+\end{equation}
+\end{theorem}
+
+The two counts can differ considerably. At $X=2^{100}$, $M_2(X)$ is
+within $1\%$ of $B_2(99)$ but exceeds $A(X)$ by $43\%$
+(Section~\ref{sec:numerics}). We estimate the overcount as $X\to\infty$.
+
+\begin{theorem}[The next prime]\label{thm:next}
+Let $r$ be the next prime after $q$. As $X\to\infty$,
+\begin{equation}\label{eq:next}
+ B_q(y_q)-A_{\ge q}(X)
+ \ \sim\ \frac{M_r(X)}{s_r\log_r(r/q)} .
+\end{equation}
+\end{theorem}
+
+For $q=2$ the overcount is asymptotic to the number of odd solutions
+times $1/(s_3\log_3(3/2))$. Formula~\eqref{eq:next} uses the \emph{exact}
+count $B_q(y_q)$: a relative error $o(1)$ in replacing it by $M_q(X)$
+need not be small enough to estimate this difference.
+
+\begin{theorem}[Prime factors of a typical solution]\label{thm:typical}
+Choose $n$ uniformly among the solutions counted by $A_{\ge q}(X)$.
+Write $n=q^{v_q(n)}m$, $s=s_q$, $t=t_q$, $L=\log(1/s)$ and $c=\log q$.
+As $X\to\infty$, we have in probability
+\[
+ \omega(n)\sim 1/s\sim2\sqrt{t/\log t},\qquad
+ \log_q m\sim t-v_q(n)\sim 1/s^2\sim 4t/\log t .
+\]
+Let $P^+(n)$ be the largest prime factor, with $P^+(1)=1$. For any fixed
+finite set $J$ of primes above $q$, the variables
+\[
+ s(t-\log_q n),\qquad \big(sa_p v_p(n)\big)_{p\in J},\qquad
+ sP^+(n)-2L+2\log L-\log c
+\]
+converge jointly to independent limits. The last has the Gumbel distribution
+function $\exp(-e^{-x})$; all the others are mean-one exponentials.
+\end{theorem}
+
+Thus a typical solution has many distinct prime factors, but almost all
+of $\log_q n$ comes from the exponent of $q$. The largest prime factor
+is about $2L/s$, twice the scale at which the inclusion probabilities
+in our weighted model drop from near one to near zero.
+
+\paragraph{Plan of the proof.}
+The weighting makes prime exponents independent. The main difficulty
+is returning to the unweighted count: most of that count comes from
+a narrow interval just below the cutoff. Sections~\ref{sec:tilt}--\ref{sec:local}
+estimate the mass of this interval and prove the relative asymptotic.
+Section~\ref{sec:next} counts the excluded exponents at the next prime.
+Sections~\ref{sec:expansion} and~\ref{sec:typical} give the logarithmic
+expansion and the limit laws.
+
+\section{The exact count and the weighted measure}\label{sec:tilt}
+
+For fixed $m$ as above, the equation
+$\sum_{p\mid n}v_p(n)=\sum_{p\mid n}(p-1)$ for $n=q^e m$ with $e>0$
+reduces to $e=q-1+D$. This exponent is positive if and only if
+$D\ge2-q$. If $e=0$, the prime $q$ contributes to neither sum, so
+the condition is instead $D=0$. In this case $C=\log_q m$. We obtain
+\begin{equation}\label{eq:split}
+ A_{\ge q}(X)
+ =\#\{m:C\le y_q,\ D\ge2-q\}+\#\{m:C\le y_q+q-1,\ D=0\}.
+\end{equation}
+Compared with $B_q(y_q)$, the first term discards the choices with
+$D\le1-q$ and the second adds the solutions without $q$. Both changes
+involve only $m$ with $C\le y_q+q-1$ and $D\le0$. In particular
+\begin{equation}\label{eq:bound}
+ |A_{\ge q}(X)-B_q(y_q)|\le\#\{m:C\le y_q+q-1,D\le0\}.
+\end{equation}
+These sets are finite: for each $p\mid m$, both $p-1$ and $a_pe_p$
+are at most $C$.
+
+The two terms in the cost $b_p+a_pe_p$ play different roles. We pay
+$b_p=p-1$ just once, when $p$ first appears. Each further copy of $p$
+multiplies $m$ by $p$ but lowers the required exponent of $q$ by one.
+It therefore multiplies $q^{q-1+D}m$ by $p/q$, accounting for the
+increment $a_p=\log_q(p/q)$.
+
+For $s>0$, unique factorization gives
+\[
+ \sum_m e^{-sC}=\prod_{p>q}\left(1+\sum_{j\ge1}e^{-s(b_p+a_pj)}\right)
+                =e^{K_q(s)}.
+\]
+Thus $\Prob_s(m)=\exp(-sC-K_q(s))$ defines a probability measure
+under which the exponents $e_p$ are independent. Write
+\[
+ w_p=\frac{e^{-sb_p}}{e^{sa_p}-1},\qquad h_p=\frac{w_p}{1+w_p},
+ \qquad \lambda_p=sa_p .
+\]
+A prime is \emph{active} if $e_p>0$. This has probability $h_p$.
+Conditioned on activity, the exponent has the geometric law
+\[
+ \Prob_s(e_p=j\mid e_p>0)
+     =(1-e^{-\lambda_p})e^{-\lambda_p(j-1)},\qquad j=1,2,\ldots .
+\]
+Only finitely many primes are active almost surely, since $\sum h_p<\infty$.
+Local uniform convergence of the prime sums and their derivatives of any
+fixed order for $s>0$ follows from exponential decay in $p$. Hence
+$\E_s C=-K_q'(s)$ and $\Var_s C=K_q''(s)>0$. The mean decreases continuously
+from infinity to zero: even the first prime above $q$ gives a divergent mean
+as $s\downarrow0$. This proves the assertion about the saddle in \eqref{eq:saddle}.
+
+\section{Concentration under the weighted measure}\label{sec:concentration}
+
+From now on put $s=s_q$, $t=t_q$, $y=y_q$ and
+\[
+    L=\log(1/s),\quad z=L/s,\quad c=\log q,\quad V=s^2K_q''(s).
+\]
+Here $V$ is the variance of the scaled cost $sC$. As $X\to\infty$,
+$s\downarrow0$. Implicit constants may depend on $q$.
+We use the classical prime number theorem
+with remainder \cite[Eq.~27.12.5]{nist} in the weaker form
+\begin{equation}\label{eq:pnt}
+ \pi(u)=\li(u)+O(u/\log^4 u).
+\end{equation}
+The leading relative estimate only uses the ordinary prime number theorem.
+
+\paragraph{Which primes occur?}
+For fixed $0<\alpha<\beta<1$ there are $(\beta-\alpha+o(1))/s$ primes
+in $[\alpha z,\beta z]$. On this interval $w_p\gg s^{\beta-1}/L$, so $h_p$
+tends to one uniformly. Conversely for $p>(1+\epsilon)z$ use
+$h_p\ll e^{-sp}/s$ and sum over integers. The tail is $O(s^{\epsilon-1})$,
+or $O(Ls^{\epsilon-2})$ with weight $p$. Sandwiching at $(1\pm\epsilon)z$,
+using $\sum_{p\le u}p\sim u^2/(2\log u)$ by partial summation, gives
+\begin{equation}\label{eq:support}
+ \sum_{p>q}h_p\sim \frac{1}{s},\qquad
+ \sum_{p>q}b_ph_p\sim\frac{L}{2s^2}.
+\end{equation}
+
+\paragraph{Moment bounds.}
+Let $U_p=s(b_p+a_pe_p)\ind_{\{e_p>0\}}$ be the contribution from $p$ to
+$sC$. If $G$ has the conditional
+geometric law and $E$ is exponential with mean one, then
+$\lambda_p G$ has the law of $\lambda_p\lceil E/\lambda_p\rceil$. Its
+$j$-th moment is $O_j(1+\lambda_p^j)$. For $p\le4z$ we have
+$\lambda_p=O(sL)$ and $sb_p\le4L$. For $p>4z$,
+\[
+ \sum_{p>4z}h_p(1+(sp)^j)\ll s^{-1}\sum_{k>4z}e^{-sk}(1+(sk)^j)
+       =O_j(s^2(1+L^j)).
+\]
+Since the $\lambda_p$ are $O(sp)$, this also controls the tail of
+the moment sums. We obtain
+\begin{equation}\label{eq:moments}
+ 1/s\ll V\ll L^2/s,\qquad
+ M^{(3)}:=\sum_{p>q}\E_s|U_p-\E_s U_p|^3\ll L^3/s.
+\end{equation}
+For the lower bound, sum the conditional variance
+$\lambda_p^2e^{-\lambda_p}/(1-e^{-\lambda_p})^2\to1$, multiplied by
+$h_p$, over $[z/4,z/2]$.
+
+\paragraph{The sign of the exponent.}
+To bound the error in \eqref{eq:bound}, compare $C$ with $W=C-D=\log_q m$.
+The contribution of an active prime to $W$ is $(a_p+1)e_p$.
+The preceding estimates give
+\begin{equation}\label{eq:odd}
+ \E_s W\sim 1/s^2,\qquad \Var_s W=O(1/s^3).
+\end{equation}
+In fact $s(a_p+1)G$ has uniformly bounded second moment below $4z$, since
+$a_p$ stays away from zero. Its mean there is
+$(1+1/a_p)(1+O(sL))$, tending to one uniformly on $[\alpha z,\beta z]$.
+These intervals account for arbitrarily close to the full mass in
+\eqref{eq:support}. The same argument for $sa_p G$ gives
+\begin{equation}\label{eq:scale}
+ y=\E_s C\sim L/(2s^2),\qquad L\sim\tfrac12\log t_q.
+\end{equation}
+Thus $\E_s D\sim y$ and
+$\Var_s D\le2\Var_s C+2\Var_s W=O(L^2/s^3)$. Chebyshev's inequality gives
+\begin{equation}\label{eq:bad}
+ \Prob_s(D\le0)=O(s)=o(1/\sqrt V).
+\end{equation}
+The rate in \eqref{eq:bad} matters. The next section shows that removing
+the exponential weight can magnify a probability by a factor of order
+$\sqrt V$.
+
+\section{A local limit at the cutoff}\label{sec:local}
+
+Put $U=s(C-y)$. This variable has mean zero and variance $V$. Undoing
+the weighting gives the exact identity
+\[
+ B_q(y)=e^{K_q(s)+sy}\E_s\!\left[e^U\ind_{\{U\le0\}}\right].
+\]
+The exponential suppresses values far below zero. A central limit
+theorem on the scale $\sqrt V$ would not by itself estimate the mass
+on intervals of fixed length near zero. We need the following local
+statement.
+\begin{lemma}\label{lem:local}
+For every fixed Schwartz function $g$ on $\R$,
+\begin{equation}\label{eq:local}
+ \sqrt{2\pi V}\,\E_s g(U)\ \longrightarrow\ \int_{\R}g(u)\,du .
+\end{equation}
+The conclusion also holds for $g_h(u)=e^u\ind_{\{u\le-h\}}$ with fixed
+$h\in\R$, and for $g_*(u)=e^u(-u)_+$.
+\end{lemma}
+
+\begin{proof}
+Let $\phi(\xi)=\E_s e^{i\xi U}$. When $|\xi|\le s^{2/5}$, Taylor expansion
+of each centered factor followed by its logarithm gives
+\[
+ \phi(\xi)=\exp\{-V\xi^2/2+O(|\xi|^3M^{(3)})\}
+      = e^{-V\xi^2/2}(1+o(1))
+\]
+uniformly by \eqref{eq:moments}. Indeed for each centered summand $Z$ the
+deviation of its characteristic function from one is at most
+$\xi^2\E_s Z^2/2$, uniformly $o(1)$ by H\"older and $|\xi|^3 M^{(3)}=o(1)$.
+Its square is $O(|\xi|^3\E_s|Z|^3)$ by the same estimates. These summable
+bounds justify the logarithms and passage from finite products.
+
+To control larger frequencies we use only the primes in $[z/4,z/2]$.
+Given that such a prime is active, the characteristic function of
+$\lambda_p e_p$ has modulus
+\[
+ \left(1+\frac{2e^{-\lambda_p}(1-\cos(\xi\lambda_p))}
+ {(1-e^{-\lambda_p})^2}\right)^{-1/2}.
+\]
+For $|\xi|\le s^{-1/2}$ one has $|\xi\lambda_p|=o(1)$ uniformly here.
+The modulus is therefore at most $(1+c_0\xi^2)^{-1/2}$ for some $c_0>0$.
+The entry cost only changes a phase. Adding the atom at zero gives a modulus
+at most $1-h_p+h_p(1+c_0\xi^2)^{-1/2}$. Multiplying over this interval
+where $h_p\ge1/2$ yields
+\[
+ |\phi(\xi)|\le \exp\{-c_1\min(\xi^2,1)/s\},\qquad |\xi|\le s^{-1/2}
+\]
+for a constant $c_1>0$.
+
+Use Fourier inversion with $\widehat g(\xi)=\int e^{-i\xi u}g(u)\,du$.
+On $s^{2/5}\le|\xi|\le s^{-1/2}$ the contribution is bounded by a constant
+times $\|\widehat g\|_1 e^{-c_1s^{-1/5}}=o(V^{-1/2})$. Beyond $s^{-1/2}$
+the rapid decay of $\widehat g$ suffices. On the central interval, change
+variables to $\xi\sqrt V$ and use $s^{2/5}\sqrt V\to\infty$.
+The Gaussian integral and $\widehat g(0)=\int g$ give \eqref{eq:local}.
+
+For $g_h$, multiply $e^u$ by smooth cutoffs falling from one to zero just
+before and just after $-h$. They give Schwartz minorants and majorants with
+integrals approaching $e^{-h}$. For $g_*$ use the same cutoffs at zero with
+the factor $-ue^u$, using a lower cutoff supported in $u\le0$. For an
+upper bound take $(\delta-u)e^u$ times a cutoff which is one through zero
+and zero from $\delta>0$ onward, then let $\delta\downarrow0$. Both limiting
+integrals are one. This sandwich avoids assuming that $C$ has a density.
+\end{proof}
+
+\begin{proof}[Proof of the relative estimate in Theorem~\ref{thm:count}]
+Since $\int_{\R}g_0(u)\,du=1$, Lemma~\ref{lem:local} gives
+\[
+ B_q(y)=e^{K_q(s)+sy}\E_s g_0(U)\sim M_q(X).
+\]
+The right side of \eqref{eq:bound} is at most
+$e^{K_q(s)+sy+s(q-1)}\Prob_s(D\le0)=o(M_q(X))$ by \eqref{eq:bad}.
+This proves $A_{\ge q}(X)\sim M_q(X)$.
+\end{proof}
+
+We will use two consequences. Any event with probability $o(1/\sqrt V)$
+under $\Prob_s$ accounts for $o(M_q(X))$ choices of $m$ up to any
+cost cutoff $y+O(1)$. Also $B_q(y+O(1))\sim M_q(X)$:
+sandwich the scaled cutoff shift between $-\delta$ and $\delta$ and use
+the result for $g_{\pm\delta}$ before sending $\delta$ to zero.
+
+\section{The contribution of the next prime}\label{sec:next}
+
+Let $r$ be the prime after $q$. By \eqref{eq:split},
+\[
+ B_q(y_q)-A_{\ge q}(X)
+  =\#\{m:C\le y_q,\ q-1+D\le0\}-A_{\ge r}(X).
+\]
+We separate the discarded choices of $m$ according to whether $r\mid m$.
+The main contribution comes from the freedom to vary the exponent of $r$
+while the formal exponent of $q$ stays nonpositive.
+
+\begin{proof}[Proof of Theorem~\ref{thm:next}]
+If $r\nmid m$ and $q-1+D\le0$, the cost constraint implies
+\[
+ r^{q-1+D}m\le q^{q-1+D}m\le X.
+\]
+Taking logarithms to base $r$ shows that the number of such $m$ is at
+most $B_r(y_r+r-q)=O(M_r(X))$. Also $A_{\ge r}(X)\sim M_r(X)$.
+Both contributions will be of lower order.
+
+If $r$ is present, write $m=r^e m'$ with all primes in $m'$ above $r$.
+Let $D'$ and $C'=D'+\log_r m'$ be the balance and cost for $m'$.
+Put $a=r-1+D'$ and $d=\log_r(r/q)>0$. The formal exponent at $q$ is
+$q-1+a-e$. Thus the discarded terms are precisely
+\[
+ e=a+q-1+j,\qquad j\ge0,\quad e\ge1,\qquad
+ q^{-j}r^{a+q-1+j}m'\le X .
+\]
+The last inequality reduces to $dj\le y_r-C'-(q-1)$.
+
+First omit $e\ge1$. With $x=y_r-C'$ the number of choices for $j$ is
+\[
+ \left(1+\left\lfloor\frac{x-(q-1)}d\right\rfloor\right)_+
+     =\frac{x_+}{d}+O_q(\ind_{\{x\ge0\}}).
+\]
+The summed error is $O_q(M_r(X))$. Now use the weighted law at prime $r$
+and $s=s_r$, so $U=s(C'-y_r)$. The sum of the main terms is
+\[
+ \frac{\exp(K_r(s)+sy_r)}{sd}\E_s g_*(U)\sim\frac{M_r(X)}{sd}.
+\]
+Restoring $e\ge1$ affects only $D'\le0$. The omitted weight is at most
+a constant times
+\[
+ \exp(K_r(s)+sy_r)\,\E_s\left[
+       \ind_{\{D'\le0\}}\left(g_0(U)+s^{-1}g_*(U)\right)\right].
+\]
+Both functions are bounded. By \eqref{eq:bad} for $r$, the last expression
+is $o(M_r(X)/s)$. Since $s=s_r\to0$, the terms of order $M_r(X)$
+are negligible as well.
+\end{proof}
+
+\section{Expansion of the logarithm}\label{sec:expansion}
+
+We return to $s=s_q$ and $y=y_q$. By the relative estimate it suffices
+to expand $\log M_q(X)$. We first approximate $K_q(s)$ and then use
+the minimizing property of $s_q$ to avoid differentiating the error.
+
+\paragraph{Expansion of the prime sum.}
+For $q<p\le z$,
+$\log w_p=L-sp-\log a_p+O(sL)$. In $K_q$ replace
+$\log(1+w_p)$ by $\log w_p$ on this range and drop the terms beyond $z$.
+The total error is $o(1/s)$. Indeed, up to $(L-3\log L)/s$ the replacement
+error is $O(L^{-2})$ per prime. Between there and $z$ the per-prime error
+is $O(\log L)$ and there are $O(\log L/(sL))$ primes by \eqref{eq:pnt}.
+Above $z$, summing $w_p\ll e^{-sp}/(sL)$ over integers gives $O(1/(sL))$.
+
+We have $\sum_{q<p\le z}\log a_p=(\log L-\log c)\pi(z)+o(1/s)$:
+on $[z/L^2,z]$ the per-prime error is uniformly $o(1)$, and the smaller
+primes cost $o(1/s)$ even with $O(\log L)$ error. Including or removing
+the finitely many primes at most $q$ in the main sums is harmless. Therefore
+\[
+ K_q(s)=(L-\log L+\log c)\pi(z)-s\sum_{p\le z}p+o(1/s).
+\]
+Writing $H=\log z=L+\log L$, partial summation of \eqref{eq:pnt} yields
+\begin{align*}
+ \pi(z)&=z(H^{-1}+H^{-2}+O(H^{-3})),\\
+ \sum_{p\le z}p&=\tfrac12 z^2(H^{-1}+\tfrac12 H^{-2}+O(H^{-3})).
+\end{align*}
+Substitution gives
+\begin{equation}\label{eq:expansion}
+ K_q(s)=\frac{L-3\log L+2\log c+3/2+o(1)}{2s}.
+\end{equation}
+
+\paragraph{Evaluation at the minimum.}
+Put $R_y=\log y$,
+$s_0=\frac12\sqrt{R_y/y}$, $L_0=\log(1/s_0)$. We know $s/s_0\to1$ from
+\eqref{eq:scale}. Let $F(u)=yu+K_q(u)$, and let $F_0$ replace $K_q(u)$ by
+the explicit part of \eqref{eq:expansion}, with $L=\log(1/u)$.
+Uniformly on $[s_0/2,2s_0]$, $F-F_0=o(1/s_0)$. Direct differentiation
+gives $F_0'(s_0)=O(\log R_y/s_0^2)$ and $F_0''(u)\gg R_y/s_0^3$ on this
+interval. The quadratic lower bound at $s_0$ shows that the largest possible
+decrease of $F_0$ there is $O((\log R_y)^2/(R_y s_0))=o(1/s_0)$.
+Since $s$ minimizes $F$, we obtain $F(s)=F_0(s_0)+o(1/s_0)$.
+The logarithm of the prefactor in \eqref{eq:saddle} is $O(L)=o(1/s_0)$.
+To see the two secondary terms, use $L_0=R_y/2-(\log R_y)/2+\log 2$
+and $\log L_0=\log R_y-\log 2+o(1)$. Then
+\begin{align*}
+ 2s_0F_0(s_0)
+   &=\tfrac12 R_y+L_0-3\log L_0+2\log c+\tfrac32\\
+   &=R_y-\tfrac72\log R_y+4\log 2+2\log c+\tfrac32+o(1).
+\end{align*}
+Since $1/(2s_0)=\sqrt{y/R_y}$ and $y$ differs from $t_q$ by a constant,
+this gives \eqref{eq:second} and completes the proof of Theorem~\ref{thm:count}.
+
+\section{Prime factors of a typical solution}\label{sec:typical}
+
+\paragraph{The number of prime factors and the distance from the cutoff.}
+Under $\Prob_s$, the number of active primes has variance at most $\sum h_p$.
+By \eqref{eq:support}, \eqref{eq:odd} and Chebyshev, fixed relative deviations
+of this number or of $W$ from their means have probability $O(s)$.
+These events remain negligible under uniform counting. The limit for
+$s(t-\log_q n)$ follows by taking $h\ge0$ in Lemma~\ref{lem:local}, since
+$t-\log_q n=y-C$ for solutions divisible by $q$, which account for
+a proportion tending to one by \eqref{eq:bad} and Section~\ref{sec:local}.
+More explicitly, the proportion of these solutions satisfying
+$s(t-\log_q n)\ge h$ tends to $\int g_h/\int g_0=e^{-h}$.
+In particular $s^2(t-\log_q n)$ tends to
+zero in probability. Using $v_q(n)=\log_q n-W$ and \eqref{eq:scale}
+gives the first-order estimates in Theorem~\ref{thm:typical}.
+
+\paragraph{The largest prime factor.}
+Fix $x\in\R$ and put $w=(2L-2\log L+\log c+x)/s$.
+On $w<p\le3z$ we have $a_p\sim L/c$ uniformly, hence
+$w_p\sim c e^{-sp}/(sL)$. Partial summation gives
+\[
+ \sum_{p>w}e^{-sp}\sim \frac{e^{-sw}}{sL}.
+\]
+The main integral is $\int_w^\infty e^{-su}\,du/\log u$; use
+$v=s(u-w)$ and dominated convergence. The endpoint and integrated errors
+from \eqref{eq:pnt} together are $O(e^{-sw}w/\log^4 w)$, smaller by a
+factor $O(L^{-2})$. The sum of $w_p$ above $3z$ is $O(s)$ using the integer
+tail bound. Consequently
+\[
+ \sum_{p>w} w_p\sim\frac{c e^{-sw}}{s^2 L^2}=e^{-x},\qquad
+ \sup_{p>w} w_p=O(sL).
+\]
+By independence, the probability of no active prime above $w$ is
+$\prod_{p>w}(1+w_p)^{-1}$. Its logarithm satisfies
+\[
+ -\sum_{p>w}\log(1+w_p)=-\sum_{p>w}w_p+
+           O\!\left(\sup_{p>w} w_p\sum_{p>w}w_p\right)
+        \longrightarrow -e^{-x}.
+\]
+This gives the Gumbel law under $\Prob_s$. For each $p\in J$, $h_p\to1$, and the
+geometric representation gives the exponential limit for $s a_p e_p$.
+For small $s$, the fixed primes in $J$ lie below $w$, so these
+exponents are independent of the event that no prime above $w$ is active.
+
+\paragraph{Joint convergence.}
+It remains to remove the weighting. For fixed $u_p\ge0$, $p\in J$,
+let $E_s$ be the event that no prime above $w$ is active and that
+$s a_p e_p\le u_p$ for every $p\in J$.
+Split $U$ into centered sums over $J\cup\{p>w\}$ and the
+remaining primes. The first sum has expected absolute value $O(1+L)$:
+the fixed primes contribute $O(1)$, the range $w<p\le3z$ has bounded
+expected activation count and conditional mean cost $O(L)$ in scaled units,
+and $p>3z$ contributes $O(sL)$. Thus on $|\xi|\le s^{2/5}$ the first
+Fourier factor with the indicator inserted is $\Prob_s(E_s)+o(1)$
+by $|e^{iu}-1|\le |u|$; without it the factor is $1+o(1)$.
+In other words, if $T$ is the first sum, then uniformly in that interval
+\[
+ \frac{\E_s[\ind_{E_s}e^{i\xi T}]}{\E_s[e^{i\xi T}]}
+       =\Prob_s(E_s)+O(s^{2/5}L).
+\]
+This multiplies the full central approximation by a bounded factor.
+The remaining primes still contain $[z/4,z/2]$. The proof of
+Lemma~\ref{lem:local} therefore applies with the indicator inserted and yields
+\[
+ \sqrt{2\pi V}\,\E_s[\ind_{E_s}g_h(U)]
+      =e^{-h}\Prob_s(E_s)+o(1).
+\]
+For $h\ge0$, divide by the estimate for $g_0$ and use \eqref{eq:bound}
+and \eqref{eq:bad}. For $n$ chosen uniformly as in Theorem~\ref{thm:typical}
+the resulting joint limit is
+\[
+ \Prob\!\left(
+ \begin{array}{c}
+ s(t-\log_q n)\ge h,\quad P^+(n)\le w,\\
+ s a_p v_p(n)\le u_p\quad(p\in J)
+ \end{array}
+ \right)
+ \longrightarrow e^{-h}\exp(-e^{-x})\prod_{p\in J}(1-e^{-u_p}).
+\]
+The factorization gives the asserted independence.
+
+\clearpage
+\section{Numerical comparison}\label{sec:numerics}
+
+We now take $q=2$ and abbreviate $A=A(2^t)$, $B=B_2(t-1)$ and
+$M=M_2(2^t)$. The two ratios $A/M$ and $B/M$ should both tend to one.
+They measure different errors: $B/M$ tests the saddle-point estimate
+for the relaxed count, whereas $A/M$ also reflects the effect of the
+sign constraint and the contribution of odd solutions.
+
+\paragraph{Exact counts.}
+We enumerated the odd parts in \eqref{eq:split}, using integer comparisons
+for the cutoff. Adding a prime always raises the cost but may restore a
+negative balance, so only the cost permits early termination. An independent
+sieve of the original equality agreed at $517$ cutoffs through $10^6$.
+
+\begin{table}[!htb]
+\centering
+\begin{tabular}{rrrrrrr}
+\toprule
+$t$ & $A$ & Odd solutions & $B$ & $M$ & $A/M$ & $B/M$\\
+\midrule
+10 & 12 & 3 & 18 & 19.68 & 0.610 & 0.915\\
+20 & 114 & 14 & 233 & 228.45 & 0.499 & 1.020\\
+30 & 845 & 85 & 1,557 & 1,533.63 & 0.551 & 1.015\\
+40 & 4,276 & 244 & 7,830 & 7,769.43 & 0.550 & 1.008\\
+50 & 20,030 & 932 & 33,157 & 32,838.74 & 0.610 & 1.010\\
+60 & 75,792 & 3,455 & 122,924 & 121,885.43 & 0.622 & 1.009\\
+70 & 258,506 & 8,776 & 413,084 & 409,621.13 & 0.631 & 1.008\\
+80 & 838,349 & 22,849 & 1,282,614 & 1,271,832.27 & 0.659 & 1.008\\
+90 & 2,526,824 & 62,970 & 3,731,158 & 3,700,291.66 & 0.683 & 1.008\\
+100 & 7,116,227 & 160,882 & 10,276,257 & 10,193,261.34 & 0.698 & 1.008\\
+\bottomrule
+\end{tabular}
+\caption{Exact counts at $X=2^t$ and the numerical value of the saddle-point
+formula \eqref{eq:saddle}. The odd solutions are included in $A$.}\label{tab:exact}
+\end{table}
+
+At $t=100$, Table~\ref{tab:exact} gives $B/M$ near one, yet $M$ exceeds
+$A$ by about $43\%$. Of the odd parts counted by $B$ that would require
+a nonpositive exponent of $2$, exactly $3{,}264{,}502$ are divisible
+by $3$ and $56{,}410$ are not. Hence
+\[
+ B-A=3{,}264{,}502+56{,}410-160{,}882=3{,}160{,}030.
+\]
+The estimate \eqref{eq:next} gives about $4{,}617{,}259$ here. Even the
+next-prime asymptotic is a poor numerical correction at this cutoff.
+
+For the numerical saddle we bisected the equation in \eqref{eq:saddle}.
+Starting at $\ell=1/\sqrt{t-1}$, we halved $\ell$ until the mean cost
+at $\ell$ was at least $t-1$, retaining primes through
+$1+\lceil 50/\ell\rceil$. Repeating with $80$ in place of $50$ changed
+none of the values of $M$ in Table~\ref{tab:exact} by more than
+$10^{-11}$ in relative terms.
+
+\paragraph{Larger cutoffs.}
+For Table~\ref{tab:sample} we sampled only the exponents at primes
+$p>3$ under $\Prob_s$, summing over the exponent $j$ of $3$ exactly.
+For a sampled product $m'$ with balance $D'$ put
+$u=y-D'-\log_2 m'$. The cost and balance contributed by $3$ are
+\[
+ (c_0,d_0)=(0,0),\qquad (c_j,d_j)=(2+a_3j,2-j)\quad(j\ge1).
+\]
+For $B$ the only condition is $c_j\le u$. For even solutions we
+add $D'+d_j\ge0$. For odd solutions the conditions are instead
+$c_j\le u+1$ and $D'+d_j=0$. Each allowed completion contributes
+\[
+ (1-h_3)e^{-su}\sqrt{2\pi V}
+\]
+to the corresponding ratio estimate. Indeed, the normalizing product
+for $m'$ is $(1-h_3)e^{K_2(s)}$, so the displayed weight is the reciprocal
+of its sampling probability divided by $M$. This identity uses the same
+finite prime range in the sampling law and in $M$.
+
+\begin{table}[!htb]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+$t$ & Estimate of $A/M$ & SE & Estimate of $B/M$ & SE\\
+\midrule
+20 & 0.50184 & 0.00189 & 1.02316 & 0.00260\\
+100 & 0.69714 & 0.00368 & 1.00375 & 0.00371\\
+300 & 0.89319 & 0.00553 & 0.99914 & 0.00565\\
+1,000 & 0.99442 & 0.00680 & 0.99980 & 0.00674\\
+10,000 & 1.00314 & 0.01113 & 1.00314 & 0.01113\\
+100,000 & 1.00347 & 0.01763 & 1.00347 & 0.01763\\
+1,000,000 & 0.99860 & 0.01629 & 0.99860 & 0.01629\\
+\bottomrule
+\end{tabular}
+\caption{Monte Carlo estimates and standard errors at $X=2^t$. Each row
+uses $24$ independently seeded batches of $4{,}000$ draws.}\label{tab:sample}
+\end{table}
+
+The standard error is the sample standard deviation of the batch means
+divided by $\sqrt{24}$. It does not bound rounding, truncation or the
+analytic remainder. The two ratios use the same draws. In the last
+three rows the simulation could not resolve their difference, so it
+does not test the smaller scale in Theorem~\ref{thm:next}.
+
+\paragraph{The constant in the logarithm.}
+Even for the saddle-point formula, convergence in \eqref{eq:second}
+is slow. With $R=\log t$, the quantity
+\[
+          \sqrt{R/t}\,\log M_2(2^t)-R+\tfrac72\log R
+\]
+takes the values $4.93,5.12,5.11,5.03,4.93,4.83,4.75$ at
+$t=10^3,10^4,\ldots,10^9$, respectively. Its limiting value is
+$4\log 2+2\log(\log 2)+3/2\simeq3.54$. These numbers evaluate the
+saddle point alone, without an independent count of solutions.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} H. Tsutsumi, \href{https://oeis.org/A396949}{OEIS A396949},
+June 11, 2026. Entry consulted December 15, 2026.
+\bibitem{dutta} M. Dutta, \href{https://oeis.org/A396949/a396949.pdf}
+{\emph{The counting conjecture for OEIS A396949}}, November 27, 2026,
+Theorems 1--2, equation~(4) and the final paragraph of p.~4.
+\bibitem{mapika} Mapika,
+\href{https://github.com/Mapika/open-math-agents/blob/8d8290c9290eb1543601fa5a9d5a2781e34d4799/research/prime-factor-counting-growth/count.md}
+{\emph{Counting the integers with $\omega(k)+\Omega(k)=\operatorname{sopf}(k)$}},
+open-math-agents, revision \texttt{8d8290c}.
+\bibitem{prior} Left to Solve, \href{https://lefttosolve.com/p/oeis-a396949}
+{A396949: Lean refutation of the cubic-logarithm estimate},
+\href{https://github.com/lefttosolve2/open-math-agents/pull/16199}
+{pull request 16199}, November 28, 2026.
+\bibitem{nist} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/27.12}{Section 27.12, Asymptotic Formulas: Primes},
+equations 27.12.4--5.
+\end{thebibliography}
+\end{document}
