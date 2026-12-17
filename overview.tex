@@ -2,6 +2,9 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,booktabs,geometry,microtype}
 \usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
 \geometry{margin=28mm}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
@@ -113,4 +116,56 @@ even among odd abundant integers. The numerical table is separate.
 \href{https://github.com/Addes4/conjecture-lab/tree/main/lean/shifted-divisors}{Lean statements}
 \quad$\cdot$\quad
 \href{https://github.com/Addes4/conjecture-lab/tree/main/experiments/conjecture-lab/shifted-divisors}{Integer searches}
+\newpage
+\masthead
+\section*{007. Mean subtree order under edge deletion}
+\textit{Graph theory, combinatorics}
+
+\subsection*{Can removing an edge make a tree larger on average?}
+Choose a tree at random from all the nonempty tree subgraphs of a
+connected graph. A single vertex counts. Different ways of connecting
+the same vertices into a tree count separately. The number of vertices
+is the tree's order.
+
+Deleting an edge removes exactly the trees that used it. If those trees
+were smaller than average, the remaining trees have a larger mean order.
+How often can that happen if the graph stays connected?
+
+\subsection*{Finding a useful edge}
+In a cactus, no edge belongs to more than one cycle. Whenever a cactus
+contains a cycle, there is a cycle with at least two edges whose deletion
+lowers the mean. For any cycle length there is an example with exactly
+two such edges. Attach many leaves at each cycle vertex except one.
+Only the two cycle edges next to that exceptional vertex lower the mean.
+
+The paper also proves that one lowering edge exists if every cyclic
+block is a cycle, a clique or a complete bipartite graph. The existence
+question for arbitrary connected graphs containing a cycle remains open
+in this work.
+
+\subsection*{Picking an edge at random}
+Start with eight vertices, every two joined by an edge. Divide them into
+four pairs and give each pair three new common neighbours. In this
+20-vertex example all 52 individual deletions preserve connectivity.
+
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Edge deleted & Number of choices & Effect on the mean\\
+\midrule
+Between two original vertices & 28 & Increases\\
+Between an original and a new vertex & 24 & Decreases\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In a separate family the fraction of edges that raise the mean on
+deletion tends to one, even as the number of vertices needed to
+disconnect the graph grows. At parameter 64 the fraction is about
+$96.97\%$. Exact arithmetic checks the small example and the bounds
+at 64. The general results have written proofs.
+
+\href{https://github.com/Addes4/conjecture-lab/blob/main/preprints/Deleting-edges-and-mean-subtree-order-December-17-2026/paper.pdf}{Manuscript}
+\quad$\cdot$\quad
+\href{https://github.com/Addes4/conjecture-lab/tree/main/experiments/conjecture-lab/subtree-deletion}{Exact counts and bounds}
 \end{document}
