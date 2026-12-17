@@ -1,0 +1,1376 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,geometry,tikz}
+\geometry{margin=27mm}
+\definecolor{ink}{RGB}{18,65,94}
+\definecolor{accent}{RGB}{177,64,23}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Reconstructing rooted trees from expected bonsai counts},
+  pdfauthor={Conjecture Lab},bookmarksnumbered=true}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\raggedbottom
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\wh}{\widehat}
+\newcommand{\wt}{\widetilde}
+\newcommand{\graft}{\mathcal W}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\poly}{\operatorname{poly}}
+
+\title{Reconstructing rooted trees\\from expected bonsai counts}
+\author{Conjecture Lab}
+\date{December 16, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Label a rooted tree uniformly at random and cut the edge above each
+nonroot vertex whose label exceeds all its ancestors' labels. Lillo and Rosas
+conjectured that the expected numbers of resulting components of each
+order determine the tree. We prove that with $L$ leaves the proportion
+of unlabelled rooted trees of order $n$ not determined among all trees
+is at most $2^{O(L^2)}/n^2$. Subdividing every edge into sufficiently
+many edges also gives a tree determined among arbitrary competitors.
+No vector has more than $2^{O(L^3)}$ realizations, independently of $n$.
+In contrast, the expected counts at orders three and above can agree
+for distinct trees of arbitrarily large order.
+\end{abstract}
+
+\section{Introduction}
+
+Give the vertices of a rooted tree $T$ the labels $1,\ldots,n$ in a
+uniformly random order. A \emph{record} is a vertex whose label exceeds
+those of all its proper ancestors. The root is always a record.
+Delete the edge from each other record to its parent. Following Lillo
+and Rosas \cite{LR}, call the resulting components \emph{bonsai trees}.
+We study
+\[
+ e_k(T)=\E[\text{number of bonsai trees with $k$ vertices}],
+ \qquad E_T(x)=\sum_{k\ge1}e_k(T)x^k .
+\]
+The order of $T$ is recoverable since $\sum_k k e_k(T)=n$. We say
+$T$ is \emph{determined} if $E_{T'}=E_T$ implies $T'\cong T$ as rooted
+trees, with no restriction on $T'$.
+
+Lillo and Rosas \cite[Conjecture~6.9]{LR} ask whether every rooted tree
+is determined. Their main theorem uses substantially more information:
+it retains the partition of the \emph{labels} into components, with
+multiplicities over all labellings. They verified the expectation
+conjecture through order $26$ \cite[Section~8(a)]{LR}. The analogous
+statement for forests fails already at order $10$
+\cite[Remark~6.10]{LR}. Even on trees, losing just two entries can be
+decisive, as Figure~\ref{fig:pair} illustrates.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=.88cm,
+    point/.style={circle,inner sep=0pt,minimum size=4.4mm,draw=ink,thick,fill=white},
+    top/.style={point,fill=ink}]
+  \foreach \v/\x/\y in {a/-3/0,b/-3.9/-1,c/-2.1/-1,d/-3.9/-2,e/-2.7/-2,f/-1.5/-2,
+                         g/3/0,h/1.8/-1,i/3/-1,j/4.2/-1,k/4.2/-2,l/4.2/-3}
+    \coordinate (\v) at (\x,\y);
+  \draw[ink,thick] (d)--(b)--(a)--(c)--(e) (c)--(f)
+                   (h)--(g)--(i) (g)--(j)--(k)--(l);
+  \foreach \v in {a,g} \node[top] at (\v) {};
+  \foreach \v in {b,c,d,e,f,h,i,j,k,l} \node[point] at (\v) {};
+  \node at (-3,-2.93) {$A_1$};
+  \node at (3,-2.93) {$B_1$};
+\end{tikzpicture}
+\caption{Two trees with $E_{A_1}(x)-E_{B_1}(x)=(x^2-2x)/12$.
+The filled vertices are the roots. Section~\ref{sec:pairs} gives an
+infinite family.}\label{fig:pair}
+\end{figure}
+
+\subsection*{Main results}
+
+The \emph{level} of a vertex is its depth plus one, so the root is at
+level one. Call a leaf or a vertex with at least two children an
+\emph{endpoint}. These are the vertices left when we suppress the
+unary parts of the tree. The first endpoint, reached by following
+the unique child as long as possible, is at level $h$.
+
+\begin{theorem}[Separated levels]\label{thm:levels}
+There is an explicit integer $K=K(L)=2^{O(L^2)}$ with the following
+property. Let $T$ have $L$ leaves. If any two \emph{unequal} endpoint
+levels of $T$ differ by at least $K$, then $T$ is determined.
+\end{theorem}
+
+The constant is given in \eqref{eq:constants}. There is no lower bound
+on $h$ beyond $h\ge1$. A level may contain many leaves and
+many branching vertices simultaneously. In particular, replacing every
+edge of any rooted tree with $L$ leaves by a path of $b\ge K(L)$ edges
+produces a determined tree: the old levels $p$ become $1+b(p-1)$.
+The competitor need not be a subdivision. If both trees are known to
+have undergone the same subdivision, a much smaller bound on $b$
+suffices (Proposition~\ref{prop:lattice}).
+
+\begin{theorem}[One close pair]\label{thm:close}
+Suppose $h\ge K(L)$ and at most one unordered pair of distinct endpoints
+has levels differing by less than $K(L)$, counting a tie as such a pair.
+Then $T$ is determined.
+\end{theorem}
+
+\begin{corollary}\label{cor:typical}
+Among the unlabelled rooted trees of order $n$ with $L$ leaves, the
+fraction not determined is at most $2^{O(L^2)}/n^2$, whenever this class
+is nonempty. In particular the fraction tends to zero for fixed $L$,
+and also for $L=o(\sqrt{\log n})$.
+\end{corollary}
+
+The two powers of $n$ in the denominator have a simple explanation.
+Failure requires two short differences between endpoint levels, or
+one such difference and a short initial segment. These impose two
+independent restrictions even after the order is fixed. This is a
+statement for the indicated leaf counts, not for a uniformly chosen
+tree without a restriction on its number of leaves.
+
+\begin{theorem}[Bounded ambiguity]\label{thm:ambiguity}
+The polynomial $E_T$ determines the number $L$ of leaves and the
+number of vertices at every level greater than $K(L)$. At most
+$2^{O(L^3)}$ rooted isomorphism classes have the same polynomial.
+\end{theorem}
+
+The bounds depend on the number of leaves, not on the lengths of
+the paths joining the endpoints. Proposition~\ref{prop:stem} gives a
+different sufficient condition for trees with a long initial path,
+without a level separation requirement. Section~\ref{sec:algorithms}
+gives algorithms for comparison and for listing all realizations of
+an exact vector.
+
+\paragraph{Idea of the proof.}
+The bivariate polynomial of Burghart \cite{Burghart} records a rooted
+subtree's size and the number of vertices on its boundary. It determines
+the tree, but the expected counts integrate out the boundary variable
+and sum over all possible roots. We first take the differences
+$e_{k+1}-e_k$. The unary vertices then cancel, leaving rational
+functions of $k$ between certain integer breakpoints. The poles come
+from the levels of branching vertices, and the breakpoints from sums
+of path lengths.
+
+Near a large breakpoint we recover a polynomial identity from the
+change in the rational function. Its first derivative gives exact
+level counts. The same identities recover a tree in which some nearby
+lengths have been made equal. To undo this rounding we keep track of
+how the polynomial changes to first order. Closely spaced levels can
+still interfere, and the general conjecture remains open here.
+
+\clearpage
+\tableofcontents
+
+\section{Component probabilities and the initial path}\label{sec:prelim}
+
+All trees are finite, rooted and nonempty. A forest is an unordered
+collection of such trees, with repetitions allowed. Its expected counts
+are the sums of the component counts, since the relative order on each
+component is uniform. Write $\graft(F)$
+for the tree obtained by joining a new root to the roots of $F$. Put
+\[
+ P_F(s,t)=\prod_{R\in F} P_R(s,t),\qquad
+ P_{\graft(F)}(s,t)=t+sP_F(s,t),\qquad P_\varnothing=1.
+\]
+This is Burghart's $S$ \cite[Lemma~6, Theorem~9 and Proposition~12]{Burghart}.
+For later use, recall why it determines forests. As a polynomial in
+$s$ over $\Q[t]$, each $P_T$ is monic, reduces to $s^{|T|}$ modulo $t$
+and has constant coefficient $t$. It is therefore irreducible by
+Eisenstein's criterion. Unique factorization recovers the component
+polynomials, and subtracting $t$ and dividing by $s$ recovers the
+polynomial of each child forest.
+
+\paragraph{The integral.}
+Use independent uniform labels in $(0,1)$, whose relative order is
+uniform. For a tree $R$ with $d$ additional ancestors above its root,
+let $r_k^d(R)$ be the probability that this root is a record and its
+component has order $k$. Set $r_k^d(R)=0$ outside $1\le k\le |R|$.
+For $k\ge1$,
+\begin{equation}\label{eq:fringe}
+ r_k^d(R)=\int_0^1 y^{k+d-1}[s^k]P_R(s,1-y)\,dy .
+\end{equation}
+Indeed, given root label $y$, the ancestors contribute $y^d$. Each
+child is excluded with probability $1-y$; if included, it contributes
+a factor $y$ and its descendants face the same threshold. Thus the
+conditional size generating function is $xP_F(xy,1-y)$ for the child
+forest $F$. Summing \eqref{eq:fringe} over the descendant trees rooted
+at every vertex of $T$, using their actual depths, gives $e_k(T)$.
+
+\begin{lemma}\label{lem:stem}
+The vector of expected counts determines the order $n$, the leaf
+count $L$ and the level $h$ of the first endpoint. At a first branch,
+it also determines the largest child-tree order and its multiplicity.
+\end{lemma}
+\begin{proof}
+The order follows from total size. Lillo and Rosas
+\cite[Remark~7.8]{LR} give the following identity and the recovery
+of the leaf count for $n\ge3$:
+\begin{equation}\label{eq:leaves}
+ e_{n-1}(T)=\frac{L}{(n-1)n}+\frac{\ind_{\{\text{root unary}\}}}{n}.
+\end{equation}
+The root component can omit one leaf; the only other possibility is
+the entire child tree at a unary root. Formula~\eqref{eq:fringe}
+gives these contributions. The root is unary precisely when
+$e_{n-1}>1/n$, so $L$ is determined. The identity also holds for
+$n=2$: the unique tree has one leaf and $e_1=1$. The case $n=1$ is
+immediate.
+
+To go beyond the leaf count and recover the initial path and largest
+child trees, we use the following bound, with $a=|R|$:
+\begin{equation}\label{eq:probability}
+ r_a^d(R)=\frac1{a+d},\qquad
+ 0<r_k^d(R)\le\frac1{k+2d+1}\quad(1\le k<a).
+\end{equation}
+The first equality requires the largest label at the root of $R$.
+For $k<a$ the largest label among the $a+d$ vertices must be at a proper
+descendant $v$. Its entire descendant tree $R_v$ is then cut off, and
+the remaining relative order is uniform. As in the pruning argument
+of \cite[Proposition~6.2]{LR},
+\[
+ (a+d)r_k^d(R)=\sum_{v\ne\mathrm{root}}r_k^d(R\setminus R_v).
+\]
+If $c$ removals leave exactly $k$ vertices, their removed subtrees
+all have size $a-k$ and are pairwise disjoint. Thus
+$c\le(a-1)/(a-k)\le k$. By induction the sum is at most
+\[
+ \frac{a-1-c}{k+2d+1}+\frac{c}{k+d}\le\frac{a+d}{k+2d+1}.
+\]
+Successive leaf removals show positivity.
+
+Consider two trees with equal vectors. Remove the same number $d$ of
+unary roots from each, stopping when at least one remaining tree $R$
+has a nonunary root. Write $a=n-d$. If $a=1$ both are paths. Otherwise
+we have in each tree
+\begin{equation}\label{eq:stem}
+ e_k=\ind_{\{k\le d\}}\left(\frac1k-\frac1{d+1}\right)
+        +\sum_{i=0}^d r^d_{k-i}(R)+A_k .
+\end{equation}
+Here $A_k$ comes from strict descendants of the root of $R$. The first
+term sums $\int_0^1 y^{k+j-1}(1-y)\,dy$ over components entirely in the
+removed path, starting at depths $0\le j\le d-k$. A component reaching
+the root of $R$ and using $i$ vertices of the path must start at depth
+$d-i$. The other $d$ labels through the root of $R$ must all be smaller
+than its starting label, which gives the middle sum.
+
+For $k>a-1$ we have $A_k=0$. Descending from $k=n$ in \eqref{eq:stem}
+therefore gives equality of the $r_j^d$ for $j>a-1-d$. At $k=a-1$ a
+unary root of $R$ gives $A_k=1/n$, whereas a branching root gives zero.
+The one remaining term $r_{a-1-d}^d$ is either zero in both trees or
+in $(0,1/n]$ in both, by \eqref{eq:probability}. Its difference cannot
+cancel $1/n$. The two paths therefore end together and $h=d+1$.
+
+Now let $M$ be the largest child-tree order in either remaining tree,
+and let $b,b'$ be its two multiplicities, possibly zero. As before,
+descending from $n$ gives equality of $r_j^d$ for $j>M-d$. At $k=M$,
+only full child trees of size $M$ contribute to $A_k$, so
+\[
+          0=\Delta r_{M-d}^d+\frac{b-b'}{M+d+1}.
+\]
+By \eqref{eq:probability}, the absolute difference in the first term
+is strictly less than $1/(M+d+1)$, including when $M\le d$.
+Thus $b=b'$ and $r_{M-d}^d$ agrees too.
+\end{proof}
+
+\begin{proposition}[A long initial path]\label{prop:stem}
+Let $L\ge2$ and let $M$ be the largest child-tree order at the first
+branch. If $h\ge\max\{M,8L5^{L-1}\}$, then $T$ is determined.
+In particular, adding sufficiently many unary roots above any fixed
+tree gives a determined tree.
+\end{proposition}
+\begin{proof}
+For a competitor with equal counts, Lemma~\ref{lem:stem} gives the same
+$h,M$. Since $M-d\le1$ for $d=h-1$, its proof gives equality of every
+$r_j^d$ for the two remaining trees $R,R'$.
+
+We first bound the coefficient absolute sum of $(1-s)^\ell P_S$ by
+$4\cdot5^{\ell-1}$ for any tree $S$ with $\ell$ leaves. For a path
+of order $a$ the polynomial is $t(1-s^a)+s^a(1-s)$. Otherwise let $a$
+be the first endpoint level and let $S_i$ be the $c\ge2$ trees below
+it, with leaf counts $\ell_i$. The recursion gives
+\[
+ (1-s)^\ell P_S=t(1-s^a)(1-s)^{\ell-1}
+                  +s^a\prod_i (1-s)^{\ell_i}P_{S_i}.
+\]
+By induction the bound is $2^\ell+(4/5)^c5^\ell\le4\cdot5^{\ell-1}$.
+
+If $P_R-P_{R'}\ne0$, take its highest term $s^j C(t)$ in $s$.
+Here $j\ge1$ since the constant terms agree. Multiplication by
+$(1-s)^L$ leaves the leading coefficient unchanged up to sign, so
+the coefficient absolute sum of $C$ is at most $8\cdot5^{L-1}$.
+Also $\deg C\le L$, directly by the tree recursion. Let $b$ be its
+least nonzero exponent in $t$, and put
+$B_i=\int_0^1 y^{j+d-1}(1-y)^i\,dy$. The leading contribution to
+the difference in \eqref{eq:fringe} has magnitude at least $B_b$.
+If higher powers occur, then
+\[
+ \frac{B_{b+1}}{B_b}=\frac{b+1}{j+d+b+1}\le\frac{L}{h+1}.
+\]
+Their combined magnitude is strictly less than $B_b$ by the hypothesis
+on $h$. This contradicts equality of $r_j^d$. Thus $P_R=P_{R'}$,
+and factorization finishes the proof.
+\end{proof}
+
+\paragraph{Singleton components.}
+For a vertex with $c$ children at level $p$, the singleton probability
+is $\int_0^1 y^{p-1}(1-y)^c\,dy$. Let
+\[
+ f_c(p)=\int_0^1 y^{p-1}\big((1-y)^c-1+cy\big)\,dy .
+\]
+Writing $c_v$ for the number of children and $p_v$ for the level,
+we obtain
+\begin{equation}\label{eq:singleton}
+ e_1(T)=1+\sum_{v:\,c_v\ge2} f_{c_v}(p_v).
+\end{equation}
+Indeed the correction terms telescope along the edges, and
+$f_0=f_1=0$. At fixed $p$, the differences
+$f_{c+1}(p)-f_c(p)=\int_0^1 y^p(1-(1-y)^c)\,dy$ increase strictly
+with $c$. Hence for a fixed positive sum of $c_v-1$ over branching
+vertices at one level, their contribution is largest, strictly,
+when there is just one such vertex.
+
+\section{Two orders can carry the whole difference}\label{sec:pairs}
+
+Equality of all but one expected count, together with the order, would
+force equality of the last count by $\sum k e_k=n$. With two omitted
+counts this reasoning is best possible.
+
+\begin{proposition}\label{prop:pairs}
+Let $A_0$ be a two-vertex path rooted at one end, and $B_0$ two
+isolated vertices. Inductively set
+\[
+ A_{j+1}=\graft(A_j\sqcup\graft(B_j)),\qquad
+ B_{j+1}=\graft(B_j\sqcup\graft(A_j)).
+\]
+For every $j\ge1$ these are nonisomorphic trees of order $2^{j+2}-2$ and
+\[
+ E_{A_j}(x)-E_{B_j}(x)=\frac{(j!)^2}{2(2j+1)!}(x^2-2x).
+\]
+\end{proposition}
+\begin{proof}
+The common order satisfies $n_{j+1}=2n_j+2$. Evaluate $P$ at
+$(s,t)=(xy,1-y)$. Define $Q$ additively on forests by
+$Q_{\graft(F)}=xP_F-1+yQ_F$. By \eqref{eq:fringe},
+$\int_0^1 Q_F(x,y)\,dy=E_F(x)-E_F(1)$: the $-1$ centers the
+contribution at the new root, and $y$ accounts for one more ancestor.
+
+Let $a_j,b_j$ be the differences of $P,Q$ between the two forests,
+respectively, and put $w=y(1-y)$. Expanding the two grafts gives
+\[
+ a_{j+1}=xw a_j,\qquad b_{j+1}=x(1-2y)a_j+w b_j.
+\]
+Since $a_0=-(x-1)w$ and $b_0=(x-1)(xy-(1-y))$, the $a_j$ are
+invariant under $y\mapsto1-y$, and
+\[
+ b_j(x,y)+b_j(x,1-y)=(x-1)^2 w^j .
+\]
+Integrate, use $\int_0^1 w^j\,dy=(j!)^2/(2j+1)!$, and subtract the
+value at $x=0$. The difference is nonzero, so the trees are distinct.
+\end{proof}
+
+Thus discarding the first two counts loses information even for
+arbitrarily large trees. The construction does not give equal full
+vectors: for instance, the difference at order two for the $30$-vertex
+pair is $1/280$.
+
+\section{First differences are piecewise rational}\label{sec:pieces}
+
+\paragraph{Segments.}
+Starting at the root, follow the unique child until reaching the first
+endpoint. The vertices visited, including that endpoint, form a
+\emph{segment}. Repeat from each child of the endpoint. Contracting
+each segment to its bottom vertex gives the \emph{skeleton}, a rooted
+tree with no unary vertices. Give its vertex $v$ the positive length
+$a_v$ of the corresponding segment. Its level $p_v$ in the original
+tree is the sum of the lengths on its path from the root, including
+$a_v$. In particular $a_{\rm root}=h$.
+
+The identity $\sum_{v:\,c_v\ge2}(c_v-1)=L-1$ gives at most $2L-1$
+segments. Define
+\[
+ \sigma_T(j)=\sum_{v:\,p_v=j}(1-c_v).
+\]
+Here and below sums over endpoints are sums over skeleton vertices.
+If $d_j$ counts original vertices at depth $j$, then
+\begin{equation}\label{eq:levels}
+ 1-\sum_{j\ge1}\sigma_T(j)s^j=(1-s)\sum_{j\ge0}d_j s^j,\qquad
+ \sum_j\sigma_T(j)=1,\quad \sum_j j\sigma_T(j)=n .
+\end{equation}
+The first identity counts children at each depth; the last two follow
+by evaluation and differentiation at $s=1$.
+
+\paragraph{A change of variables.}
+Put $G_T(s,\xi)=P_T(s,(1-s)\xi)$. If the initial segment has length
+$a$ and is followed by trees $T_1,\ldots,T_c$, iterating the unary
+recursion gives
+\begin{equation}\label{eq:segment}
+ G_T=\xi(1-s^a)+s^a\prod_{i=1}^c G_{T_i}.
+\end{equation}
+Thus each exponent of $s$ is a subset sum of the segment lengths,
+and $\deg_\xi G_T=L$. For a vertex $v$ with these child trees, put
+\begin{equation}\label{eq:interaction}
+ I_v=\prod_i G_{T_i}-\sum_i G_{T_i}+c_v-1
+    =\sum_{\substack{S\subseteq\{1,\ldots,c_v\}\\|S|\ge2}}
+                      \prod_{i\in S}(G_{T_i}-1).
+\end{equation}
+We call $I_v$ the interaction at $v$. It is zero for $c_v\le1$.
+Even if the factors $s^{a_v}$ in \eqref{eq:segment} are treated as
+independent indeterminates, $G_T(s,1)=1$. Consequently the interaction
+vanishes to order at least two at $\xi=1$, separately at every monomial
+in these indeterminates.
+
+Expanding each child product as $1+\sum_i(G_{T_i}-1)+I_v$ and
+iterating \eqref{eq:segment} gives
+\begin{equation}\label{eq:telescope}
+ G_T=1+(\xi-1)\left(1-\sum_v(1-c_v)s^{p_v}\right)
+           +\sum_{v:\,c_v\ge2}s^{p_v}I_v.
+\end{equation}
+This also holds with independent segment factors if $s^{p_v}$ denotes
+their product on the path through $v$. In particular
+$\partial_\xi G_T(s,1)=1-\sum_j\sigma_T(j)s^j$.
+
+\begin{lemma}\label{lem:pieces}
+To compute $f_T(k)=e_{k+1}(T)-e_k(T)$ for $k\ge1$, take the polynomial
+$-G_T$ at offset $p=0$ and the polynomials $I_v$ at offsets $p=p_v$.
+Each monomial $s^u\xi^b$ in this list, with its signed coefficient,
+contributes zero for $k<u$. For $k\ge u$ its contribution per unit
+coefficient is
+\begin{equation}\label{eq:kernel}
+ \begin{cases}
+ \displaystyle
+ \frac{b!\binom{k-u+b-1}{b-1}}{\prod_{i=0}^b(k+p+i)}, & b\ge1,\\[6pt]
+ \displaystyle\frac{\ind_{\{k=u\}}}{k+p}, & b=0 .
+ \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Pair each vertex's order-$(k+1)$ contribution with the order-$k$
+contributions of its children. In \eqref{eq:fringe} these have the
+same power of $y$. The parent contributes the product of the child
+polynomials and the children contribute their sum. Adding $c_v-1$
+does not affect $[s^k]$ for $k\ge1$. Only the root's order-$k$
+contribution remains unpaired. Thus for each listed polynomial $F$,
+the required term at offset $p$ is
+\[
+            \int_0^1 y^{k+p-1}[s^k]F\left(s,\frac{1-y}{1-s}\right)\,dy.
+\]
+For $b\ge1$ use the series for $(1-s)^{-b}$ and the beta integral
+of $y^{k+p-1}(1-y)^b$. For $b=0$ only the single index $k=u$ remains.
+\end{proof}
+
+Call the exponents $u$ \emph{breakpoints}. On the integers strictly
+between successive breakpoints the formula is a proper rational
+function of $k$ with simple poles among $-p,-p-1,\ldots,-p-L$.
+For two trees with at most $L$ leaves each, there are at most
+$2L(L+1)$ possible poles altogether. A difference of these rational
+functions vanishing at that many regular points vanishes identically,
+by clearing denominators. We will repeatedly compare the rational
+functions on either side of a group of breakpoints. Their difference
+is the \emph{jump} across that group.
+
+\subsection*{When both trees are subdivided}
+
+The simplest application illustrates what we can read from a jump
+when the breakpoints lie on two arithmetic progressions.
+
+\begin{proposition}\label{prop:lattice}
+Suppose two rooted trees with at most $L$ leaves each are both obtained
+by replacing every edge of a rooted tree by a path of $d$ edges, with
+the same $d\ge2L(L+1)+2$. Equal expected counts imply that the trees
+are isomorphic.
+\end{proposition}
+\begin{proof}
+Write $\Delta$ for the difference between the two trees. Endpoint
+levels have the form $1+jd$. The interaction breakpoints are multiples
+of $d$; every root breakpoint except zero is one more than a multiple
+of $d$. Group the possible breakpoints into pairs $jd,jd+1$. Between
+successive pairs there are $d-2$ integer samples. The comparison
+therefore vanishes as a rational function in every gap, and every
+jump vanishes. Before the first pair we take the zero function.
+
+Let $K_p$ be the difference of the sums of interactions at level $p$,
+putting a missing sum equal to zero. For $p\ge1+d$, the possible poles
+for $K_p$ are disjoint from all other offsets. If a breakpoint $u$ of
+$K_p$ has a highest positive power $\xi^b$, the pole $-p-b$ in the
+jump is unique to that term. Its numerator there is nonzero, since
+$\binom{-p-u-1}{b-1}\ne0$, using the polynomial definition of the
+binomial coefficient. Hence no positive powers occur, and $K_p=0$
+because it vanishes at $\xi=1$.
+
+Only the offsets zero and one remain. By \eqref{eq:telescope},
+$\Delta G_T-sK_1$ is at most linear in $\xi$. If $[s^{jd}]K_1\ne0$,
+its degree $b$ in $\xi$ is at least two by double vanishing. In this
+jump the root term at $jd+1$ has degree at most $b$, so it cannot
+cancel the pole $-1-b$. Thus $K_1=0$ as well. Now the root terms
+alone remain. The same highest-pole argument excludes every positive
+power of $\xi$ at each breakpoint. The constant term in $\xi$ is $s^n$
+in each tree, so the root polynomials agree. Burghart's theorem gives
+the result.
+\end{proof}
+
+\section{The jump at a large breakpoint}\label{sec:jump}
+
+For the rest of the proof we compare two arbitrary trees with the
+same expected counts and $L$ leaves. There is no common lattice on
+which to place the breakpoints. Instead we group all nearby subset
+sums, using the same groups for levels and for breakpoints.
+
+The following constants suffice:
+\begin{equation}\label{eq:constants}
+\begin{aligned}
+ m&=4L, & D&=(m+1)(L+1)+1, & W&=D\,2^m,\\
+ A&=m^2 4^m, & B&=A\,2^L L!\,(W+L+1)^L,\\
+ H&=1+\max\{B,mW^{m+1}\}, & K&=1+H+2W+(m+1)!\,W .
+\end{aligned}
+\end{equation}
+Here $m$ bounds the total number of segments in both trees. The
+constants are deliberately generous. Since $\log W=O(L)$, we have
+$\log K=O(L^2)$.
+
+Form the list of all distinct subset sums of the combined multiset
+of segment lengths, including zero. Each occurrence of a length may be
+chosen separately. Link consecutive entries if their difference is at
+most $D$ and call each connected group a \emph{cluster}. Use its
+least entry as its representative. There are at most $2^m$ entries,
+so each cluster has width at most $W$. Between consecutive clusters
+there are at least $D$ integers. We include subset sums which do not
+occur in the polynomials in order to make rounding consistent later.
+
+In the signed comparison of Lemma~\ref{lem:pieces}, fix breakpoint
+and offset clusters with representatives $U,V$ respectively. Write
+$u=U+\epsilon$, $p=V+\delta$. Add up the signed coefficients for each
+triple $(\epsilon,\delta,b)$, calling the result $c_{\epsilon,\delta,b}$.
+Define
+\begin{equation}\label{eq:window}
+ C_{U,V}(s,t)=\sum_{\epsilon,\delta,b}c_{\epsilon,\delta,b}\,
+       s^\epsilon(1-t)^\delta\left(\frac{t}{1-s}\right)^b .
+\end{equation}
+This is a priori a rational function. The next lemma rules out its
+denominator when the breakpoint or the offset is large enough.
+
+\begin{lemma}[Jump lemma]\label{lem:jump}
+If $U+V>B$, then $C_{U,V}$ is a polynomial in $s,t$. Its degree in $s$
+is at most the width of the breakpoint cluster represented by $U$.
+\end{lemma}
+\begin{proof}
+The comparison vanishes on each gap, hence vanishes there as a rational
+function by Lemma~\ref{lem:pieces}. This includes the unbounded final
+gap, because the counts are zero beyond the order. Subtract the two
+rational functions on opposite sides of the cluster $U$, using zero on
+the left of the first cluster.
+
+Expand $(1-y)^b$ before integrating in Lemma~\ref{lem:pieces}.
+After multiplying the jump by $L!$, the numerator over the linear
+denominator $k+V+j$ from the chosen offset cluster is $A_j(k-U)$, where
+\begin{equation}\label{eq:numerator}
+ A_j(Z)=\sum_{\substack{\epsilon,\delta,b\\ b\ge1}}
+ c_{\epsilon,\delta,b}(-1)^{j-\delta}\binom{b}{j-\delta}
+ \frac{L!}{(b-1)!}\prod_{i=1}^{b-1}(Z-\epsilon+i).
+\end{equation}
+Terms with $j-\delta\notin[0,b]$ are omitted. The $b=0$ terms are
+spikes and do not affect the gap functions. Grouping equal denominators
+leaves no contribution from other offset clusters, since the distance
+between clusters exceeds $L$. Multiplying the zero jump by $k+V+j$
+and evaluating at $k=-V-j$ gives
+\[
+                       A_j(-U-V-j)=0.
+\]
+
+Each $A_j$ has integer coefficients. To bound their absolute sum,
+observe that the coefficient absolute sum of $G_T$ with $r$ segments
+is at most $3^r$ by \eqref{eq:segment}. There are at most $2L$ root
+and interaction polynomials in the comparison, each of coefficient
+absolute sum at most $(L+2)3^{2L}$. Thus the sum of all
+$|c_{\epsilon,\delta,b}|$ is at most $A$. Each linear factor in
+\eqref{eq:numerator} has coefficient absolute sum at most $W+L+1$,
+giving the bound $B$ for $A_j$. A nonzero integer root of a nonzero
+integer polynomial divides its lowest nonzero coefficient. Since
+$U+V+j>B$, every $A_j$ is identically zero.
+
+For $Z$ an integer larger than the width of the breakpoint cluster,
+$A_j(Z)$ is exactly $L![s^Z y^j]C_{U,V}(s,1-y)$ in the expansion
+at $s=0$. All indices $0\le j\le W+L$ have been covered, proving
+polynomiality and the degree bound.
+\end{proof}
+
+\section{Recovering the levels}\label{sec:depth}
+
+For $U>B$, the comparison of $f_T$ and $f_{T'}$ on the integer window
+from $U$ to the last entry of its cluster gives a polynomial identity
+\begin{equation}\label{eq:integral}
+            \sum_V\int_0^1 y^{U+V-1} C_{U,V}(xy,1-y)\,dy=0.
+\end{equation}
+Indeed, earlier breakpoints contribute their rational continuation
+from the preceding gap, which is identically zero; their spikes have
+passed. Later breakpoints contribute nothing. The coefficient of $x^i$
+on the left is exactly the remaining contribution at $k=U+i$.
+Lemma~\ref{lem:jump} says there are no coefficients beyond this window.
+
+Write
+\[
+ R_U(s)=\sum_{p\ \mathrm{in\ cluster}\ U}
+                (\sigma_T(p)-\sigma_{T'}(p))s^{p-U}.
+\]
+The polynomial $C_{U,V}(s,(1-s)\xi)$ vanishes at $\xi=1$.
+For the interactions this follows coefficientwise from
+\eqref{eq:interaction}; for the roots it follows from $G_T(s,1)=1$
+and $U>0$. The interactions also have zero first derivative there.
+By \eqref{eq:telescope}, the only remaining derivative is $R_U(s)$
+from the negative root difference at $V=0$. The chain rule, first
+in $\xi$ and then along $C_{U,V}(s,1-s)=0$, gives
+\[
+ (1-s)\partial_s C_{U,V}(s,1-s)
+ =(1-s)\partial_t C_{U,V}(s,1-s)=\ind_{\{V=0\}}R_U(s).
+\]
+In particular $R_U(1)=0$. Differentiating \eqref{eq:integral} at $x=1$
+now gives
+\begin{equation}\label{eq:reciprocal}
+ 0=\int_0^1 y^U\frac{R_U(y)}{1-y}\,dy
+   =\sum_{i=0}^{W-1}\frac{q_i}{U+i+1},\qquad
+ \frac{R_U(y)}{1-y}=\sum_{i=0}^{W-1}q_i y^i .
+\end{equation}
+The quotient is a polynomial. Each $q_i$ is an integer of absolute
+value at most $m$: these are partial sums of the coefficients of
+$R_U$, and $\sum_v |1-c_v|=2L-1$ on each skeleton.
+
+\begin{lemma}[Sparse recovery]\label{lem:sparse}
+Let $R(y)=(1-y)\sum_{i=0}^{W-1} q_i y^i$ have at most $m$ nonzero
+coefficients, with $q_i\in\Z$ and $|q_i|\le m$. If the sum in
+\eqref{eq:reciprocal} is zero and $U>mW^{m+1}$ is an integer,
+then $R=0$.
+\end{lemma}
+\begin{proof}
+For any integer polynomial $F$ the sum
+\[
+                   \sum_{i=0}^{W-1}\frac{q_i F(i)}{U+i+1}
+\]
+is an integer: we may subtract $F(-U-1)$ from every $F(i)$ without
+changing the sum, and the new numerators are divisible by the
+denominators. If $|F(i)|\le W^m$ on these indices, the absolute value
+of the sum is less than one, so it vanishes.
+
+Suppose $j$ is in the support $S$ of $R$. Let
+$A_j(X)=\prod_{\ell\in S\setminus\{j\}}(X-\ell)$.
+For $F(X)=A_j(X)$ or $A_j(X+1)$, both $F(X)$ and $(X+1)F(X)$ meet
+the size bound. Multiplying the first vanishing sum by $U$ and adding
+the second gives $\sum_i q_iF(i)=0$. Subtracting the two choices yields
+\[
+ 0=\sum_i q_i(A_j(i)-A_j(i+1))=[y^j]R(y)\cdot A_j(j),
+\]
+which is impossible.
+\end{proof}
+
+Thus $\sigma_T(p)=\sigma_{T'}(p)$ at every $p>H+W$, because its
+cluster representative exceeds $H$. Formula~\eqref{eq:levels} gives
+equality of the numbers of vertices at all larger levels: a last
+nonzero difference in the depth polynomial would give one a degree
+higher after multiplication by $1-s$.
+
+\subsection*{Locating endpoints whose signed counts cancel}
+
+A leaf and a binary branch at the same level cancel in $\sigma_T$.
+To bound the number of possible trees we must locate even these
+invisible levels. We use the first breakpoint cluster, the one
+containing zero.
+
+Call a segment \emph{short} if its length belongs to the first cluster,
+and \emph{long} otherwise. That cluster consists of exactly the subset
+sums of short lengths. To see this, scan the combined lengths in
+increasing order, starting with total $S=0$. Accept a length $a$ as
+long as $a\le S+D$, and increase $S$ by $a$. The previous subset sums
+and their translates by $a$ form a single cluster. The first rejected
+length exceeds their maximum by more than $D$. In particular, adding
+any unused short lengths to a subset sum keeps it in the same cluster:
+for a fixed choice of long lengths the possible sums are a translate
+of the first cluster.
+
+In a child polynomial retain just the monomials whose breakpoints
+belong to the first cluster. Equivalently, set the factors $s^{a_v}$
+of all long segments to zero in \eqref{eq:segment}. Write $J$ for this
+truncation after substituting $\xi=t/(1-s)$. A long first segment gives
+$J=t/(1-s)$. A short one of length $a$ gives
+\begin{equation}\label{eq:short}
+            J=t(1+s+\cdots+s^{a-1})+s^a\prod_i J_i.
+\end{equation}
+The disjointness of the child segment sets justifies the product
+after truncation.
+
+\begin{lemma}\label{lem:proximity}
+If an endpoint level $p>B+W$ occurs in one tree, its cluster contains
+an endpoint level of the other tree.
+\end{lemma}
+\begin{proof}
+Suppose the cluster with representative $V>B$ contains endpoints of
+only the first tree. Then $C_{0,V}$ is a polynomial by
+Lemma~\ref{lem:jump}. It is a sum over the branches in this cluster of
+\[
+   (1-t)^{p_v-V}
+   \sum_{\substack{S\subseteq\{1,\ldots,c_v\}\\ |S|\ge2}}
+                                      \prod_{i\in S}(J_i-1).
+\]
+Fix $0<t<1$ and let $s$ increase to one. By \eqref{eq:short}, the limit
+of every $J_i$ is strictly greater than one and is infinite if that
+child tree contains a long segment. All displayed summands are eventually
+positive. Polynomiality therefore forbids long descendant segments
+below these branches.
+
+It follows that the endpoints in this cluster contain all their
+descendants in the skeleton. They form a nonempty union of whole
+subtrees, each with total signed count one. This contradicts
+$R_V(1)=0$, proved above for every $V>B$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ambiguity}]
+By Lemma~\ref{lem:stem} every competitor has $L$ leaves. The level
+count assertion follows from \eqref{eq:levels} and
+Lemma~\ref{lem:sparse}. Fix one tree with the prescribed vector.
+By Lemma~\ref{lem:proximity}, each endpoint level of a competitor is
+within $K$ of zero or within $W$ of an endpoint level of the fixed
+tree. This gives at most $2L(2K+1)$ choices
+per skeleton vertex. There are $2^{O(L)}$ possible skeletons, since
+even plane rooted trees on at most $2L-1$ vertices can be encoded by
+balanced parentheses of length at most $4L$. The skeleton and the
+endpoint levels determine all lengths by subtraction. The number of
+possibilities is therefore at most
+\[
+               2^{O(L)}\big(2L(2K+1)\big)^{2L-1}=2^{O(L^3)}.\qedhere
+\]
+\end{proof}
+
+\section{Which branches occur at a separated level?}\label{sec:groups}
+
+Assume now that $T$ satisfies the hypothesis of
+Theorem~\ref{thm:levels} and that $E_{T'}=E_T$. For $L=1$ both trees
+are paths, so suppose $L\ge2$. They have the same first endpoint
+level $h$ by Lemma~\ref{lem:stem}. We show that the multiset of pairs
+$(p_v,c_v)$ agrees. No separation condition is assumed on $T'$.
+
+Call a cluster \emph{selected} if it contains a noninitial endpoint
+of $T$. All noninitial segments of $T$ have length at least $K$.
+Each selected cluster contains a single distinct target level $p$,
+possibly with many endpoints. Its representative $V$ exceeds $H+W$,
+and the cluster does not contain $h$.
+
+\subsection*{Counting branches after suppressing short segments}
+
+In either tree, each endpoint in a selected cluster has a long segment
+on its path from the root. Group the endpoints by the last such
+segment. A group consists of the bottom $v$ of that long segment and
+all subsequent endpoints reached through short segments only. The whole
+group lies in one cluster. Let $r_v$ be the number of outgoing long
+segments, that is, the first long segments reached below this group.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=.95cm,y=.86cm,
+  point/.style={circle,inner sep=0pt,minimum size=4.8mm,draw=ink,fill=white,thick},
+  short/.style={accent,very thick},edge/.style={ink,thick}]
+\draw[rounded corners=7pt,draw=accent!50,fill=accent!5]
+  (-5.05,-1.85) rectangle (-.95,.12);
+\node[point] (v) at (-3,-.35) {$v$};
+\node[point] (w) at (-2.35,-1.36) {$w$};
+\draw[edge] (-3,.86)--(v);
+\draw[short] (v)--(w);
+\foreach \x in {-4.8,-3.6} {\draw[edge] (v)--(\x,-2.62); \node[point] at (\x,-2.62) {};}
+\foreach \x in {-2.5,-1.2} {\draw[edge] (w)--(\x,-2.62); \node[point] at (\x,-2.62) {};}
+\draw[->,ink,thick] (-.46,-1)--(.46,-1);
+\node[point] (a) at (3,-.35) {$v$};
+\draw[edge] (3,.86)--(a);
+\foreach \x in {1.2,2.4,3.6,4.8} {\draw[edge] (a)--(\x,-2.62); \node[point] at (\x,-2.62) {};}
+\end{tikzpicture}
+\caption{The shaded group has $r_v=4$ outgoing long segments.
+The short segment ending at $w$ refines one four-way branch into
+two branches. We first recover the number four, then exclude this
+refinement.}\label{fig:group}
+\end{figure}
+
+\begin{lemma}\label{lem:group}
+Within a selected cluster the numbers of groups of each arity $r\ge2$
+and of arity zero agree in $T$ and $T'$. Every leaf in either tree is
+the sole endpoint of a group of arity zero in a selected cluster.
+\end{lemma}
+\begin{proof}
+In the polynomial $C_{0,V}(s,t)$ put $t=(1-s)\xi$ and let $s\to1$.
+The limit is independent of $\xi$. Under this substitution, an outgoing
+long segment has initial polynomial $\xi$, and each short segment
+contributes the product of its children's limits by
+\eqref{eq:short}. The factors $(1-t)^\delta$ tend to one.
+Within a group, the product term at each short branch cancels the
+negative child term at its parent. Equivalently, summing
+\eqref{eq:interaction} over all vertices of the group, including
+leaves with zero interaction, gives in the limit
+\[
+                    \xi^{r_v}-r_v\xi+r_v-1 .
+\]
+The constant term $r_v-1$ here comes from
+$\sum_{\rm group}(c_u-1)=r_v-1$, by counting edges. The difference
+of the two sums is constant in $\xi$ and vanishes at one, hence is
+zero. Comparing powers $\xi^r$ recovers the numbers of groups for
+$r\ge2$. Since the total signed counts in the cluster agree, summing
+$1-r_v$ over the groups recovers the number with $r_v=0$ as well.
+
+In $T$ the groups in selected clusters are singletons. Over all such
+clusters the arity-zero groups therefore account for all $L$ leaves.
+Each corresponding group in $T'$ contains at least one leaf, so it
+contains exactly one, with none to spare elsewhere. A group of arity
+zero containing a branch would contain at least two leaves, since
+the skeleton has no unary vertex. Hence each is a single leaf.
+\end{proof}
+
+There are now no short terminal segments. A branch in a selected
+cluster consequently leads to at least two outgoing long segments.
+Any remaining short segment there is an internal refinement, as
+in Figure~\ref{fig:group}.
+
+\subsection*{Excluding refinements}
+
+\begin{lemma}\label{lem:refinement}
+In a selected cluster every group of $T'$ is a singleton, and every
+endpoint of $T'$ has the target level $p$ of that cluster.
+\end{lemma}
+\begin{proof}
+Fix the cluster and write $\delta_*=p-V$ and $y=1-t$. Let $N_r$
+be the common number of groups of arity $r\ge2$.
+Expand the initial interactions before substituting $\xi=t/(1-s)$.
+In the group of $v$ of arity $r\ge2$, the coefficient of $\xi^r$ is
+\begin{equation}\label{eq:leading}
+                         y^{p_v-V}s^{b_v},
+\end{equation}
+where $b_v$ is the sum of the lengths of all its short refinements.
+Indeed, the only way to reach degree $r$ is to use the product at
+$v$ and the product at every short descendant. Any proper descendant
+in the group has strictly fewer outgoing long segments.
+
+For $r\ge3$ we also need the coefficient of $\xi^{r-1}$ at $s=1$,
+keeping $\xi$ formal. All initial terms $\xi(1-s^a)$ of short segments
+then vanish. The only possible contribution is from a direct short
+child $w$ grouping $r-1$ outgoing long segments. Its contribution is
+$y^{p_w-V}-y^{p_v-V}$, from its own product and its parent's negative
+child term. A deeper descendant loses at least two outgoing segments.
+
+Take the largest $r\ge2$ at which a group of $T'$ has a refinement or
+its top level differs from $p$. Larger arities cancel in $C_{0,V}$.
+Substitute $\xi=t/(1-s)$ and keep $0<t<1$ fixed. Polynomiality rules
+out a pole of order $r$ at $s=1$. By \eqref{eq:leading}, in $T'$ we have
+\[
+                \sum_{v:\,r_v=r} y^{p_v-V}=N_r y^{\delta_*}.
+\]
+This polynomial identity forces every such $p_v$ to equal $p$. There
+must therefore be a refinement and $r\ge3$.
+
+Next equate the coefficients of $(1-s)^{-(r-1)}$, using
+$s^{b_v}=1-b_v(1-s)+O((1-s)^2)$ and dividing by $t^{r-1}$. We obtain
+\begin{equation}\label{eq:refine}
+ \sum_{v:\,r_v=r-1} y^{p_v-V}-N_{r-1}y^{\delta_*}
+ = (1-y)y^{\delta_*}\sum_{v:\,r_v=r}b_v
+    +\sum_w\left(y^{\delta_*}-y^{p_w-V}\right),
+\end{equation}
+where the last sum runs over the direct short children just described.
+At $y^{\delta_*+1}$ the left coefficient is nonnegative, whereas the
+right coefficient is at most $-\sum_{v:\,r_v=r}b_v<0$. This contradiction
+settles all branches. The exact signed counts from Section~\ref{sec:depth}
+then give the leaf multiplicity at each level.
+\end{proof}
+
+\begin{proposition}\label{prop:endpoints}
+The multisets of endpoint levels and child counts $(p_v,c_v)$ agree.
+\end{proposition}
+\begin{proof}
+All selected clusters agree by Lemmas~\ref{lem:group}
+and~\ref{lem:refinement}. Outside them $T$ has just its first
+branch, at level $h$, and $T'$ has no leaves by Lemma~\ref{lem:group}.
+Subtracting $h$ times the total signed count from its first moment in
+\eqref{eq:levels} and comparing the two trees gives
+\[
+      \sum_{\substack{v\text{ in }T'\\\text{outside selected clusters}}}
+                         (c_v-1)(p_v-h)=0.
+\]
+Every term is nonnegative, so all remaining branches are at level
+$h$. Only the first branch can occur there. Its degree follows from
+the total signed count.
+\end{proof}
+
+\section{Rounding the lengths consistently}\label{sec:round}
+
+The levels and degrees need not determine which child belongs to which
+parent. To recover this information we return to the full polynomial.
+We want to identify all exponents within each breakpoint cluster.
+Doing so separately in each polynomial would destroy the products
+in \eqref{eq:segment}. Instead we change the individual lengths so
+that \emph{every} pair of subset sums in the same cluster becomes equal.
+
+\begin{lemma}\label{lem:round}
+Let $a$ be the combined vector of segment lengths of both trees.
+There is a rational vector $z$ with
+\[
+                  0\le z_i\le a_i,\qquad a_i-z_i\le m!W,
+\]
+such that whenever two subset sums of $a$ lie in one cluster, the
+corresponding subset sums of $z$ are equal.
+\end{lemma}
+\begin{proof}
+Make a matrix $M$ whose rows are the differences of the incidence
+vectors of all such pairs of subsets. Its entries are $0,\pm1$ and
+$\|Ma\|_\infty\le W$. Choose a rational vertex maximizing $\sum_i z_i$
+subject to $0\le z\le a$ and $Mz=0$. The feasible set is a nonempty
+bounded rational polytope.
+
+Put $S=\{i:z_i<a_i\}$. There is no nonzero nonnegative kernel vector
+of $M$ supported on $S$: a small positive multiple could be added to
+$z$. Consequently the polyhedron
+\[
+           u\ge0,\qquad Mu=Ma,\qquad u_i=0\quad(i\notin S)
+\]
+is bounded, since normalizing an unbounded sequence and passing to
+a limit would give such a vector. At a vertex the columns indexed by
+the positive coordinates are independent; a dependence would allow
+perturbation in both directions. Select a nonsingular square subsystem.
+Its determinant has absolute value at least one, and replacing one
+column by the right side gives determinant of absolute value at most
+$m!W$ by expansion. Cramer's rule gives the coordinate bound at every
+vertex and hence at $a-z$, which belongs to this polyhedron.
+\end{proof}
+
+Choose a common denominator $q\ge1$ and write $\wh a_i=qz_i$ for
+the rounded integer lengths. A rounded level $\wh p_v$ is the sum
+of these lengths along the path through $v$. Equal actual levels give
+equal rounded levels, including across the two trees. Levels differing
+by at least $K$ cannot become equal: before scaling each path sum has
+decreased by at most $m\,m!W<K$.
+
+\paragraph{Keeping the original lengths.}
+Introduce a second variable $x$ and replace every segment factor
+$s^{a_i}$ by $s^{a_i}x^{\wh a_i}$ in \eqref{eq:segment}. Write
+$\wt F$ for a polynomial so obtained, $\wh F=\wt F(1,x,\xi)$ for
+its rounded value and $\dot F=\partial_s\wt F(1,x,\xi)$ for its first
+variation. The derivative uses the actual length as its weight.
+If $F^{[U]}$ denotes the terms at breakpoints in cluster $U$, divided
+by $s^U$, then Lemma~\ref{lem:round} gives
+\begin{equation}\label{eq:weights}
+                  \wt F=\sum_U x^{Z_U}s^U F^{[U]}(s,\xi),
+\end{equation}
+where $Z_U$ is the common rounded sum in that cluster. It does not
+matter if different clusters acquire the same rounded sum.
+
+We write $\equiv$ for congruence modulo $(s-1)^2$ in the polynomial
+ring. Thus $\wt F\equiv0$ says that both $\wh F$ and $\dot F$ vanish.
+We will often use the following observation:
+\begin{equation}\label{eq:double}
+ F\in\Q[s,(1-s)\xi],\quad (\xi-1)^2\mid F
+       \quad\Longrightarrow\quad F\equiv0.
+\end{equation}
+In fact, the constant and linear coefficients in the expansion in
+$s-1$ have degrees at most zero and one in $\xi$, respectively. Both
+are divisible by $(\xi-1)^2$.
+
+Let $R=G_T-G_{T'}$, and as before let $K_p$ be the difference of the
+sums of interactions at level $p$. When the signed counts at every
+level agree, $R$ is divisible by $(\xi-1)^2$ separately at every
+breakpoint by \eqref{eq:telescope}. The same is always true of $K_p$.
+
+\begin{lemma}[Long initial segment]\label{lem:long}
+If $h\ge K$, then $\wt R\equiv0$.
+\end{lemma}
+\begin{proof}
+The signed counts agree, since every endpoint is at a level
+at least $h$ and Section~\ref{sec:depth} applies. The offset cluster
+of zero contains no branch. Every nonconstant root term in $s$ involves
+the initial segment and so has breakpoint at least $h$; the remaining
+term $\xi$ cancels. Thus for every nonzero $R^{[U]}$, we have $U>B$
+and $-R^{[U]}=C_{U,0}(s,(1-s)\xi)$. Apply Lemma~\ref{lem:jump},
+\eqref{eq:double} and \eqref{eq:weights}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:levels}]
+By Proposition~\ref{prop:endpoints} all endpoint levels and child counts
+agree as multisets. All noninitial lengths in both trees are at least
+$K$. Their rounded lengths are therefore positive. It remains to show
+$\wh R=0$ even when the first branch shares the offset cluster of zero.
+
+Put $Y=1-(1-s)\xi$. For any branch level $p>h$ its offset cluster,
+represented by $V$, contains no other branch level. Since $V>B$,
+Lemma~\ref{lem:jump} shows that
+\[
+      Y^{p-V}K_p^{[U]}=C_{U,V}(s,(1-s)\xi)\in\Q[s,(1-s)\xi].
+\]
+This vanishes doubly at $\xi=1$, and $Y$ is invertible modulo
+$(s-1)^2$. Thus $\wt K_p\equiv0$ by \eqref{eq:double} and
+\eqref{eq:weights}.
+
+At the remaining offsets, zero and $h$, the combined expression is
+\[
+                    -R^{[U]}+Y^h K_h^{[U]} .
+\]
+For $U>B$ it too belongs to $\Q[s,(1-s)\xi]$: if the offsets are in
+different clusters, multiply the jump from the cluster of $h$ by
+$Y^V$ before adding it to the root jump. For $U\le B$ both differences
+are zero. Indeed any term using a noninitial segment has breakpoint
+at least $K$, and the initial length and first degree agree.
+Applying \eqref{eq:double} and \eqref{eq:weights} gives
+$\wt R\equiv Y^h\wt K_h$.
+
+On the other hand, the weighted version of \eqref{eq:telescope} gives
+$\wt R\equiv s^h x^{\wh h}\wt K_h$. The signed level terms cancel
+because equal levels receive equal rounded powers. Hence
+\[
+                     (Y^h-s^h x^{\wh h})\wt K_h\equiv0.
+\]
+If $\wh h>0$, set $s=1$ to obtain $(1-x^{\wh h})\wh K_h=0$.
+If $\wh h=0$, take the linear coefficient in $s-1$ to obtain
+$h(\xi-1)\wh K_h=0$. In either case $\wh K_h=0$, so $\wh R=0$.
+
+When $\wh h>0$, the rounded polynomial identifies the rounded tree
+by Burghart's theorem and the invertible variable change over $\Q(x)$.
+When $\wh h=0$, \eqref{eq:segment} instead gives the product for the
+rounded child forest. This forest is also determined; reattach its
+known initial segment. In the matching of the rounded skeletons,
+equal rounded levels imply equal actual levels by the separation
+hypothesis. Subtracting the parent level gives every original length.
+\end{proof}
+
+\section{Recovering one close pair}\label{sec:close}
+
+Suppose $h\ge K$ and there is just one close pair of endpoints, with
+distinct levels $p_u<p_v$. This is the only case left for
+Theorem~\ref{thm:close}, since a single tie is already covered by
+Theorem~\ref{thm:levels}. All endpoint levels in $T$ are now distinct.
+
+The signed counts agree at every level by Section~\ref{sec:depth}.
+Each of the $L$ leaf levels of $T$ has signed count one, so $T'$ needs
+a leaf at each. This exhausts the leaves and precludes branches at
+those levels. The sum of the branch surpluses $c_w-1$ now agrees at
+every level. In $T$ each such sum is concentrated at one vertex. By
+the strict inequality following \eqref{eq:singleton}, splitting any
+of them would decrease $e_1$. Consequently $T'$ has the same endpoints,
+uniquely labelled by their levels, with the same child counts.
+
+By Lemma~\ref{lem:long}, the rounded root polynomials and their first
+variations agree. Only $u,v$ can have the same rounded level. A segment
+of rounded length zero is therefore possible only from $u$ to $v$.
+We first treat the case of positive rounded lengths.
+
+\begin{lemma}[Variations on a fixed skeleton]\label{lem:orbit}
+Assign a weight $b_w$ to each vertex of a fixed skeleton with positive
+rounded lengths. Give the factor $x^{\wh a_w}$ variation
+$b_w x^{\wh a_w}$ and differentiate \eqref{eq:segment} by the product
+rule. The root variation vanishes if and only if the weights sum to
+zero on each orbit of the skeleton under automorphisms preserving
+the rounded lengths.
+\end{lemma}
+\begin{proof}
+The variation is linear in the weights and constant on equivalent
+single-vertex assignments, proving sufficiency. For necessity, the
+coefficient of $x^{\wh a_{\rm root}}$ in the variation is
+$b_{\rm root}(\xi^c-\xi)$, where $c$ is the root's child count.
+This uses positivity of the children's lengths. Since $c\ne1$, the
+root weight is zero.
+
+Divide the remaining identity by the root monomial and child product.
+Grouping children by rounded subtree type $S$ gives
+\[
+                     \sum_S \frac{D_S}{G_S(x,\xi)}=0,
+\]
+where $D_S$ is the sum of the variations of all copies of $S$.
+Distinct child types give nonassociate irreducibles in $\Q(x)[\xi]$:
+by Section~\ref{sec:prelim}, $P_S(x,t)$ is irreducible and has positive
+degree in $t$; the change $t=(1-x)\xi$ is invertible over $\Q(x)$,
+and $G_S(x,1)=1$ fixes the unit. Thus $G_S$ divides $D_S$. The
+numerator has degree in $\xi$ at most the number of leaves of $S$,
+which equals $\deg_\xi G_S$, and $D_S(x,1)=0$. Hence $D_S=0$.
+
+Identify the copies of $S$ by isomorphisms and add their weights.
+The resulting variation is $D_S$. Induction on the skeleton now gives
+the assertion, since isomorphic child subtrees can be permuted freely.
+\end{proof}
+
+\paragraph{All rounded lengths positive.}
+By factorization the rounded trees agree. Only $u$ and $v$ could
+exchange their actual levels under a rounded matching. If an
+automorphism exchanges them, it fixes all other skeleton vertices
+and we can match the levels. Otherwise all skeleton orbits are
+singletons, since every other rounded level occurs just once.
+Apply Lemma~\ref{lem:orbit} to the differences of actual segment
+lengths. Each difference is zero.
+
+\paragraph{A zero rounded segment.}
+In \eqref{eq:segment}, a zero segment is replaced by the product of
+its children; a zero leaf disappears. Suppress any resulting unary
+vertex, adding the two consecutive lengths. The reduced rounded trees
+agree by factorization. Since the initial skeletons had equal numbers
+of vertices, it is impossible that only one lost a segment. Thus both
+have $v$ as a child of $u$ with rounded length zero. Write
+$a=p_v-p_u>0$ for its actual length.
+
+\paragraph{If $v$ is a branch.}
+All remaining rounded endpoint levels are distinct. The only choice is
+which $c_v$ children of $u$ in the reduced tree were originally children
+of $v$. Let $S$ be this set and let $G_i$ be the reduced child polynomials.
+They are pairwise distinct since the children's initial lengths are
+differences of distinct rounded levels from the same parent level.
+
+Use the reduced tree with all children attached directly to $u$ as
+a common baseline, also for the actual lengths. Inserting $v$ increases
+the length of its own segment from zero to $a$ in the actual tree
+and shortens each of the chosen child segments by $a$. The variation
+at $u$, minus that of the baseline and divided by $a x^{\wh a_u}$, is
+\begin{equation}\label{eq:insertion}
+ (1-|S|)\prod_i G_i
+   +\xi\sum_{j\in S}\prod_{i\ne j}G_i
+   -\xi\prod_{i\notin S}G_i .
+\end{equation}
+Indeed the new branch contributes
+$\prod_iG_i-\xi\prod_{i\notin S}G_i$ and each shortened segment
+subtracts $(G_j-\xi)\prod_{i\ne j}G_i$. Passage to the root multiplies
+the difference by a common nonzero factor.
+
+If another choice $S'$ gives the same variation, choose
+$j\in S\setminus S'$ and reduce the equality of \eqref{eq:insertion}
+modulo $G_j$. Cancelling the coprime factors gives
+\[
+                       G_j\ \bigm|\ \prod_{i\in S\setminus\{j\}}G_i-1.
+\]
+This divisibility holds in $\Q[x,\xi]$ by primitivity, since
+$G_j(x,1)=1$. At $(x,\xi)=(0,0)$ the divisor vanishes and the
+right side is $-1$, as $|S|\ge2$. Hence the choice is unique.
+
+\paragraph{If $v$ is a leaf.}
+When $u$ had at least three children, it survives at a known level
+and the leaf can only be reattached there. Otherwise $u$ had two
+children and was suppressed. The remaining rounded endpoints have
+distinct levels, so the reduced tree again gives a common baseline
+with actual lengths. We must split a segment at the prescribed
+rounded level $\wh p_u$, strictly inside that segment, and add the
+missing leaf there.
+
+Let $R$ be the rounded tree formed by the tail of the split segment
+and all its descendants. Let $\mathcal B$ be the side subtrees along
+the path to the split. The change in root variation is
+\begin{equation}\label{eq:leaf}
+                a(1-\xi)x^{\wh p_u}G_R\prod_{S\in\mathcal B}G_S .
+\end{equation}
+Indeed the added leaf has factor $\xi+(1-\xi)s^a$; the two parts of
+the split segment retain their combined rounded and actual lengths.
+Equation~\eqref{eq:leaf} follows from the product rule.
+
+Two different positions at the same rounded level are incomparable.
+At their divergence, let $X$ be the whole child tree leading to the
+first split. Its polynomial is a side factor for the second. Cancel
+all common side factors before the divergence and those at the
+divergence used by neither path. On the first side no remaining
+factor can be $G_X$: the trees strictly inside $X$ are smaller, and
+the other divergence child has a different initial length because
+its endpoint level is different. Unique factorization contradicts
+equality of \eqref{eq:leaf}. Thus the split is forced. This completes
+the proof of Theorem~\ref{thm:close}.
+
+\subsection*{Counting the exceptions}
+
+\begin{proof}[Proof of Corollary~\ref{cor:typical}]
+Fix a nonpath skeleton with $r\ge3$ vertices. There are
+$\binom{n-1}{r-1}$ assignments of positive integer lengths of total
+$n$, and at most $r!$ assignments represent any one unlabelled tree.
+Consider the $1+\binom r2$ linear forms consisting of $h$ and the
+differences $p_u-p_v$, one orientation per pair. A tree not determined
+must have at least two of these forms of absolute value less than $K$,
+by Theorems~\ref{thm:levels} and~\ref{thm:close}.
+
+Any two distinct forms are independent, even together with the total
+order form. To see this in level coordinates, recall that
+$n=\sum_v(1-c_v)p_v$. Its coefficients sum to one, while the
+coefficients of a difference sum to zero. If the two forms are $h$
+and a difference, the coefficient of $h$ in a representation of $n$
+would have to be one. But $n-h$ has nonzero coefficients at all $r$
+vertices, whereas a difference has only two. The change between
+lengths and levels is invertible, so independence holds in length
+coordinates as well.
+
+Fix the two forms and their integer values. Choose three independent
+columns of the three equations including total order. The remaining
+$r-3$ positive lengths sum to at most $n-3$, giving at most
+$\binom{n-3}{r-3}$ choices, each with at most one completion. The
+exceptional fraction for this skeleton is at most
+\[
+ r!\binom{1+\binom r2}{2}(2K-1)^2
+                 \frac{(r-1)(r-2)}{(n-1)(n-2)} .
+\]
+Since $r\le2L-1$ this is $2^{O(L^2)}/n^2$ uniformly in the skeleton.
+Taking a weighted average proves the result. Paths are determined
+by their order and leaf count.
+\end{proof}
+
+\section{Comparison and reconstruction algorithms}\label{sec:algorithms}
+
+Long unary paths need not be expanded to compare two trees. We give
+bit complexity bounds; the dependence on $L$ is large and no practical
+efficiency is asserted for the general inverse problem.
+
+\begin{proposition}\label{prop:compare}
+Given two skeletons with at most $L$ leaves each and segment lengths
+in binary, equality of the expected counts can be tested in
+$2^{O(L)}\poly(\log(n+1))$ bit operations, where $n$ is the larger
+order. Given one such tree, all classes with the same expected counts
+can be listed in $2^{O(L^3)}\poly(\log(n+1))$ bit operations.
+\end{proposition}
+\begin{proof}
+Compare the orders first. Generate the terms of
+Lemma~\ref{lem:pieces} recursively, cancel common terms and sort the
+remaining breakpoints. Let $d_*$ be the number of distinct possible
+poles in the remaining terms, at most $2L(L+1)$. Test each positive
+breakpoint and the first $d_*$ integers of every gap, or the whole gap
+if shorter. This suffices by rational interpolation.
+The sequences of expected counts vanish beyond $n$, so equality of
+their first differences suffices.
+
+The number of terms and breakpoints is $2^{O(L)}$. The factors in
+\eqref{eq:kernel} have $O(\log(n+1)+\log(L+1))$ bits, and a common
+denominator uses at most $2L(L+1)$ such factors. Numerator growth
+is bounded by the coefficient absolute sum in the proof of
+Lemma~\ref{lem:jump} and the products in \eqref{eq:kernel}.
+This gives the first bound. For the second, enumerate the candidates
+in the proof of Theorem~\ref{thm:ambiguity}, rejecting inconsistent
+lengths, leaf counts and orders. Test each candidate by the first
+algorithm and remove duplicates by recursively sorting the children.
+\end{proof}
+
+The level proximity lemma uses a known realization of the expected
+counts. We next explain how to find a short list of possible levels
+when no realization is given.
+
+\begin{proposition}\label{prop:inverse}
+Given the explicit vector of rational expected counts of a tree,
+one can list all its realizations in $2^{O(L^3)}$ times a polynomial
+in the input bit length.
+\end{proposition}
+\begin{proof}
+Compute $n,L$ by Lemma~\ref{lem:stem}, and form $f(k)=e_{k+1}-e_k$,
+extended by zero to the right. Put $d=L(L+1)$. Say an interval of
+indices \emph{fits} if its samples are values of one regular rational
+function with numerator degree less than $d$ and denominator degree
+at most $d$. Include the zero function. On an interval of length at
+least $2d$ a fit is unique by cross multiplication.
+
+To test a window of at least $2d$ samples, solve the homogeneous linear equations
+$N(k)=f(k)D_0(k)$ with these degree bounds. If a nonzero solution
+exists, its denominator cannot vanish identically. Reduce by the
+polynomial greatest common divisor and verify regularity and every
+sample. This suffices: if a fit exists, cross multiplication with it
+forces every nonzero solution to give the same reduced rational
+function, even if both unreduced polynomials vanish at some samples.
+
+Construct a list of candidate levels, retaining only $1,\ldots,n$.
+\begin{enumerate}
+\item Include the positive integers up to $H+2W$.
+\item For each starting point $1,\ldots,W+1$, test a window of $D$
+samples. For every successful fit, locate its poles at integers $-j$,
+$0\le j\le n+L$, and include levels within $W+L$ of $j$.
+\item Slide a window of $2d+1$ samples with starting indices
+$1,\ldots,n+2D$. For every failed fit, include all levels within
+$W+2D$ of its starting index.
+\end{enumerate}
+For a single tree the same subset-sum clusters and bounds apply.
+A failed window must contain a breakpoint by Lemma~\ref{lem:pieces}.
+Thus there are at most $(2d+1)2^m$ failed windows in the last step.
+There are at most $(W+1)d$ poles in the second step before enlargement.
+The list has size $2^{O(L^2)}$.
+
+To see that no level is missed, take a cluster containing an endpoint
+above $H+2W$, with representative $V>H+W$. Suppose first that some
+branch in this cluster has a long descendant segment. The rational
+function on the gap following the initial cluster must have a pole
+at $-j$ for some $j$ in this offset cluster enlarged by $L$. Otherwise
+all the numerators \eqref{eq:numerator} for $U=0$ and this $V$ vanish
+at the corresponding poles. The integer-root argument of
+Lemma~\ref{lem:jump}, applied to this one tree, would make $C_{0,V}$
+polynomial. This contradicts the divergence in the proof of
+Lemma~\ref{lem:proximity}. The gap begins no later than $W+1$ and
+contains at least $D$ samples, so the second step finds the level.
+
+Otherwise the cluster is closed under descendants, and its signed
+endpoint sum is positive. Consider the jump across the same cluster
+as a group of \emph{breakpoints}. A term of degree $b\ge1$ in
+\eqref{eq:kernel} has leading term $b/k^2$ at infinity. Hence the
+coefficient of $k^{-2}$ in this jump is precisely the signed endpoint
+sum: the interactions have zero first derivative at $\xi=1$ and
+the negative root polynomial contributes the sum by
+\eqref{eq:telescope}. The gap functions on the two sides differ.
+
+Take the cluster window together with $D$ samples on either side.
+If every consecutive $2d+1$ samples fitted, their fits would agree
+on overlaps of $2d$ samples. The whole block would then fit one
+rational function, contrary to the distinct gap functions. Thus the
+third step finds the level. The zero extension covers the final gap.
+
+Finally enumerate skeletons and assignments from the list. For each
+candidate of order $n$, use \eqref{eq:kernel} to check the supplied
+first differences at \emph{every} $1\le k\le n$, taking $e_{n+1}=0$.
+The extra factor $n$ is polynomial in the explicit input length.
+Each fit uses rational linear algebra of polynomial bit complexity, and the
+integer poles can be found by direct evaluation since the vector is
+given explicitly. The number of candidate assignments gives the
+stated bound.
+\end{proof}
+
+\clearpage
+\subsection*{Finite comparisons}
+As a check on the formulas, on all $7{,}813$ rooted shapes through
+order $12$ we compared \eqref{eq:kernel} with the recurrence
+\[
+ n e_k(T)=\sum_{v\in T}
+       \left(\ind_{\{|T_v|=k\}}+e_k(T\setminus T_v)\right)
+\]
+obtained by conditioning on the largest label \cite[Proposition~6.2]{LR}.
+The differences agreed, as did the direct count from all $257{,}511$
+labellings through order seven. The compressed comparison distinguished
+all $1{,}361$ pairs of different shapes of the same order through seven
+after both trees were subdivided by the bound in
+Proposition~\ref{prop:lattice}, using the larger leaf count in each
+pair. We also checked the variation columns
+of Lemma~\ref{lem:orbit} by exact elimination through order twelve.
+These finite checks test identities, not the separation threshold.
+
+For a comparison far beyond explicit enumeration, take a root with
+one leaf path and one path to a binary branch at level two. Put the
+three leaves at levels $3,4,5$. Attach the level-three leaf directly
+by a path from the root in the first tree, and the level-four leaf
+in the second, with the other two paths starting at the binary branch.
+After subdividing every edge into $b=10^{80}$ edges, both trees have
+$1+8b$ vertices and identical level and degree data. The comparison
+has $d_*=8$ possible poles after cancellation. The first eight samples
+agree and the first remaining positive breakpoint is $b$. At this ninth
+sample $f_T(b)-f_{T'}(b)=1/(2b+3)$.
+
+\section{What remains open}
+
+The results leave two distinct questions. First, can closely spaced
+endpoint levels produce an exact collision? The first variation
+resolves one close pair, but several short segments may disappear
+together, and the argument does not reconstruct their attachments.
+Second, can one replace the large sufficient subdivision bound by a
+polynomial in $L$ against unrestricted competitors? The quadratic
+bound in Proposition~\ref{prop:lattice} uses the lattice of \emph{both}
+inputs. Neither that result nor identification after subdivision
+implies identification before subdivision.
+
+\begin{thebibliography}{9}
+\bibitem{Burghart}
+F. Burghart,
+\href{https://doi.org/10.37236/11975}{\emph{Polynomial invariants for
+rooted trees related to their random destruction}},
+Electronic Journal of Combinatorics 31 (2024), no.~4, P4.37.
+\href{https://arxiv.org/abs/2302.08394v3}{arXiv:2302.08394v3}.
+\bibitem{LR}
+A. Lillo and M. Rosas,
+\emph{Record partitions determine rooted forests: a Hopf-algebraic approach},
+\href{https://arxiv.org/abs/2612.18870v1}{arXiv:2612.18870v1},
+December 11, 2026.
+See especially Sections~6 and~8, Remark~7.8 and the
+\href{https://github.com/adrianlillo/record_symmetric_function}{accompanying computations}.
+\end{thebibliography}
+\end{document}
