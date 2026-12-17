@@ -1,0 +1,399 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs,geometry,microtype,tikz}
+\definecolor{ink}{RGB}{18,65,94}
+\definecolor{accent}{RGB}{177,64,23}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Distance-two insertions for random subtrees},
+  pdfauthor={Conjecture Lab}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\geometry{margin=26mm}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=8000
+\widowpenalty=8000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\gain}{\mathcal D}
+
+\title{Distance-two insertions for random subtrees}
+\author{Conjecture Lab}
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Can we raise the average number of vertices in a tree subgraph by
+joining two vertices that already have a common neighbour?
+We prove this for every noncomplete connected bridgeless simple graph
+of cycle rank at most three. This establishes a distance-two version of
+the Cameron--Mol conjecture in an infinite sparse class. The proof gives
+a rule on long subdivisions and exact finite checks for the remaining
+lengths. The position of the new edge matters. In one family the shortcut
+starting at a branch vertex changes from helpful to harmful at parameter
+28, while moving it one step inward always helps.
+\end{abstract}
+
+\section{Which two vertices should we join?}
+
+A subtree of a graph is a nonempty tree subgraph. Single vertices count,
+and different trees on the same vertices count separately. Write $N(G)$
+for the number of subtrees, $R(G)$ for the sum of their orders
+(numbers of vertices), and $\mu(G)=R(G)/N(G)$. A new edge can lower
+$\mu$: the trees using it may be smaller on average than the old trees.
+Cameron and Mol \cite[Conjecture 1.2]{cm} ask whether there is always
+some missing edge whose insertion raises $\mu$ in a connected noncomplete
+graph. See also \cite[Conjecture 1.6(ii)]{cjw}.
+
+A bridge is an edge whose removal disconnects the graph. The cycle
+rank of a connected graph, $r=|E|-|V|+1$, is the number of edges outside
+a spanning tree. Our graphs are finite and simple.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be connected, bridgeless and noncomplete with $r\le3$.
+There exist two vertices $x,z$ at distance exactly two in $G$ with
+$\mu(G+xz)>\mu(G)$.
+\end{theorem}
+
+Thus the new edge can be chosen to complete a triangle. Where we put
+it matters. On the 139-vertex graph in Section~\ref{sec:example}, a
+shortcut at the end of a long chain lowers the mean from $110.54567$
+to $110.54428$. Moving the shortcut just one step inward raises it
+instead to $110.63292$. These values are rounded.
+
+The proof is computer-assisted. Its scope is not limited to small
+graphs: we check polynomial coefficients for entire ranges of path
+lengths. The key is to choose a longest chain of degree-two vertices
+and use its length to bound all the other lengths.
+
+\paragraph{Scope.}
+Cameron and Mol prove the tree case in Theorem 4.1 of \cite{cm};
+their Proposition 4.3 permits parallel edges. Schubr
+\cite[Theorem A]{schubr} treats complete bipartite and several
+near-complete classes. His Proposition 7(b) implies distance-two
+existence through nine vertices; Remark 5.1 explains why the
+corresponding sum of gains need not stay positive. Here we need one
+successful pair. We do not settle the unrestricted conjecture or the
+separate question about deleting a non-bridge in \cite[Conjecture 1.6(i)]{cjw}.
+
+\newpage
+\section{A shortcut on a longest section}\label{sec:rule}
+
+Except on a cycle, suppress the degree-two vertices, recording each
+path as a \emph{section} of a multigraph called the kernel. Its vertices
+are the terminals. Give a section the orientation specified below and
+write its vertices as $v_0,v_1,\ldots,v_k,v_{k+1}$, where $k$ is the
+number of interior vertices. Its ends coincide for a loop. Every loop
+has $k\ge2$ and at most one section between a given pair has $k=0$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=1cm,thick,line cap=round]
+\foreach \base/\start/\label in {0/0/End,6.5/1/Inward}{
+  \begin{scope}[shift={(\base,0)}]
+    \draw[ink] (0,0)--(3,0);
+    \draw[ink,dashed] (3,0)--(4,0);
+    \draw[accent] (\start,0) .. controls +(0,.95) and +(0,.95) .. (\start+2,0);
+    \foreach \i in {0,1,2,3}{
+      \fill[ink] (\i,0) circle (1.8pt);
+      \node[below] at (\i,0) {$v_{\i}$};
+    }
+    \node[above] at (2,.78) {\label};
+  \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+
+An \emph{end} move adds $v_0v_2$; require $k\ge2$, or $k\ge3$
+for a loop. An \emph{inward} move adds $v_1v_3$; require $k\ge3$.
+Both are genuine distance-two insertions. For the end move $v_2$
+is internal and its only neighbours are $v_1,v_3$, neither equal to
+$v_0$ by the size requirement. For the inward move the neighbours of
+$v_1$ are $v_0,v_2$, neither equal to $v_3$.
+
+The table specifies the whole kernel and the move for each section.
+Here $ij$ starts at $i$ and ends at $j$, and a superscript gives
+multiplicity. For example the looped triangle has a loop at $0$, two
+paths from $1$ to $2$, and single paths from $0$ to each of $1,2$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcll@{}}
+\toprule
+Kernel & Rank & End & Inward\\
+\midrule
+Two loops & 2 & $00^2$ & ---\\
+Theta & 2 & $01^3$ & ---\\
+Three loops & 3 & $00^3$ & ---\\
+Theta with loop & 3 & $00,01^3$ & ---\\
+Two loops joined by two paths & 3 & $00,11,01^2$ & ---\\
+Four paths & 3 & $01^4$ & ---\\
+Looped triangle & 3 & $00,12^2$ & $01,02$\\
+Doubled triangle & 3 & $01^2,02^2,12$ & ---\\
+Doubled square & 3 & $01^2,23^2$ & $02,13$\\
+Complete graph on four vertices & 3 & $01,02,03,12,13,23$ & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Selection rule.}
+Find the largest size $L$ over \emph{all} sections. Among sections of
+size $L$ satisfying the requirement for their prescribed move, take
+any one. If $L=2$, a tied ordinary end move can qualify even when
+a tied inward move or loop cannot. If no longest section qualifies,
+then $L\le2$ and we use the finite check in Section~\ref{sec:proof}.
+
+\paragraph{Why the table is exhaustive.}
+Noncompleteness and bridgelessness exclude degree zero and one.
+If all degrees are two, $G$ is a cycle. Otherwise the kernel has
+minimum degree three, and $\sum_v(\deg v-2)=2r-2$, counting loops
+twice. With multiple terminals each has at least two nonloop incidences,
+since a unique exit would be a bridge. Rank two gives $(4)$ or $(3,3)$,
+the first two rows. Rank three gives
+$(6),(5,3),(4,4),(4,3,3),(3,3,3,3)$. These yield respectively
+$1,1,2,2,2$ kernels. In the three-terminal case only the degree-four
+vertex can carry a loop, and the three remaining pair multiplicities
+then follow from the degrees. In the cubic case a doubled edge forces
+an opposite doubled edge, while a simple cubic kernel must be $K_4$.
+These specifications are up to relabelling; the orientation in the
+table is used after labelling.
+
+\newpage
+\section{Counting the gain}\label{sec:count}
+
+For $G'=G+xz$ the sign of the change in the mean is the sign of
+\[
+ \gain=R(G')N(G)-R(G)N(G').
+\]
+
+\begin{lemma}[Three choices]\label{lem:lifts}
+If $x,y,z$ occur consecutively with $\deg y=2$ and $xz$ absent,
+let $C,S$ be the count and order sum of old trees containing both
+$xy$ and $yz$. Then
+\[
+    N(G')=N(G)+3C,\qquad R(G')=R(G)+3S-C.
+\]
+In particular, the move raises the mean precisely when $S/C>\mu(G)+1/3$.
+\end{lemma}
+\begin{proof}
+Replace the two steps by $xz$ and drop $y$. Either leave it out or
+reattach it as a leaf at $x$ or $z$. One option loses a vertex and
+the other two preserve the order. Conversely, a tree containing $xz$
+cannot contain both old steps, and $y$ has no other neighbours.
+Undoing its unique choice recovers the old tree.
+\end{proof}
+
+For the polynomial calculation we count directly on each graph.
+We give the rules here so that the proof can be checked without
+the companion paper \cite[Lemma 1]{thresholds}. A pair $(N,R)$
+records a count and an order sum. Alternatives add, and independent
+choices on disjoint vertex sets multiply by
+$(N,R)(M,S)=(NM,RM+NS)$.
+
+Choose a nonempty set $U$ of terminals. The sections fully traversed
+by the subtree must form a tree on $U$: they connect it and number
+$|U|-1$. Enumerate all such choices, treating parallel copies as
+distinct. Start each with $(1,|U|)$. A section with $k$ internal
+vertices contributes one factor:
+\[
+\begin{array}{lcl}
+\text{neither end present} && (1,0),\\
+\text{exactly one end present} && (k+1,\binom{k+1}{2}),\\
+\text{fully traversed} && (1,k),\\
+\text{both ends present, not fully traversed} &&
+ (\binom{k+2}{2},\,2\binom{k+2}{3}).
+\end{array}
+\]
+In the last case retain prefixes from the two ends. There are $j+1$
+ways to retain $j$ internal vertices for $0\le j\le k$, including
+those with just one edge missing when $j=k$. The same rule applies
+to a loop, which cannot be fully traversed. These choices attach
+branches but never join additional terminals. The objects missing all
+terminals are intervals inside one section; add
+$(\binom{k+1}{2},\binom{k+2}{3})$ for each section.
+
+For the shortcut with offset $s=0$ or $1$ make $v_s,v_{s+2}$
+terminals. Replace the selected section by a prefix of $s$ edges
+(absent if $s=0$), parallel sections of one and two edges, and a
+tail with $k-2-s$ internal vertices. This gives $G'$ and keeps
+exactly one variable part of that section.
+
+\section{Sign certificates}\label{sec:proof}
+
+For a cycle of order $4+x$, $x\ge0$, insert the shortcut across
+one vertex. Before the move there is one loop section with $3+x$
+internal vertices. Afterwards there are three parallel sections of
+sizes $0,1,1+x$. Section~\ref{sec:count} gives, in ascending powers
+of $x$, the coefficients of $6^4\gain$:
+\[
+   155520,\quad238464,\quad141912,\quad41148,\quad5832,\quad324.
+\]
+Thus the cycle case holds. The triangle is complete.
+
+For a selected section $i$ in the table let $a$ be its size
+requirement, $L=a+t$ its actual size, and $y_j$ the sizes of the
+other sections. We must prove $\gain(t,y)>0$ for $t\ge0$ and
+$0\le y_j\le L$ whenever the graph is simple. The polynomial
+formulas also make sense outside the simple cases.
+
+Let $d_j=\deg_{y_j}\gain$. For the coefficient test form
+\[
+  P(t,z)=\prod_{j\ne i}(1+z_j)^{d_j}
+       \gain\left(t,\left(\frac{Lz_j}{1+z_j}\right)_{j\ne i}\right).
+\]
+Thus $c\,t^p\prod y_j^{q_j}$ contributes
+$c\,t^p(a+t)^{\sum q_j}\prod z_j^{q_j}(1+z_j)^{d_j-q_j}$.
+
+\noindent We check the following conditions on $P$:
+\begin{enumerate}
+\item Every coefficient of $P$ is nonnegative.
+\item For every choice $q_j\in\{0,d_j\}$ the coefficient of
+      $t^0\prod z_j^{q_j}$ is strictly positive.
+\end{enumerate}
+The second test is essential for ties. Indeed, if the coefficients
+are $c_{p,q}$, then the polynomial identity
+\[
+ L^{\sum d_j}\gain(t,y)=
+ \sum_{p,q}c_{p,q}\,t^p\prod_{j\ne i}y_j^{q_j}(L-y_j)^{d_j-q_j}
+\]
+holds also at $y_j=L$. Choose $p=0$, and $q_j=d_j$ when $y_j=L$,
+$q_j=0$ otherwise. This term is positive, and all others are
+nonnegative. Thus any eligible longest section works.
+
+\paragraph{Finite verification.}
+The following table reports the two tests and the residual cases.
+Test one copy of each oriented terminal pair: permuting parallel
+sections simply permutes the length variables. The terms column sums
+the numbers of nonzero monomials of $P$ in that row. The corners
+column counts the strict tests in step 2.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Kernel & Pairs & Terms & Corners & Short cases\\
+\midrule
+Two loops & 1 & 47 & 2 & 1\\
+Theta & 1 & 309 & 4 & 4\\
+Three loops & 1 & 357 & 4 & 1\\
+Theta with loop & 2 & 4804 & 16 & 4\\
+Two loops joined by two paths & 3 & 6857 & 24 & 3\\
+Four paths & 1 & 2466 & 8 & 5\\
+Looped triangle & 4 & 58993 & 64 & 27\\
+Doubled triangle & 3 & 46561 & 48 & 18\\
+Doubled square & 4 & 376874 & 128 & 81\\
+Complete graph on four vertices & 6 & 585072 & 192 & 63\\
+\midrule
+Total & 26 & 1082340 & 490 & 207\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both coefficient tests pass in all 26 cases. The implementation
+interpolates each local factor at $0,1,2,3$ and multiplies it by six
+to clear denominators. Each component has degree at most three.
+The scaling on the whole graph is the same for count and order sum,
+so it does not affect the sign of $\gain$.
+
+For the last column enumerate every list of sizes in $\{0,1,2\}$
+on the labelled sections. Discard nonsimple and complete graphs and
+all cases with an eligible longest section. For each remaining graph
+try nonadjacent pairs with a common neighbour until $\gain>0$.
+For each graph before and after insertion, sum the Laplacian cofactor
+of the induced graph on each nonempty vertex set, once for $N$ and
+once weighted by its size for $R$. The singleton cofactor is one.
+By the matrix-tree theorem this counts precisely the trees required.
+All 207 size lists admit an improving pair. They are not necessarily
+nonisomorphic. This completes the proof of Theorem~\ref{thm:main}.
+
+As a check, a separate traversal by edge subsets, using the same
+residual lists but generating candidate pairs from their common
+neighbour, also found an improving pair in every case. On one
+subdivision per oriented pair it verified the identity of
+Lemma~\ref{lem:lifts} and the value of the gain polynomial. These
+samples do not replace the coefficient tests.
+
+\newpage
+\section{Why move one step inward?}\label{sec:example}
+
+In the looped triangle let $m\ge3$. Give section $01$ length $m+1$
+in edges and the four others length $m$ each. Starting at the loop
+vertex $0$, write the longest section as $v_0,v_1,\dots,v_{m+1}$.
+It is uniquely longest. The table prescribes $v_1v_3$.
+
+\begin{center}
+\begin{tikzpicture}[line cap=round,thick]
+  \coordinate (a) at (0,0);
+  \coordinate (b) at (4,0);
+  \coordinate (c) at (4,-1.45);
+  \draw[ink] (a) .. controls +(-1.9,1.55) and +(-1.9,-1.55) ..
+    node[left] {$m$} (a);
+  \draw[ink] (a)--node[above]{$m+1$}(b) (a)--node[below]{$m$}(c);
+  \draw[ink] (b) .. controls +(-.85,-.3) and +(-.85,.3) .. node[left]{$m$}(c);
+  \draw[ink] (b) .. controls +(.85,-.3) and +(.85,.3) .. node[right]{$m$}(c);
+  \foreach \point in {a,b,c}{\fill (\point) circle (2pt);}
+  \node[above] at (a) {$0$};
+  \node[above] at (b) {$1$};
+  \node[below] at (c) {$2$};
+  \node[anchor=west,align=left,font=\small] at (5.65,-.62)
+     {Labels on sections count edges.\\
+      The graph has $5m-1$ vertices.\\
+      Both shortcuts start near $0$.};
+\end{tikzpicture}
+\end{center}
+
+\begin{proposition}
+In this family the end insertion $v_0v_2$ raises the mean for
+$3\le m\le27$ and lowers it for every $m\ge28$. The inward
+insertion $v_1v_3$ raises it throughout.
+\end{proposition}
+\begin{proof}
+The inward assertion follows from the longest-section certificate.
+For the end insertion, the rules of Section~\ref{sec:count} give
+\[
+   64\gain=m^3(m+1)H(m-3),
+\]
+where
+\[
+\begin{split}
+ H(x)={}&2167648+3955648x+2996528x^2+1210616x^3\\
+        &+276868x^4+34289x^5+1761x^6-33x^7-5x^8.
+\end{split}
+\]
+For a short way to check the identity, use sizes
+$(m-1,m,m-1,m-1,m-1)$ on $(00,01,02,12,12)$. Replace $01$
+by $03,03,31$ of sizes $0,1,m-2$ respectively. Both graphs have
+only five variable sections, so $N$ has degree at most ten and $R$
+at most eleven: at most one order-sum factor occurs in any product.
+Checking the displayed identity at the 22 integers $3,\ldots,24$
+therefore suffices; the accompanying script does this exactly.
+For $x>0$, $H(x)/x^6$ is strictly decreasing.
+Since $H(24)=18249443680$ and $H(25)=-70528986152$, and $H(0)>0$,
+the stated signs follow.
+\end{proof}
+
+The family was selected after comparing the two offsets. It shows
+why the rule specifies a position, not that its thresholds are
+optimal on every kernel.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{cm} B. Cameron and L. Mol.
+\href{https://doi.org/10.1002/jgt.22621}{On the mean subtree order of
+graphs under edge addition}. \emph{J. Graph Theory} 96 (2021), 403--413.
+\href{https://arxiv.org/abs/1911.05794v1}{arXiv:1911.05794v1}.
+\bibitem{cjw} S. Cambie, J. Jooken and S. Wagner.
+\href{https://arxiv.org/abs/2508.20593v2}{On the extrema of the mean subtree
+order of graphs}. arXiv:2508.20593v2, 2026.
+\bibitem{schubr} S. Schubr.
+\href{https://doi.org/10.5281/zenodo.25037961}{The Cameron--Mol edge-addition
+conjecture and order comparisons for random subtrees}. Edition 4, 2026.
+\bibitem{thresholds} Conjecture Lab.
+\href{https://github.com/Addes4/conjecture-lab/blob/95da8bbe761c336dfc8019c598458eebc147c358/preprints/Cycle-rank-thresholds-for-subtree-reversals-December-17-2026/paper.pdf}
+{Cycle-rank thresholds for two subtree reversals}. Companion working paper,
+17 December 2026.
+\end{thebibliography}
+\end{document}
