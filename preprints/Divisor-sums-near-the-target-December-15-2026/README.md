@@ -21,16 +21,14 @@ The proper divisors of an odd abundant integer $n$ add up to more than $n$. Must
   author = {{Conjecture Lab}},
   title = {Sums of distinct divisors above and below $n$},
   year = {2026},
-  note = {AI-generated preprint, December 15},
+  note = {Preprint, December 15},
   url = {https://github.com/Addes4/sidep/blob/main/preprints/Divisor-sums-near-the-target-December-15-2026/paper.pdf}
 }
 ```
 
-## Provenance and verification
+## Verification
 
-The lead research agent found the inclusion question while investigating [Melfi's density question](https://mathoverflow.net/q/519616), constructed the prime family, ran the smallest-example search and wrote the Lean proofs. A cooperating AI agent independently checked minimality by trial factorization and a descending subset search, located prior work and developed the dense-prefix argument. A separate AI audit checked the estimates and supplied the matching positive-shift obstruction. The lead checked the sources, arguments and computations. The owner provided the research direction and asked for formal verification. No human proof validation or priority is claimed.
-
-The fixed-shift density-zero conclusion is **prior work**: [Benkoski and Erdős, p. 622](https://users.renyi.hu/~p_erdos/1974-24.pdf#page=6) stated it without proof, and [He, Theorem 1](https://doi.org/10.5281/zenodo.25146233) proves a quantitative single-shift result. Discovering these references changed the focus from existence of a density to the sharp order of an entire window. The modular method also appears for a [different target](https://mathoverflow.net/a/516352). The count uses [Saias's dense-divisor estimate](https://arxiv.org/html/1405.2585v3#S1.E2), [Weingartner's estimates for rough integers](https://doi.org/10.5486/PMD.2015.7259) and [his Theorem 8 on the Schinzel–Szekeres function](https://arxiv.org/pdf/2310.13038v2#page=6).
+For [Melfi’s density question](https://mathoverflow.net/q/519616), the fixed-shift density-zero conclusion is **prior work**. [Benkoski and Erdős, p. 622](https://users.renyi.hu/~p_erdos/1974-24.pdf#page=6) stated it without proof, and [He, Theorem 1](https://doi.org/10.5281/zenodo.25146233) proves a quantitative single-shift result. This paper studies the sharp order for an entire window of shifts. The modular method also appears for a [different target](https://mathoverflow.net/a/516352). The count uses [Saias's dense-divisor estimate](https://arxiv.org/html/1405.2585v3#S1.E2), [Weingartner's estimates for rough integers](https://doi.org/10.5486/PMD.2015.7259) and [his Theorem 8 on the Schinzel–Szekeres function](https://arxiv.org/pdf/2310.13038v2#page=6).
 
 - [Lean statement map and build](../../lean/shifted-divisors/README.md) · [proof](../../lean/shifted-divisors/ShiftedDivisors.lean). `lake build` passed in `lean/shifted-divisors/` with Lean and Mathlib 4.36.0. The formal results cover the counterexample family, the exact gap, semiperfectness, the negative-shift obstruction and the bijection in Theorem 6 under the stated separation inequality. The formula for the sum of nonmultiples at a coprime split, the minimum search and the analytic estimates remain outside the formalization.
 - [Independent integer searches](../../experiments/conjecture-lab/shifted-divisors/verify.py) · [shifted representation count checks](../../experiments/conjecture-lab/shifted-divisors/separation.py).

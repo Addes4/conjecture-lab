@@ -1,6 +1,6 @@
 name = "sidep"
 version = "0.1.0"
-defaultTargets = ["ShiftedDivisors"]
+defaultTargets = ["DivisorProofs"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,6 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "ShiftedDivisors"
+
+[[lean_lib]]
+name = "DivisorProofs"

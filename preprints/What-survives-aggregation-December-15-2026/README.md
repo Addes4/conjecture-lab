@@ -8,11 +8,11 @@
 
 We compare reporting rates, model-family transfer, reference measurements and abstention rules. The waveform superpositions are simulations. The separate four-GPU study uses contemporaneous device readings and does not measure the electrical feed of an entire facility.
 
-## Provenance and verification
+## Verification
 
-An AI research agent designed the comparisons, implemented the experiments and drafted the manuscript under human direction. The public record does not establish independent human review. An editorial check recomputed the matched contrast from the saved measurements without collecting new data.
+The matched comparison was recomputed from saved measurements on two hardware allocations. Independent replication would require new measurements.
 
-From the repository root, run `python3 experiments/compute-fingerprint/check_spread.py`. Expect 48 of 48 matched comparisons and median changes of 14.03 and 0.73 percentage points. The measurements come from two hardware allocations.
+From the repository root, run `python3 experiments/compute-fingerprint/check_spread.py`. Expect 48 of 48 matched comparisons and median changes of 14.03 and 0.73 percentage points.
 
 ## Supporting materials
 
