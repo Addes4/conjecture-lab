@@ -2,6 +2,10 @@
 
 ## December 17, 2026
 
+**New result family**
+
+[009. Mean subtree order under edge insertion](CONTENTS.md#family-009). The [paper](preprints/Distance-two-insertions-for-random-subtrees-December-17-2026/paper.pdf) gives an improving distance-two shortcut in every connected noncomplete bridgeless graph of cycle rank at most three. [Exact checks](experiments/conjecture-lab/subtree-kernels/insertion/) cover ties and short paths.
+
 **Sharp thresholds**
 
 [008. Two comparisons for random subtrees](CONTENTS.md#family-008). The [follow-up paper](preprints/Cycle-rank-thresholds-for-subtree-reversals-December-17-2026/paper.pdf) proves that three shortcuts are necessary on a spanning cycle. A separate example attains the lower threshold of three independent cycles in bridgeless graphs. [Integer certificates](experiments/conjecture-lab/subtree-kernels/thresholds/) cover paths of arbitrary length.

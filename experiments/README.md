@@ -9,6 +9,7 @@ Each study includes a small example that can be checked locally. The [Lean state
 | [Can deleting almost any edge raise the average subtree size?](../CONTENTS.md#family-007) | Counts for a 20-vertex graph and rational bounds for a larger construction. | [Protocol](conjecture-lab/subtree-deletion/) · [Checker](conjecture-lab/subtree-deletion/verify.py) |
 | [Can both subtree comparisons fail on one graph?](../CONTENTS.md#family-008) | Counts by chord endpoints and inner-cycle intervals, plus exhaustive small examples. | [Protocol](conjecture-lab/three-chords/) · [Checker](conjecture-lab/three-chords/verify.py) |
 | [How many shortcuts does a ring need?](../CONTENTS.md#family-008) | Exact witnesses, polynomial signs for five graph shapes and 44 sampled contractions. | [Protocol](conjecture-lab/subtree-kernels/thresholds/) · [Certificates](conjecture-lab/subtree-kernels/thresholds/certify.py) |
+| [Can a two-step shortcut raise the average subtree size?](../CONTENTS.md#family-009) | Polynomial signs for long paths and two exact counts on the same 207 short patterns. | [Protocol](conjecture-lab/subtree-kernels/insertion/) · [Transition example](conjecture-lab/subtree-kernels/insertion/transition.py) |
 
 ## Quick checks
 
@@ -30,4 +31,9 @@ The deletion checker reproduces the example counts and tests the bounds at param
 
 ## Computer-assisted proofs
 
-From `experiments/conjecture-lab/subtree-kernels/`, run `modal run thresholds/remote.py` to replay the threshold examples, sign certificates and contraction audit. The [shared counting rules](conjecture-lab/subtree-kernels/) and each study guide explain the inputs, offline equivalents and limits. The classification of graph shapes is a written argument.
+From `experiments/conjecture-lab/subtree-kernels/`:
+
+- `modal run thresholds/remote.py` replays the threshold examples, sign certificates and contraction audit.
+- `modal run insertion/remote.py` checks the two shortcut positions, the longest-section rule including ties, and both counts for short paths.
+
+The [shared counting rules](conjecture-lab/subtree-kernels/) and each study guide explain the inputs, offline equivalents and limits. The classification of graph shapes is a written argument.

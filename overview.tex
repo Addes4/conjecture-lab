@@ -227,4 +227,56 @@ that cover arbitrarily long paths.
 \href{https://github.com/Addes4/conjecture-lab/blob/main/preprints/Cycle-rank-thresholds-for-subtree-reversals-December-17-2026/paper.pdf}{Cycle-rank thresholds}
 \quad$\cdot$\quad
 \href{https://github.com/Addes4/conjecture-lab/tree/main/experiments/conjecture-lab/subtree-kernels/thresholds}{Sign certificates}
+\newpage
+\masthead
+\section*{009. Mean subtree order under edge insertion}
+\textit{Graph theory, combinatorics}
+
+\subsection*{Can a shortcut make a random tree larger?}
+If two vertices share a neighbour but are not directly connected,
+we can give them a shortcut. The extra edge creates new trees and keeps
+all the old ones. Whether the average size rises depends on how large
+the new trees are compared with the old ones.
+
+Suppose a graph is connected, has at least one missing edge and stays
+connected after any single edge is removed. Choose a tree that reaches
+every vertex. The number of edges outside it is the cycle rank.
+If this number is at most three, there is always a shortcut across two
+steps that raises the average, however large the graph is.
+
+\subsection*{One step makes a difference}
+Start with a triangle. Give one corner a loop back to itself and double
+the opposite side. Replace each of the five routes by a path of 28 edges,
+except for one side starting at the loop, which gets 29 edges.
+This gives a simple graph on 139 vertices.
+
+Along the 29-edge route, number the vertices from 0 to 29, starting
+at the loop. Try each shortcut separately on the original graph.
+
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Shortcut & Change & Mean tree size, rounded\\
+\midrule
+None & Starting value & 110.54567\\
+Join 0 to 2 & Decrease & 110.54428\\
+Join 1 to 3 & Increase & 110.63292\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Replacing 28 by a parameter $m\ge3$ and 29 by $m+1$ gives a family.
+The first shortcut helps up to $m=27$ and hurts from $m=28$ onward.
+The second helps throughout.
+
+\subsection*{How the proof covers long paths}
+Collapsing each chain of degree-two vertices to a single edge leaves
+ten possible shapes apart from cycles. Exact polynomial checks cover
+paths of arbitrary length, including ties. Two counting methods check
+the same 207 remaining short patterns. The general edge-addition
+conjecture has no such rank or bridge restriction and is not settled here.
+
+\href{https://github.com/Addes4/conjecture-lab/blob/main/preprints/Distance-two-insertions-for-random-subtrees-December-17-2026/paper.pdf}{Manuscript}
+\quad$\cdot$\quad
+\href{https://github.com/Addes4/conjecture-lab/tree/main/experiments/conjecture-lab/subtree-kernels/insertion}{Sign certificates and two counting methods}
 \end{document}
