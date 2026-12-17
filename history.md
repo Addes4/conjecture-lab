@@ -2,6 +2,10 @@
 
 ## December 17, 2026
 
+**New result family**
+
+[007. Mean subtree order under edge deletion](CONTENTS.md#family-007). The [paper](preprints/Deleting-edges-and-mean-subtree-order-December-17-2026/paper.pdf) gives a sharp two-edge guarantee for cacti with cycles and a highly connected family in which almost every deletion has the opposite effect. [Exact checks](experiments/conjecture-lab/subtree-deletion/) support the finite examples.
+
 **Formal verification**
 
 [005. Graph colourings](CONTENTS.md#family-005). The [Lean proof](lean/odd-quotas/) now covers all witness counts, the sharp degree threshold, the planar family and minimum order. The census in Table 2 remains computational.

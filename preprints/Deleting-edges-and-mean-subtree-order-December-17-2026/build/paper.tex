@@ -100,6 +100,11 @@ the mean is
 \]
 \end{theorem}
 
+Finding one lowering edge is quite different from picking one at random.
+At $t=64$ about $96.97\%$ of the edges raise the mean on deletion.
+We prove this by bounding the bias and the error in estimating it,
+without testing billions of deletions.
+
 The intuition is that almost every subtree contains every clique vertex.
 A new vertex gives extra routes between clique vertices. Larger subtrees
 therefore use a given clique edge less often. Deleting it disproportionately
@@ -151,17 +156,18 @@ The mean before deletion is about $16.0630$. A deletion within a
 pair raises it by about $0.00795$, and one across pairs by about
 $0.000352$. The signs follow by cross multiplication.
 \end{minipage}
-\caption{A 20-vertex variant: partition $K_8$ into four pairs and add
+\caption{A separate 20-vertex example: partition $K_8$ into four pairs and add
 three common neighbours per pair, with no other edges at the new
-vertices. All 28 clique edges raise the mean on deletion. The 24
-remaining edges form one orbit and lower it by \eqref{eq:cov} and
-the variance sum. The table is a finite check, separate from the
-asymptotic proof. For each nonempty support sum the Laplacian
-cofactor of its induced graph, once directly and once multiplied by
-the size of the support. The accompanying checker groups supports by
-the old vertices and the four counts of new neighbours.}
+vertices. All 52 deletions preserve connectivity. Deleting any of the
+28 clique edges raises the mean. The other 24 edges are equivalent by
+symmetry and lower it by \eqref{eq:cov} and the variance sum.}
 \label{fig:example}
 \end{figure}
+
+For Figure~\ref{fig:example}, each nonempty vertex set contributes a
+Laplacian cofactor of its induced graph to the count, and that cofactor
+times the set size to the order sum. The checker groups sets by the
+old vertices and the four counts of new neighbours.
 
 \section{Finding a block where the local question suffices}
 
@@ -237,10 +243,12 @@ exists, and it meets $D$ at just one vertex $s$. Subtrees missing both
 $D$ and $B$ again have order at most $n/2$.
 
 It remains to bound the subtrees meeting $D$ but missing $B$. Root $D$
-at $s$ and group them by their closest vertex $u$ to $s$ in $D$.
-Their intersection with $D$ is connected since every edge of $D$ is
-a bridge. Each group consists exactly of the subtrees through $u$ on
-the $u$-side of the bridge to its parent. Moving towards $s$ in $H_s$,
+at $s$. Such a subtree avoids $s$ because $s\in V(B)$. Its intersection
+with $D$ is connected since every edge of $D$ is a bridge. Group the
+subtrees by the vertex $u$ of this intersection closest to $s$.
+Since $u\ne s$, it has a parent. The bridge to that parent separates
+$u$ from all of $B$, so the group consists exactly of the subtrees
+through $u$ on its side of the bridge. Moving towards $s$ in $H_s$,
 each successive rooted mean increases by \eqref{eq:step}: the new root
 may use all branches on its side except the bridge to its own parent.
 At $s$ we obtain $q_s$, which is below $M_B$ by Lemma~\ref{lem:attach}.

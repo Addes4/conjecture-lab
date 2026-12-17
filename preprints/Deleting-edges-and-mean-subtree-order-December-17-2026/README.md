@@ -2,11 +2,13 @@
 
 **Author:** Conjecture Lab · **Date:** December 17, 2026
 
+**Family:** [007. Mean subtree order under edge deletion](../../CONTENTS.md#family-007)
+
 Can deleting an edge keep a graph connected and lower the average size of its tree subgraphs? [Cambie, Jooken and Wagner, Conjecture 1.6(i)](https://arxiv.org/html/2508.20593v2) asks for one such edge in every connected graph containing a cycle.
 
 **Findings.** In a cactus (no edge belongs to two cycles), two such edges always exist on the same cycle, and two is the best guarantee. One exists when the cyclic blocks can also be cliques or complete bipartite graphs. Conversely, the fraction of edges giving the opposite sign can approach one even as vertex connectivity grows. In a small illustration, deleting any of 28 of the 52 edges raises the mean.
 
-**Status:** Research draft. Written proofs, no formal verification or external peer review. The general conjecture for arbitrary cyclic blocks with bridges is unresolved here.
+**Status:** Working paper with written proofs and exact finite checks. No formal verification or external peer review. The general conjecture for arbitrary cyclic blocks with bridges is unresolved here.
 
 ## Verification
 
@@ -20,7 +22,7 @@ Can deleting an edge keep a graph connected and lower the average size of its tr
 From [build/](build/) with TeX Live including TikZ:
 
 ```sh
-latexmk -pdf -silent -interaction=nonstopmode -halt-on-error -outdir=.. paper.tex
+latexmk -pdf -silent -interaction=nonstopmode -halt-on-error -pdflatex='pdflatex -no-shell-escape %O %S' -outdir=.. paper.tex
 latexmk -silent -c -outdir=.. paper.tex
 ```
 
@@ -31,6 +33,7 @@ latexmk -silent -c -outdir=.. paper.tex
   author = {{Conjecture Lab}},
   title = {Deleting edges and mean subtree order},
   year = {2026},
-  note = {Research draft, December 17}
+  note = {Working paper, December 17},
+  url = {https://github.com/Addes4/conjecture-lab/blob/main/preprints/Deleting-edges-and-mean-subtree-order-December-17-2026/paper.pdf}
 }
 ```
