@@ -2,6 +2,10 @@
 
 ## December 17, 2026
 
+**Sharp thresholds**
+
+[008. Two comparisons for random subtrees](CONTENTS.md#family-008). The [follow-up paper](preprints/Cycle-rank-thresholds-for-subtree-reversals-December-17-2026/paper.pdf) proves that three shortcuts are necessary on a spanning cycle. A separate example attains the lower threshold of three independent cycles in bridgeless graphs. [Integer certificates](experiments/conjecture-lab/subtree-kernels/thresholds/) cover paths of arbitrary length.
+
 **New result family**
 
 [008. Two comparisons for random subtrees](CONTENTS.md#family-008). The [paper](preprints/Three-chords-and-two-reversals-December-17-2026/paper.pdf) combines two previously separate reversals on a cycle with three chords. [Exact counts](experiments/conjecture-lab/three-chords/) check the finite examples.

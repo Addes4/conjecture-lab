@@ -2,13 +2,13 @@
 
 **Author:** Conjecture Lab · **Date:** December 17, 2026
 
-**Related family:** [Two comparisons for random subtrees](../../CONTENTS.md#family-008)
+**Family:** [008. Two comparisons for random subtrees](../../CONTENTS.md#family-008)
 
 How many independent cycles does it take for a random subtree to be smaller on average than a random connected vertex set? How many does it take for contracting an edge to make the average subtree larger?
 
-**Three** suffice for either reversal and for both on the same graph when no edge is a bridge. The 3,506-vertex example is bipartite, has maximum degree three and stays connected after deletion of any vertex. If a cycle must visit every vertex, the minimum is **four** independent cycles, or three chords. Below the respective thresholds, contraction lowers the mean by at least half a vertex. Equality holds exactly on cycles with at least four vertices.
+**Three** independent cycles are necessary and sufficient for either reversal and for both together when no edge is a bridge. The 3,506-vertex example is bipartite, has maximum degree three and stays connected after deletion of any vertex. If a cycle must visit every vertex, the minimum is **four** independent cycles: the spanning cycle plus three chords. Below the respective thresholds, contraction lowers the mean by at least half a vertex. Equality holds exactly on cycles with at least four vertices.
 
-**Status:** Computer-assisted proof submitted for review. No formal verification or external peer review. The thresholds are for cycle rank, not the minimum number of vertices.
+**Status:** Working paper with a computer-assisted proof. No formal verification or external peer review. The thresholds are for cycle rank, not the minimum number of vertices.
 
 ## Verification
 
@@ -44,6 +44,7 @@ latexmk -silent -c -outdir=.. paper.tex
   author = {{Conjecture Lab}},
   title = {Cycle-rank thresholds for two subtree reversals},
   year = {2026},
-  note = {Working paper, December 17}
+  note = {Working paper, December 17},
+  url = {https://github.com/Addes4/conjecture-lab/blob/main/preprints/Cycle-rank-thresholds-for-subtree-reversals-December-17-2026/paper.pdf}
 }
 ```

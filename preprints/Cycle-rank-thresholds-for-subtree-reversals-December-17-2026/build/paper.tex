@@ -30,7 +30,8 @@ Counting a connected vertex set once for each of its spanning trees
 can lower the average set size. Contracting an edge can raise the average
 order of a tree subgraph. How many independent cycles do these effects
 require? We give a computer-assisted proof that the minimum is three
-in bridgeless graphs, but four if a cycle must visit every vertex.
+in bridgeless graphs. If a cycle must visit every vertex, the minimum
+is four: the spanning cycle itself plus three chords.
 Both thresholds hold for each effect separately and for the two together.
 Below the thresholds, contraction lowers the mean by at least half
 a vertex, with equality precisely on cycles of length at least four.
@@ -167,27 +168,24 @@ comparison alone, lengths $1,2,601,601,101,101$ in the order
 $AB,AB,CD,CD,AC,BD$ give a 1,405-vertex example with
 $\av(G)-\mu(G)>0.074$. We make no claim of minimum vertex count.
 
+\newpage
 \paragraph{The Hamiltonian upper bound.}
-For completeness, number the vertices of a cycle of length 5,102 from
-zero. Add $(0,51),(675,678),(1302,1353)$ and contract $e=(676,677)$.
-This is the bipartite example in \cite[Section 3]{three}; the three
-chords have disjoint ends and go between opposite parities.
-The respective means are $3877.737$, $3877.214$, $3879.603$ to three
-decimals. We check the exact published counts again below.
-These two constructions give Theorem~\ref{thm:threshold} once
-Theorem~\ref{thm:margin} is proved.
+On a cycle numbered $0$ to $5101$, add $(0,51)$, $(675,678)$ and
+$(1302,1353)$, then contract $(676,677)$ as in \cite[Section 3]{three}.
+The chords have disjoint ends of opposite parity, so the original
+graph is bipartite with maximum degree three. To three decimals,
+$\av(G)=3877.737$, $\mu(G)=3877.214$ and $\mu(G/e)=3879.603$.
+Together with Theorem~\ref{thm:margin}, these examples prove
+Theorem~\ref{thm:threshold}.
 
 \section{Counting with a fixed number of paths}\label{sec:paths}
 
-Long paths can make the graph large without changing its rank. We
-therefore count in terms of their lengths. Take a multigraph on
-\emph{terminals}.
-Replace each edge by a section with $k$ fresh interior vertices, that
-is, a path with $k+1$ edges. A loop returns to its starting vertex.
-Require disjoint interiors and a simple resulting graph. Thus a loop
-needs $k\ge2$, and at most one of several parallel sections can have
-$k=0$. Degree-two terminals are allowed. This freedom will let us
-describe a contracted graph without first finding its minimal kernel.
+Subdividing edges preserves rank. Start with a multigraph on
+\emph{terminals} and replace each edge by a path of $k+1$ edges with
+$k$ fresh interior vertices. Call this a \emph{section}. A loop returns
+to its start. Simplicity requires $k\ge2$ on loops and permits at most
+one direct edge per pair. We allow degree-two terminals so the same
+rules apply after contraction.
 
 \begin{lemma}[Section count]\label{lem:sections}
 For either law, the count $N$ and order sum $R$ are polynomials of
@@ -236,8 +234,9 @@ for each section. These formulas give the degree bounds.
 
 \section{The lower bounds}\label{sec:lower}
 
-In a bridgeless graph containing a cycle, every vertex has degree at
-least two. On a cycle $C_n$ there are $n$ trees of each order from
+A connected bridgeless graph is a single vertex, which has neither
+reversal, or has minimum degree at least two. On a cycle $C_n$
+there are $n$ trees of each order from
 $1$ to $n$, including the $n$ spanning paths. Thus $\mu(C_n)=(n+1)/2$.
 Every proper connected set supports exactly one tree, and only the
 full set receives extra weight, so $\mu(C_n)>\av(C_n)$. Contraction
@@ -341,8 +340,10 @@ interpolation at $0,1,2,3$ and uses the binomial theorem to shift the
 origin. These are evaluations of local formulas, not assumptions of
 simplicity at the interpolation points. Scaling both components by
 $6$ per section only multiplies each sign test by a positive constant.
-Consequently $P,Q>0$ on the full nonnegative orthants. This proves
-Theorem~\ref{thm:margin} and completes Theorem~\ref{thm:threshold}.
+Consequently $P,Q>0$ on the full nonnegative orthants. Thus the drop
+is strictly greater than $1/2$ in all five models; only the cycles
+identified above give equality. This proves Theorem~\ref{thm:margin}
+and completes Theorem~\ref{thm:threshold}.
 
 \paragraph{Checks and limits.}
 The proof relies on the coefficient calculation. As a separate check,
