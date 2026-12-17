@@ -100,7 +100,7 @@ has $k\ge2$ and at most one section between a given pair has $k=0$.
       \fill[ink] (\i,0) circle (1.8pt);
       \node[below] at (\i,0) {$v_{\i}$};
     }
-    \node[above] at (2,.78) {\label};
+    \node[above] at (\start+1,.78) {\label};
   \end{scope}
 }
 \end{tikzpicture}
@@ -155,8 +155,11 @@ the first two rows. Rank three gives
 $(6),(5,3),(4,4),(4,3,3),(3,3,3,3)$. These yield respectively
 $1,1,2,2,2$ kernels. In the three-terminal case only the degree-four
 vertex can carry a loop, and the three remaining pair multiplicities
-then follow from the degrees. In the cubic case a doubled edge forces
-an opposite doubled edge, while a simple cubic kernel must be $K_4$.
+then follow from the degrees. In the cubic case there are no loops.
+The ends of a doubled edge each have one remaining incidence. They
+must go to distinct vertices, since otherwise the fourth vertex cannot
+reach degree three. This forces the opposite doubled edge. A simple
+cubic kernel on four vertices must be $K_4$.
 These specifications are up to relabelling; the orientation in the
 table is used after labelling.
 
@@ -318,7 +321,7 @@ samples do not replace the coefficient tests.
 \newpage
 \section{Why move one step inward?}\label{sec:example}
 
-In the looped triangle let $m\ge3$. Give section $01$ length $m+1$
+In the looped triangle let $m\ge3$ be an integer. Give section $01$ length $m+1$
 in edges and the four others length $m$ each. Starting at the loop
 vertex $0$, write the longest section as $v_0,v_1,\dots,v_{m+1}$.
 It is uniquely longest. The table prescribes $v_1v_3$.
@@ -342,6 +345,21 @@ It is uniquely longest. The table prescribes $v_1v_3$.
       The graph has $5m-1$ vertices.\\
       Both shortcuts start near $0$.};
 \end{tikzpicture}
+\end{center}
+
+At $m=28$ the graph has 139 vertices. The two insertions below are
+alternatives on this same graph.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Shortcut & Subtrees $N$ & Order sum $R$ & Mean (rounded)\\
+\midrule
+None & 363356518 & 40167489768 & 110.54567\\
+End, $v_0v_2$ & 1392956278 & 153983354420 & 110.54428\\
+Inward, $v_1v_3$ & 1366323484 & 151160351727 & 110.63292\\
+\bottomrule
+\end{tabular}
 \end{center}
 
 \begin{proposition}
@@ -392,7 +410,7 @@ order of graphs}. arXiv:2508.20593v2, 2026.
 \href{https://doi.org/10.5281/zenodo.25037961}{The Cameron--Mol edge-addition
 conjecture and order comparisons for random subtrees}. Edition 4, 2026.
 \bibitem{thresholds} Conjecture Lab.
-\href{https://github.com/Addes4/conjecture-lab/blob/95da8bbe761c336dfc8019c598458eebc147c358/preprints/Cycle-rank-thresholds-for-subtree-reversals-December-17-2026/paper.pdf}
+\href{https://github.com/Addes4/conjecture-lab/blob/607a14a984ea961d857c1488d9216d198a4e3287/preprints/Cycle-rank-thresholds-for-subtree-reversals-December-17-2026/paper.pdf}
 {Cycle-rank thresholds for two subtree reversals}. Companion working paper,
 17 December 2026.
 \end{thebibliography}

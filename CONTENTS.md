@@ -95,3 +95,23 @@ These minima also hold for the mean comparison alone and for both reversals toge
 **Evidence.** The computer-assisted proof reduces arbitrarily long paths to five graph shapes and exact polynomial sign checks. The 2,696 contraction cases cover whole ranges of lengths. A separate check of 44 individual contractions tests the implementation. The proof has no Lean formalization. The minima concern cycle rank, not vertex count.
 
 [Source and citation](preprints/Cycle-rank-thresholds-for-subtree-reversals-December-17-2026/) · [Certificate checker](experiments/conjecture-lab/subtree-kernels/thresholds/certify.py)
+
+<a id="family-009"></a>
+
+## 009. Mean subtree order under edge insertion
+
+*Graph theory · Combinatorics*
+
+Pick two vertices that share a neighbour but have no edge between them. Joining them turns a two-step trip into one step. It also creates new trees. If those trees are larger on average than the old ones, the overall average rises.
+
+### [Distance-two insertions for random subtrees](preprints/Distance-two-insertions-for-random-subtrees-December-17-2026/paper.pdf)
+
+**Can a two-step shortcut raise the average subtree size?** Yes. Every connected noncomplete graph with no bridges and at most **three independent cycles** has an improving shortcut. Other choices can lower the average.
+
+**Checks** · [Polynomial certificates and two counting methods](experiments/conjecture-lab/subtree-kernels/insertion/)
+
+On the same 139-vertex graph, a shortcut at the end of a path lowers the mean from **110.54567** to **110.54428**. Shifting both endpoints one step inward instead raises it to **110.63292**. The paper gives an exact transition for this family.
+
+**Evidence.** The computer-assisted proof handles arbitrarily long paths using ten graph shapes. It checks the coefficients needed when paths tie for longest. Two counting methods verify the same 207 remaining labelled size patterns. The proof has no Lean formalization. The general [Cameron–Mol edge-addition conjecture](https://arxiv.org/abs/1911.05794v1) remains unresolved here; [edge deletion](#family-007) is a separate question.
+
+[Source and citation](preprints/Distance-two-insertions-for-random-subtrees-December-17-2026/) · [Certificate checker](experiments/conjecture-lab/subtree-kernels/insertion/addition.py)
