@@ -1,0 +1,487 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs,geometry,microtype,tikz}
+\definecolor{ink}{RGB}{18,65,94}
+\definecolor{accent}{RGB}{177,64,23}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Deleting edges and mean subtree order},
+  pdfauthor={Conjecture Lab},bookmarksnumbered=true}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\geometry{margin=26mm}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=8000
+\widowpenalty=8000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+
+\title{Deleting edges and mean subtree order}
+\author{Conjecture Lab}
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+If a connected graph contains a cycle, can we delete an edge, keep
+the graph connected and lower the average number of vertices in a
+random subtree? We prove that every cactus with a cycle has two such
+edges on a common cycle. Two is best possible even for arbitrarily
+long cycles. We also prove the existence assertion when each cyclic
+block is a cycle, a clique or a complete bipartite graph. In the other
+direction, we construct graphs of growing vertex connectivity in which
+deleting a uniformly chosen edge \emph{raises} the mean with probability
+tending to one. The proofs require no search.
+\end{abstract}
+
+\section{Which deletions lower the mean?}
+
+Choose uniformly from the nonempty tree subgraphs of a finite simple
+connected graph $G$. Include single vertices and count different edge sets
+on the same vertices separately. Write $X$ for the number of vertices
+chosen and $\mu(G)=\E X$. Call an edge \emph{lowering} if $G-e$ is
+connected and $\mu(G-e)<\mu(G)$. Cambie, Jooken and Wagner
+\cite[Conjecture 1.6(i)]{cjw} ask whether there is always a lowering edge
+when $G$ is not a tree.
+
+For any edge $e$, let $I_e$ indicate its presence in the random subtree.
+Conditioning on its absence gives exactly the subtree law of $G-e$, so
+\begin{equation}\label{eq:cov}
+ \Prob(I_e=0)(\mu(G)-\mu(G-e))=\Cov(X,I_e).
+\end{equation}
+Since $\sum_e I_e=X-1$, the covariances sum to $\Var X>0$ for graphs
+of order at least two. This familiar averaging argument
+\cite{cm,cjw} need not produce a non-bridge. A bridge is an edge whose
+deletion disconnects the graph.
+
+By a \emph{cyclic block} we mean a maximal 2-connected subgraph on at
+least three vertices. A cactus is a connected graph in which each edge
+belongs to at most one cycle; its cyclic blocks are cycles.
+
+\begin{theorem}\label{thm:exist}
+Suppose $G$ has a cycle and every cyclic block is a cycle, a complete
+graph or a complete bipartite graph. Then $G$ has a lowering edge.
+If $G$ is a cactus, some cycle has at least two lowering edges.
+For each $c\ge3$, a graph with just one cycle, of length $c$, can have
+exactly two lowering edges.
+\end{theorem}
+
+A November 2026 preprint \cite[Theorems 1 and 3]{one} proves existence
+for unicyclic graphs, including a comparison with a mixture of deletion
+laws and a covariance bound. We use its idea of comparing rooted classes
+on an opened cycle. Two changes matter: we choose a central block so
+that branches \emph{with cycles of their own} cause no difficulty, and
+we classify subtrees by the first edge skipped in a list. The latter
+allows us to set aside any one edge. We make no claim here of extending
+the distributional or weighted results of \cite{one}.
+
+How often does deletion go in the opposite direction? Cameron and Mol
+\cite{cm} gave examples of individual reversals. In a family tested by
+Cambie, Jooken and Wagner \cite[Section 4.2]{cjw} about $5/12$ of the
+edges give reversals. The limiting fraction can reach one, even without
+bridges or small vertex cuts.
+
+\begin{theorem}\label{thm:many}
+For an integer $t\ge2$, partition a clique on $t^3$ vertices into $t^2$
+groups of $t$ vertices each. For each group add $t^2$ new vertices,
+each adjacent exactly to all members of that group. The resulting
+graph $G_t$ has vertex connectivity $t$. For all sufficiently large $t$,
+and also for $t=64$, deleting any clique edge strictly raises the mean
+and deleting any other edge strictly lowers it. The fraction raising
+the mean is
+\[
+ \frac{\binom{t^3}{2}}{\binom{t^3}{2}+t^5}\longrightarrow 1.
+\]
+\end{theorem}
+
+Finding one lowering edge is quite different from picking one at random.
+At $t=64$ about $96.97\%$ of the edges raise the mean on deletion.
+We prove this by bounding the bias and the error in estimating it,
+without testing billions of deletions.
+
+The intuition is that almost every subtree contains every clique vertex.
+A new vertex gives extra routes between clique vertices. Larger subtrees
+therefore use a given clique edge less often. Deleting it disproportionately
+removes smaller subtrees. Section~\ref{sec:many} quantifies both the bias
+and the error in treating the clique as always present.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}{.32\linewidth}
+\centering
+\begin{tikzpicture}[line cap=round,line join=round]
+\foreach \i in {0,...,3}{
+  \foreach \j in {0,1}{
+    \pgfmathtruncatemacro{\id}{2*\i+\j}
+    \coordinate (v\id) at ({90*\i-18+36*\j}:1.14);
+  }
+}
+\foreach \i in {0,...,7}{
+  \foreach \j in {0,...,7}{
+    \ifnum\i<\j\draw[accent,line width=.48pt] (v\i)--(v\j);\fi
+  }
+}
+\foreach \i in {0,...,3}{
+  \foreach \j in {-1,0,1}{
+    \coordinate (w) at ({90*\i+19*\j}:2.02);
+    \pgfmathtruncatemacro{\first}{2*\i}
+    \pgfmathtruncatemacro{\second}{2*\i+1}
+    \draw[ink,line width=.65pt] (v\first)--(w)--(v\second);
+    \fill[ink] (w) circle (2pt);
+  }
+}
+\foreach \i in {0,...,7}{\fill[accent] (v\i) circle (2.2pt);}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.67\linewidth}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Deletion & Subtrees & Sum of orders\\
+\midrule
+None & $388\,057\,147\,388$ & $6\,233\,354\,298\,368$\\
+Within a pair & $312\,154\,544\,861$ & $5\,016\,613\,424\,336$\\
+Across pairs & $302\,299\,262\,533$ & $4\,855\,933\,523\,344$\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\raggedright
+The mean before deletion is about $16.0630$. A deletion within a
+pair raises it by about $0.00795$, and one across pairs by about
+$0.000352$. The signs follow by cross multiplication.
+\end{minipage}
+\caption{A separate 20-vertex example: partition $K_8$ into four pairs and add
+three common neighbours per pair, with no other edges at the new
+vertices. All 52 deletions preserve connectivity. Deleting any of the
+28 clique edges raises the mean. The other 24 edges are equivalent by
+symmetry and lower it by \eqref{eq:cov} and the variance sum.}
+\label{fig:example}
+\end{figure}
+
+For Figure~\ref{fig:example}, each nonempty vertex set contributes a
+Laplacian cofactor of its induced graph to the count, and that cofactor
+times the set size to the order sum. The checker groups sets by the
+old vertices and the four counts of new neighbours.
+
+\section{Finding a block where the local question suffices}
+
+For a connected graph rooted at $v$, write $A$ for the number of subtrees
+containing $v$ and $q$ for their mean order. We have $1\le q\le A$:
+growing a spanning tree from $v$ supplies a rooted subtree of every order.
+If two rooted graphs with disjoint vertex sets are joined by a bridge
+between their roots, the mean through the first root is
+\begin{equation}\label{eq:step}
+ q_1+\frac{A_2}{1+A_2}q_2>q_2 .
+\end{equation}
+Indeed the second graph may be skipped or entered at its root, and
+$q_2/(1+A_2)<1\le q_1$. This works even when both graphs have cycles.
+
+Fix a cyclic block $B$. Removing its edges leaves one connected graph
+$H_i$ at each vertex $i$ of $B$, rooted at $i$. Two distinct vertices
+of $B$ cannot be joined by a path internally outside $B$, as adjoining
+such a path would enlarge the block. Write $A_i,q_i$ for the rooted data.
+Conditional on meeting $B$ (at least one of its vertices), the intersection
+with $B$ is a nonempty subtree $R$ of $B$. Each $R$ has multiplicity
+and conditional mean order
+\begin{equation}\label{eq:weight}
+ w(R)=\prod_{i\in V(R)} A_i,\qquad F(R)=\sum_{i\in V(R)}q_i .
+\end{equation}
+Indeed the rooted extensions at its vertices are independent choices.
+Write $M_B$ for the $w$-weighted mean of $F$. In this local law a deletion
+means conditioning on $e\notin E(R)$.
+
+\begin{lemma}\label{lem:attach}
+For every $s\in V(B)$ we have $M_B>q_s$.
+\end{lemma}
+\begin{proof}
+For every $R$ avoiding $s$, add a shortest path in $B$ from $s$ to $R$,
+breaking ties in a fixed way. The resulting tree $U$ has
+$w(U)\ge A_s w(R)$. For each possible added length there is at most
+one preimage: remove the pendant path of that length starting at $s$.
+Its interior vertices had degree two in $U$. Thus $U$ has at most
+$|V(U)|-1$ preimages. Consequently
+\[
+ \sum_{U\ni s}w(U)(F(U)-q_s)
+ \ \ge\ \sum_{U\ni s}w(U)(|V(U)|-1)
+ \ \ge\ A_s\sum_{R\not\ni s}w(R).
+\]
+This more than covers the deficit from the avoiding trees, since
+$q_s\le A_s$ and $F(R)>0$.
+\end{proof}
+
+\begin{lemma}\label{lem:center}
+If $G$ has a cycle, either every non-bridge is lowering, or some cyclic
+block $B$ has $M_B\ge\mu(G)$. In the latter block, each edge that lowers
+the local mean also lowers the global mean.
+\end{lemma}
+\begin{proof}
+Put $n=|V(G)|$. If $\mu(G)\le(n+1)/2$, the mean through any edge is
+at least $(n+2)/2$ by \cite[Proposition 2.1]{cjw}, so the first
+alternative holds. Assume henceforth $\mu(G)>(n+1)/2$.
+
+Use the block incidence tree: keep the original vertices and bridges,
+but replace the edges of each cyclic block by a star from a new node
+to all its vertices. This is the usual block-cut tree with non-cut
+vertices retained and bridge nodes suppressed. Give original vertices
+mass one and new nodes mass zero. Choose a centroid $r$, so each
+component after removing $r$ has mass at most $n/2$. One exists by
+moving toward a component of mass greater than $n/2$ as long as there
+is one; such a move cannot be reversed.
+
+If $r$ is a block node, choose its block $B$. Any subtree avoiding
+$B$ lies in a single component at $r$, so has order at most $n/2$.
+If $r$ is an original vertex, let $D$ be the tree containing $r$ after
+keeping only bridges, including the possibility $D=\{r\}$. Pick any
+cyclic block $B$ adjacent to $D$ in the incidence tree. Such a block
+exists, and it meets $D$ at just one vertex $s$. Subtrees missing both
+$D$ and $B$ again have order at most $n/2$.
+
+It remains to bound the subtrees meeting $D$ but missing $B$. Root $D$
+at $s$. Such a subtree avoids $s$ because $s\in V(B)$. Its intersection
+with $D$ is connected since every edge of $D$ is a bridge. Group the
+subtrees by the vertex $u$ of this intersection closest to $s$.
+Since $u\ne s$, it has a parent. The bridge to that parent separates
+$u$ from all of $B$, so the group consists exactly of the subtrees
+through $u$ on its side of the bridge. Moving towards $s$ in $H_s$,
+each successive rooted mean increases by \eqref{eq:step}: the new root
+may use all branches on its side except the bridge to its own parent.
+At $s$ we obtain $q_s$, which is below $M_B$ by Lemma~\ref{lem:attach}.
+
+Thus $\mu(G)\le\max\{n/2,M_B\}$, as desired. Finally, if avoidance of
+$e$ lowers $M_B$, the complementary through-edge class has mean
+strictly above $M_B\ge\mu(G)$. Every subtree through $e$ meets $B$,
+so this is also the global through-edge class. Its removal lowers the
+mean, and an edge of $B$ is not a bridge.
+\end{proof}
+
+\section{Two deletions on a cycle}
+
+Suppose $B$ is a cycle of length $c$. Removing an edge opens it into
+a path with the same rooted graphs $H_i$ attached. First consider
+the law on subtrees meeting that path.
+
+\begin{lemma}\label{lem:path}
+Requiring the intersection to contain a given nonempty segment of
+the path strictly increases the mean, provided the path has at least
+two vertices. A segment may be a single vertex.
+\end{lemma}
+\begin{proof}
+Fix a vertex $v$ of the segment and classify intersections by their
+closest vertex to $v$. The class through $v$ has strictly larger mean
+than every other class, by applying \eqref{eq:step} along the path
+towards $v$. Now require the segment edges one by one, growing outwards
+from $v$. At each step the optional branch at the next vertex, with
+rooted data $(A,q)$, becomes compulsory. Its mean contribution rises
+from $Aq/(1+A)$ to $q$; all other choices are unchanged.
+\end{proof}
+
+List the cycle edges as $e_1,\ldots,e_c$ in any order. Every tree meeting
+the cycle omits at least one cycle edge. Group the trees by the
+\emph{first} edge in the list that they omit. If at most one deletion
+lowers $M_B$, put that edge last (or choose the last edge arbitrarily
+if there is none).
+
+The first group has mean at least $M_B$. For $1<j<c$, the group consists
+of the trees on the path opened at $e_j$, with attachments, whose path
+intersection contains $e_1,\ldots,e_{j-1}$. This is equivalent to
+containing their smallest enclosing segment. By Lemma~\ref{lem:path}
+its mean is strictly above the mean on the opened path, which is
+at least $M_B$. The last group uses all vertices of the cycle, so its
+mean is $\sum_i q_i>M_B$. These nonempty groups cannot average to
+$M_B$. Thus at least two deletions lower the local mean.
+
+For sharpness, start with a cycle of fixed length $c$ and attach $h$
+leaves at every vertex except $x$. In the graph and after any cycle-edge
+deletion, the probability of missing one of the $c-1$ attachment
+vertices is $O_c(2^{-h})$. Indeed a spanning path permits all
+$2^{h(c-1)}$ leaf choices, while each of the boundedly many cycle
+intersections missing an attachment permits at most $2^{h(c-2)}$;
+the isolated leaf choices contribute only $(c-1)h$ singletons.
+The resulting error in the mean is $O_c(h2^{-h})$. Conditional on all
+attachment vertices being present, the mean is $(c-1)(1+h/2)$ plus
+the probability of including $x$. This probability is
+\[
+ \frac{c}{c+1}\ \text{initially},\qquad
+ \frac12\ \text{after a deletion at }x,\qquad
+ 1\ \text{after any other cycle deletion}.
+\]
+There are $c$ spanning paths and just one path missing only $x$.
+After deletion only one spanning path remains, and the shorter path
+survives precisely for the two edges at $x$. Hence exactly those two
+edges lower the mean for sufficiently large $h$. For $c=3$ this is the
+construction in \cite[Section 4]{one}, where $h=6$ already suffices.
+
+\section{Other blocks}
+
+In the local law write $K=|V(R)|$. If $\Cov(F,K)>0$, some edge lowers
+the local mean: sum the local versions of \eqref{eq:cov}, using
+$\sum_e I_e=K-1$.
+
+We use a fact about sampling a $k$-element subset with probability
+proportional to the product of its positive vertex weights. Every
+vertex inclusion probability increases with $k$. Indeed, the odds
+of including $i$ are $A_i e_{k-1}/e_k$, where $e_j$ is the elementary
+symmetric sum of degree $j$ on the remaining weights. These sums are
+log-concave by Newton's inequalities (their generating polynomial
+is $\prod_{u\ne i}(1+A_u z)$). The endpoints are immediate. Thus the
+expected sum of the positive contributions $q_i$ strictly increases with $k$.
+
+For a clique, all $k$-subsets support equally many spanning trees.
+It follows that $\E[F\mid K]$ is strictly increasing, giving the
+required covariance.
+
+In a complete bipartite block, condition first on $K\ge2$ and let
+$I,J$ be the two part sizes selected. Their joint mass is proportional to
+\[
+ e_i^{(1)}e_j^{(2)} i^{j-1}j^{i-1},\qquad i,j\ge1,
+\]
+where the superscripts indicate the two lists of weights. The last
+factors count spanning trees of $K_{i,j}$ by the matrix-tree theorem.
+The conditional mean of $F$ is $f(i)+g(j)$ with both functions strictly
+increasing by the subset calculation. Increasing $i$ to $i+1$ multiplies
+the conditional mass of $j$, up to normalization, by
+$j(1+1/i)^{j-1}$, an increasing function of $j$. Thus $\E[J\mid I]$
+is increasing, and likewise $\E[I\mid J]$. In the covariance of
+$f(I)+g(J)$ with $I+J$, the cross terms are nonnegative and the
+diagonal terms are positive. Here we use that increasing functions
+of a single variable have nonnegative covariance, by taking two
+independent copies. Finally, by Lemma~\ref{lem:attach} the singleton
+mean is below $M_B$, so restoring $K=1$ preserves strict positivity.
+Together with Lemma~\ref{lem:center} and the cycle argument this proves
+Theorem~\ref{thm:exist}.
+
+\section{Almost every edge can have the opposite effect}\label{sec:many}
+
+We prove Theorem~\ref{thm:many}. Call the clique vertices \emph{old}
+and the added vertices \emph{new}. Write $m=t^3$ for the number of old
+vertices, $h=t^2$ for the number of new vertices per group, and
+$n=m+t^4$. Removing fewer than $t$ vertices leaves a connected clique
+with a neighbour for each surviving new vertex. Removing a whole
+group isolates its new vertices. This proves the connectivity claim.
+
+\subsection*{Why almost every tree contains the clique vertices}
+
+Let $A$ be the event that every old vertex is present. We claim
+\begin{equation}\label{eq:miss}
+ \Prob(A^c)\le
+ \epsilon_t:=m\left(\frac{t}{t+1}\right)^{h-t+1}
+                   +t^4 2^{-h}.
+\end{equation}
+Fix an old vertex $v$ and consider trees missing $v$ but containing
+some old vertex. Among the $h$ new vertices of its group, at most
+$t-1$ can have degree at least two in such a tree: the edges from
+those vertices to the group form a forest, and each such vertex
+contributes at least two edges. Remove the new leaves of this group
+to fix a skeleton. Each of the $b\ge h-t+1$ remaining free positions
+has $d+1$ choices, absence or a leaf attached to one of the $d\le t-1$
+old group members present.
+
+Join $v$ to the first present old vertex in a fixed order, then fill
+the free positions in $(d+2)^b$ ways, allowing $v$ as a neighbour.
+Distinct skeletons give disjoint outputs: strip those new leaves and
+then remove $v$. Thus the count missing $v$ and meeting the clique
+is at most $(t/(t+1))^{h-t+1}$ times the total count. Sum over $v$.
+Trees disjoint from the clique are $t^4$ singletons, while even a fixed
+spanning tree of the clique permits at least $2^h$ leaf choices.
+This proves \eqref{eq:miss}.
+
+\subsection*{Conditional law and edge use}
+
+Given $A$, write $S_i$ for the number of new vertices chosen in group
+$i$. For a fixed choice of vertices the tree is a uniform spanning
+tree of the induced graph. Eliminate the selected new vertices from
+its Laplacian by a Schur complement. Each contributes a factor $t$
+to a cofactor rooted at an old vertex, and adds conductance $1/t$
+between each pair of old vertices in its group: its contribution
+on that group is $I-\mathbf 1\mathbf 1^{\mathsf T}/t$.
+
+The reduced Laplacian is that of the clique plus $S_i$ times the
+orthogonal projection onto the sum-zero subspace of group $i$, for
+each $i$. On that subspace its eigenvalue is $m+S_i$; on vectors
+constant within groups and orthogonal to the all-ones vector its
+eigenvalue is $m$. The matrix-tree theorem therefore gives independent
+$S_i$ under $A$, each with law
+\begin{equation}\label{eq:law}
+ \Prob(S_i=s\mid A)\ \propto\
+       \binom hs t^s (m+s)^{t-1},\qquad 0\le s\le h.
+\end{equation}
+Indeed, apart from constants, the product of the nonzero reduced
+eigenvalues gives the last factor for each group, and the other
+factors count vertex choices and the eliminated diagonal entries.
+
+For an old edge $e=uv$, let $b$ be the difference of its two coordinate
+vectors. Its inclusion probability at fixed support is
+$b^{\mathsf T}L^+b$, where $L^+$ inverts the reduced Laplacian on
+the sum-zero subspace and vanishes on constants. To see this, give
+the original edge conductance $1+z$. The cofactor ratio is
+$1+z\Prob(I_e=1\mid\text{support})$ by tree counting; the reduced
+matrix changes by $zbb^{\mathsf T}$, so the determinant lemma on the
+sum-zero subspace gives the stated coefficient. In particular, the
+probability is for the original edge, not for the additional conductance.
+Projecting $b$ onto the above subspaces yields
+\[
+ \E[I_e\mid A,(S_i)]=
+ \begin{cases}
+  2/(m+S_i), & u,v\text{ in group }i,\\[2pt]
+  2/(tm)+(1-1/t)\big((m+S_i)^{-1}+(m+S_j)^{-1}\big),
+        & u,v\text{ in different groups }i,j.
+ \end{cases}
+\]
+In the second case each within-group contrast has squared norm
+$1-1/t$ and the remaining squared norm is $2/t$.
+
+\subsection*{The bias survives removing the conditioning}
+
+Given $A$, $X=m+\sum_i S_i$. For $S$ distributed as in
+\eqref{eq:law} and an independent copy $S'$,
+\[
+ -\Cov(S,(m+S)^{-1})
+ =\frac12\E\frac{(S-S')^2}{(m+S)(m+S')}
+ \ \ge\ \frac{\Var S}{(m+h)^2}.
+\]
+The distribution in \eqref{eq:law} reweights a
+$\mathrm{Binomial}(h,t/(t+1))$ by a factor whose maximum-to-minimum
+ratio is $(1+h/m)^{t-1}<3$. Each probability is therefore at least
+one third of its binomial counterpart. Comparing two independent
+copies gives $\Var S\ge ht/(9(t+1)^2)$. Since $2(1-1/t)\ge1$,
+independence gives, for every old edge,
+\begin{equation}\label{eq:margin}
+ -\Cov(X,I_e\mid A)\ge
+ \frac{ht}{9(t+1)^2(m+h)^2}=:\eta_t .
+\end{equation}
+Replacing the conditional covariance by its unconditional version
+costs at most $3n\epsilon_t$: apply \eqref{eq:miss} to the expectations
+of $XI_e$, $X$ and $I_e$, bounded by $n,n,1$ respectively.
+Now $\eta_t$ is of order $t^{-5}$ whereas $3n\epsilon_t$ decays
+exponentially up to a polynomial factor. At $t=64$, direct rational
+comparison gives $3n\epsilon_t<10^{-13}$ and $\eta_t>10^{-11}$.
+Thus all old-edge covariances are strictly negative in the stated range.
+
+Every edge incident with a new vertex is equivalent under automorphisms.
+Their covariances must consequently be positive, since the sum over
+\emph{all} edges is $\Var X>0$. Equation~\eqref{eq:cov} finishes the
+proof. This shows that no positive fraction of lowering edges can be
+guaranteed even for graphs of arbitrarily high connectivity. The
+existence question for unrestricted connected graphs with cycles and
+bridges remains open in this work.
+
+\begin{thebibliography}{9}
+\bibitem{cm} B. Cameron and L. Mol.
+\href{https://doi.org/10.1002/jgt.22621}{On the mean subtree order of
+graphs under edge addition}. \emph{J. Graph Theory} 96 (2021), 403--413.
+\href{https://arxiv.org/abs/1911.05794}{arXiv:1911.05794}.
+\bibitem{cjw} S. Cambie, J. Jooken and S. Wagner.
+\href{https://arxiv.org/abs/2508.20593v2}{On the extrema of the mean
+subtree order of graphs}. arXiv:2508.20593v2, 16 September 2026.
+\bibitem{one} Anonymous submission, credited to OpenAI Codex.
+\href{https://projectdiderot.com/papers/dfadfb68-9a35-4e84-8392-2468dcdcdf5a}
+{Deleting a cycle edge decreases the mean subtree order of a unicyclic
+graph}. Diderot preprint OA:dfadfb68, 28 November 2026.
+\end{thebibliography}
+\end{document}

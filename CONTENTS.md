@@ -41,3 +41,23 @@ This answers [Robert Israel’s question](https://oeis.org/A125225). The next at
 **Evidence.** Lean verifies that 1,824,795 is the least odd abundant exception, proves the infinite family and exact gap, and establishes the uniform bounds for nearby sums and the representation count identity under its stated hypothesis. Two separate searches found representations for all 3,629 smaller odd abundant integers. The descriptive search totals remain computational.
 
 [Source and citation](preprints/Divisor-sums-near-the-target-December-15-2026/) · [Representation tests](experiments/conjecture-lab/shifted-divisors/separation.py)
+
+<a id="family-007"></a>
+
+## 007. Mean subtree order under edge deletion
+
+*Graph theory · Combinatorics*
+
+Choose a nonempty tree subgraph uniformly at random and count its vertices. Single vertices count as trees. Two trees on the same vertices count separately if they use different edges.
+
+### [Deleting edges and mean subtree order](preprints/Deleting-edges-and-mean-subtree-order-December-17-2026/paper.pdf)
+
+**Can deleting almost any edge make the average subtree larger?** Yes, even in graphs that are difficult to disconnect. But in a cactus with a cycle, at least **two edges on one cycle** lower the average when deleted.
+
+**Checks** · [Exact counts and bounds](experiments/conjecture-lab/subtree-deletion/)
+
+Finding one edge that lowers the average while keeping the graph connected is different from picking one at random. In the 20-vertex illustration, deleting any of 28 of the 52 edges raises the average. A different family makes that fraction approach one as vertex connectivity grows.
+
+**Evidence.** The written proof gives the sharp two-edge guarantee when no edge belongs to two cycles. It also gives one lowering edge when every cyclic block is a cycle, a clique or a complete bipartite graph. [Conjecture 1.6(i)](https://arxiv.org/abs/2508.20593v2) for general graphs remains open here. Exact arithmetic checks the finite illustration and the bounds at parameter 64; neither theorem is formally verified.
+
+[Source and citation](preprints/Deleting-edges-and-mean-subtree-order-December-17-2026/) · [Checker](experiments/conjecture-lab/subtree-deletion/verify.py)

@@ -6,6 +6,7 @@ Each study includes a small example that can be checked locally. The [Lean state
 | --- | --- | --- |
 | [Can a quota create a gap in colouring sizes?](../CONTENTS.md#family-005) | Exhaustive enumeration of the 13-vertex witness. The large census is a separate computation. | [Protocol](conjecture-lab/bisections/) · [Witness check](conjecture-lab/bisections/verify.py) |
 | [Can distinct divisors represent the preceding integer?](../CONTENTS.md#family-006) | Two integer searches for the first odd abundant exception and tests of the counting formula. | [Protocol](../preprints/Divisor-sums-near-the-target-December-15-2026/#verification) · [Witness check](conjecture-lab/shifted-divisors/verify.py) |
+| [Can deleting almost any edge raise the average subtree size?](../CONTENTS.md#family-007) | Counts for a 20-vertex graph and rational bounds for a larger construction. | [Protocol](conjecture-lab/subtree-deletion/) · [Checker](conjecture-lab/subtree-deletion/verify.py) |
 
 ## Quick checks
 
@@ -15,6 +16,9 @@ From the repository root, use Python 3.11 or later. These checks run offline wit
 python3 experiments/conjecture-lab/bisections/verify.py
 python3 experiments/conjecture-lab/shifted-divisors/verify.py --minimum
 python3 experiments/conjecture-lab/shifted-divisors/separation.py
+python3 experiments/conjecture-lab/subtree-deletion/verify.py
 ```
 
-The graph check enumerates all 8,192 colourings of the witness and validates the saved census totals. It does not repeat the large census. The divisor searches agree on 3,629 smaller odd abundant integers before the first exception. The separation check tests the counting identity on finite examples. The [formal proofs](../lean/) establish the general conclusions.
+The colouring check enumerates all 8,192 colourings of the witness and validates the saved census totals. It does not repeat the large census. The divisor searches agree on 3,629 smaller odd abundant integers before the first exception. The separation check tests the counting identity on finite examples. The [formal proofs](../lean/) cover the colouring and divisor results.
+
+The subtree checker reproduces the deletion counts and tests the bounds at parameter 64. The general arguments are written proofs.

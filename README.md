@@ -12,6 +12,7 @@ Select a question for the assumptions and limitations, or open the paper and its
 
 | Question | Finding | Evidence |
 | --- | --- | --- |
+| [Can deleting almost any edge make the average subtree larger?](CONTENTS.md#family-007) | Yes, even in graphs that are difficult to disconnect. But in a cactus with a cycle, at least **two edges on one cycle** lower the average when deleted. | [PDF](preprints/Deleting-edges-and-mean-subtree-order-December-17-2026/paper.pdf) · [Exact counts and bounds](experiments/conjecture-lab/subtree-deletion/) |
 | [Can distinct divisors of an odd abundant number always sum to its predecessor?](CONTENTS.md#family-006) | No. Distinct proper divisors of **1,824,795** can sum to the number itself but to none of the ten integers just below it. | [PDF](preprints/Divisor-sums-near-the-target-December-15-2026/paper.pdf) · [Lean proofs](lean/shifted-divisors/) · [Integer searches](experiments/conjecture-lab/shifted-divisors/verify.py) |
 | [Can a quota create a gap in graph colouring sizes?](CONTENTS.md#family-005) | Yes. On a **13-vertex graph**, a quota permits four or six positive vertices but rules out five. | [PDF](preprints/A-gap-in-weakly-external-colourings-December-15-2026/paper.pdf) · [Lean proofs](lean/odd-quotas/) · [Enumeration](experiments/conjecture-lab/bisections/verify.py) |
 
