@@ -1,8 +1,8 @@
 # What Lean checks: shifted divisor sums
 
-[Published manuscript](../../preprints/Divisor-sums-near-the-target-December-15-2026/paper.pdf) · [entry point](DivisorProofs.lean) · [progress](PROGRESS.md)
+[Published manuscript](../../preprints/Divisor-sums-near-the-target-December-15-2026/paper.pdf) · [entry point](DivisorProofs.lean)
 
-Use a clean remote worker with the pinned Lean 4.36.0 and Mathlib v4.36.0. From this directory fetch compiled dependencies with `lake exe cache get` if needed, then run `LEAN_NUM_THREADS=1 lake build`. All declarations below are in `Sidep.ShiftedDivisors`.
+Use a clean checkout with the pinned Lean 4.36.0 and Mathlib v4.36.0. From this directory fetch compiled dependencies with `lake exe cache get` if needed, then run `LEAN_NUM_THREADS=1 lake build`. All declarations below are in `Sidep.ShiftedDivisors`.
 
 | Declarations | Scope |
 |---|---|
@@ -37,4 +37,10 @@ The proof uses finite telescoping and Chebyshev estimates to supply the inequali
 
 The optional command `python3 -B ShiftedDivisors/Minimum/generate.py` compares regenerated hints byte for byte. Neither the generator nor an external census is part of the proof. The `IsLeast` result does not verify the paper's separate descriptive census totals or computational Table 1.
 
-The clean remote build passed, including all thirteen principal `#print axioms` reports in `DivisorProofs.lean`, each with `[propext, Classical.choice, Quot.sound]`. The [checklist](PROGRESS.md) records the input digest, versions and remaining scope boundaries.
+The thirteen principal `#print axioms` reports in `DivisorProofs.lean` use only `[propext, Classical.choice, Quot.sound]`.
+
+## Reproduction record
+
+Lean 4.36.0 (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`) and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The project was checked from clean sources on Linux and macOS with pinned dependencies. The build reported 176 axiom checks including repeats.
+
+Source digest `2588e373e6010da65eca06c03a9e75e6c2faba7edd66fd4ee7178467ef6a5da5`. Include all tracked Lean files in this project, `lean-toolchain`, `lakefile.toml` and `lake-manifest.json`. Sort by project-relative path as UTF-8 text. For each file feed the path, a zero byte and the raw SHA-256 of its contents to one SHA-256 computation.

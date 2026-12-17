@@ -12,8 +12,8 @@ Select a question for the assumptions and limitations, or open the paper and its
 
 | Question | Finding | Evidence |
 | --- | --- | --- |
-| [Can distinct divisors of an odd abundant number always sum to its predecessor?](CONTENTS.md#family-006) | No. Distinct proper divisors of **1,824,795** can sum to the number itself but to none of the ten integers just below it. | [PDF](preprints/Divisor-sums-near-the-target-December-15-2026/paper.pdf) · [Partial Lean](lean/shifted-divisors/) · [Integer searches](experiments/conjecture-lab/shifted-divisors/verify.py) |
-| [Can a quota create a gap in graph colouring sizes?](CONTENTS.md#family-005) | Yes. On a **13-vertex graph**, a quota permits four or six positive vertices but rules out five. | [PDF](preprints/A-gap-in-weakly-external-colourings-December-15-2026/paper.pdf) · [Partial Lean](lean/odd-quotas/) · [Enumeration](experiments/conjecture-lab/bisections/verify.py) |
+| [Can distinct divisors of an odd abundant number always sum to its predecessor?](CONTENTS.md#family-006) | No. Distinct proper divisors of **1,824,795** can sum to the number itself but to none of the ten integers just below it. | [PDF](preprints/Divisor-sums-near-the-target-December-15-2026/paper.pdf) · [Lean proofs](lean/shifted-divisors/) · [Integer searches](experiments/conjecture-lab/shifted-divisors/verify.py) |
+| [Can a quota create a gap in graph colouring sizes?](CONTENTS.md#family-005) | Yes. On a **13-vertex graph**, a quota permits four or six positive vertices but rules out five. | [PDF](preprints/A-gap-in-weakly-external-colourings-December-15-2026/paper.pdf) · [Lean proofs](lean/odd-quotas/) · [Enumeration](experiments/conjecture-lab/bisections/verify.py) |
 | [Can tissue sections be aligned after cropping?](CONTENTS.md#family-003) | Local molecular patterns gave orientations within 10° of the visual estimate in **107 of 112** simulated cuts across eight tumors. A threshold based on intact tissue missed all five larger errors. | [PDF](preprints/How-much-tissue-fixes-an-orientation-December-15-2026/paper.pdf) · [Simulated cuts](experiments/tissue-atlas/research/REPORT.md) · [Reanalysis](experiments/tissue-atlas/orientation/build/check_results.py) |
 | [Can related prices predict which quote a trade will reach?](CONTENTS.md#family-002) | Accuracy rose from **70.5% to 76.9%** in 742 windows where trades reached only one side. The economic benefit of withdrawing quotes remains uncertain. | [PDF](preprints/Which-side-gets-hit-December-15-2026/paper.pdf) · [Model refit](experiments/market-paradox/maker/) · [Data audit](experiments/market-paradox/maker/audit.py) |
 | [Can separate meters recover combined energy?](CONTENTS.md#family-001) | No. Two signals with identical energy readings can cancel completely or reinforce one another. | [PDF](preprints/What-separate-meters-cannot-recover-December-15-2026/paper.pdf) · [Written proof](preprints/What-separate-meters-cannot-recover-December-15-2026/) · [Numerical tests](experiments/compute-fingerprint/test_research.py) |
@@ -21,7 +21,7 @@ Select a question for the assumptions and limitations, or open the paper and its
 
 <!-- results:end -->
 
-**Partial Lean** means Lean verifies specific theorems in the paper. Each link names the declarations and identifies the claims that still rely on written arguments or computation. Rechecking saved measurements tests the analysis. Independent replication needs fresh observations.
+Each **Lean proofs** link identifies the formal statements, their hypotheses and any tables outside the proof. Rechecking saved measurements tests the analysis. Independent replication needs fresh observations.
 
 ## Checking a result
 

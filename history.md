@@ -1,6 +1,16 @@
 # History
 
+## December 17, 2026
+
+**Formal verification**
+
+[005. Graph colourings](CONTENTS.md#family-005). The [Lean proof](lean/odd-quotas/) now covers all witness counts, the sharp degree threshold, the planar family and minimum order. The census in Table 2 remains computational.
+
 ## December 16, 2026
+
+**Formal verification**
+
+[006. Divisor sums](CONTENTS.md#family-006). The [Lean proof](lean/shifted-divisors/) now covers the least counterexample, the uniform estimates and the fixed-shift density corollary. The computational table remains separate.
 
 **Editorial update**
 

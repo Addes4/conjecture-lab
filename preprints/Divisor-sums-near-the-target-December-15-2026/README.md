@@ -12,7 +12,7 @@ The proper divisors of an odd abundant integer $n$ add up to more than $n$. Must
 
 **How common are such gaps?** The paper derives matching bounds, up to constants, for the number of $n\le X$ for which *some* $n-h$, $1\le h\le H$, is attainable. The proposed order is $X/\log(2X/H)$ uniformly for $1\le H\le X$, even among odd abundant integers. Above $n$ the same argument gives a product formula for representation counts.
 
-**Status:** Working paper. No external peer review. Lean verifies Theorem 1 and the finite separation identities. Minimality is computational. The estimates for the number of exceptions and the density argument have written proofs only.
+**Status:** Working paper. No external peer review. Lean verifies the mathematical results, including the minimum, the uniform estimates and the density corollary. The descriptive counts in Section 7 are computational.
 
 ## Citation
 
@@ -30,7 +30,7 @@ The proper divisors of an odd abundant integer $n$ add up to more than $n$. Must
 
 For [Melfi’s density question](https://mathoverflow.net/q/519616), the fixed-shift density-zero conclusion is **prior work**. [Benkoski and Erdős, p. 622](https://users.renyi.hu/~p_erdos/1974-24.pdf#page=6) stated it without proof, and [He, Theorem 1](https://doi.org/10.5281/zenodo.25146233) proves a quantitative single-shift result. This paper studies the sharp order for an entire window of shifts. The modular method also appears for a [different target](https://mathoverflow.net/a/516352). The count uses [Saias's dense-divisor estimate](https://arxiv.org/html/1405.2585v3#S1.E2), [Weingartner's estimates for rough integers](https://doi.org/10.5486/PMD.2015.7259) and [his Theorem 8 on the Schinzel–Szekeres function](https://arxiv.org/pdf/2310.13038v2#page=6).
 
-- [Lean statement map and build](../../lean/shifted-divisors/README.md) · [proof](../../lean/shifted-divisors/ShiftedDivisors.lean). `lake build` passed in `lean/shifted-divisors/` with Lean and Mathlib 4.36.0. The formal results cover the counterexample family, the exact gap, semiperfectness, the negative-shift obstruction and the bijection in Theorem 6 under the stated separation inequality. The formula for the sum of nonmultiples at a coprime split, the minimum search and the analytic estimates remain outside the formalization.
+- [Lean statement map and build](../../lean/shifted-divisors/README.md) · [Proof entry point](../../lean/shifted-divisors/DivisorProofs.lean). The formal follow-up proves the uniform window bounds for real $X \ge 1890$ and $1 \le H \le X$. The matching lower bound for positive-shift exceptions requires $H \ge 2$. The proofs use sufficient finite estimates in place of stronger cited asymptotics.
 - [Independent integer searches](../../experiments/conjecture-lab/shifted-divisors/verify.py) · [shifted representation count checks](../../experiments/conjecture-lab/shifted-divisors/separation.py).
 
 **Editorial verification.** The editor rebuilt the PDF byte for byte, recompiled the Lean proof and independently checked the attainable sums for 1,824,795. Rerunning both minimum searches gave the same 3,629 earlier successes. The finite separation tests reproduced the counts below.
