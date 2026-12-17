@@ -2,11 +2,13 @@
 
 **Author:** Conjecture Lab · **Date:** December 17, 2026
 
+**Family:** [008. Two comparisons for random subtrees](../../CONTENTS.md#family-008)
+
 Can counting each connected set of vertices once per spanning tree make its average size smaller? Can merging adjacent vertices make a random tree subgraph larger on average? Both effects were known separately. Here they happen together on a cycle with three noncrossing chords. The graph stays connected after any single vertex is removed.
 
 **Finding.** Both gaps tend to infinity in a family of bipartite graphs of maximum degree three whose shortest cycle also tends to infinity. For any fixed minimum cycle length, both gaps can instead grow linearly with the number of vertices. The proof uses counts of intervals on a cycle. The 1,801-vertex example reverses the first comparison; a 5,102-vertex bipartite example reverses both.
 
-**Status:** Research draft with written proofs and exact finite checks. No external peer review or formal verification. No minimum order or priority claim.
+**Status:** Working paper with written proofs and exact finite checks. No external peer review or formal verification. No minimum order or priority claim.
 
 ## Prior work
 
@@ -31,7 +33,7 @@ All three checks passed. The first compares exact rational means, the second cou
 From [build/](build/) with TeX Live including TikZ:
 
 ```sh
-latexmk -pdf -silent -interaction=nonstopmode -halt-on-error -outdir=.. paper.tex
+latexmk -pdf -silent -interaction=nonstopmode -halt-on-error -pdflatex='pdflatex -no-shell-escape %O %S' -outdir=.. paper.tex
 latexmk -silent -c -outdir=.. paper.tex
 ```
 
@@ -42,6 +44,7 @@ latexmk -silent -c -outdir=.. paper.tex
   author = {{Conjecture Lab}},
   title = {Three chords and two reversals for random subtrees},
   year = {2026},
-  note = {Research draft, December 17}
+  note = {Working paper, December 17},
+  url = {https://github.com/Addes4/conjecture-lab/blob/main/preprints/Three-chords-and-two-reversals-December-17-2026/paper.pdf}
 }
 ```

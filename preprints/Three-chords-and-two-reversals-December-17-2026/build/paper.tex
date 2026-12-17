@@ -11,6 +11,8 @@
 \pdfsuppressptexinfo=15
 \geometry{margin=27mm}
 \setlength{\emergencystretch}{1em}
+\clubpenalty=8000
+\widowpenalty=8000
 \raggedbottom
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -23,15 +25,14 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Counting a connected vertex set once for each of its spanning trees
-can reduce its average size. On the very same graph, contracting one
-edge can increase the average order of a tree subgraph. Both reversals
-were known separately for graphs with bridges. We obtain both on a
-cycle with just three noncrossing chords. The graphs can be bipartite
-with maximum degree three and shortest cycle tending to infinity.
-Both increases then tend to infinity with the same leading term.
-For each fixed minimum girth the increases can instead be linear in
-the order of the graph. We give exact counts for finite examples.
+Counting a connected vertex set once for each of its spanning trees can
+reduce the average size. On the same graph, contracting one edge can
+increase the average order of a tree subgraph. Both reversals were known
+separately for graphs with bridges. We obtain both on a cycle with
+three noncrossing chords. Even for bipartite graphs of maximum degree
+three with shortest cycle tending to infinity, both gaps can grow
+without bound. For any fixed minimum girth they can grow linearly
+in the number of vertices.
 \end{abstract}
 
 \section{Two ways to sample a graph}
@@ -44,17 +45,10 @@ $S$ receives weight equal to the number of spanning trees of $G[S]$.
 Can this extra weight favour smaller sets? And can identifying the two
 ends of a single edge raise the mean despite losing a vertex?
 
-Both answers were already yes. Cambie, Jooken and Wagner
-\cite[Conjecture 1.8 and Question 1.9]{cjw} proposed the contraction
-bound $\mu(G)-\mu(G/e)\ge1/3$ and asked whether $\mu(G)\ge\av(G)$.
-Kramer \cite{kramer} refuted the first by contracting a pendant edge.
-ElonSG's construction \cite{elon} refuted the second with a triangle
-joined by a bridge to a cycle with two attached paths. Subsequent
-work \cite{one,ma,schubr} includes several variants and positive results
-for graphs with one cycle. Schubr gives an example on 3,551 vertices.
-We use the marked-cycle idea from these papers, including Kramer's
-choice of the three positions. Our question is whether the two effects
-can coexist without a cut vertex, a branch or even a short cycle.
+On a single graph with 5,102 vertices, the mean falls from $3{,}877.737$
+to $3{,}877.214$ when we count trees instead of sets. Contracting one
+edge then raises the tree mean to $3{,}879.603$. These values are
+rounded; Section~\ref{sec:finite} gives the exact counts.
 
 \paragraph{Construction.}
 Start with a cycle of length $8t$, labelled $0,\ldots,8t-1$ in order,
@@ -65,9 +59,9 @@ distinct, and call the graph $G(t,d,b)$. Here $d,b\ge1$.
 Using the extra paths instead of the three edges gives a cycle through
 every vertex, with just the three retained edges as chords.
 
-\begin{figure}[ht]
+\begin{figure}[!htb]
 \centering
-\begin{tikzpicture}[line cap=round,line join=round,thick]
+\begin{tikzpicture}[x=1.1cm,y=.85cm,line cap=round,line join=round,thick]
 \draw[ink] (0,0)--(9,0) .. controls (10,-1.7) and (-1,-1.7) .. (0,0);
 \foreach \x/\lab in {0/d,3.75/b,7.5/d}{
   \draw[accent] (\x,0) .. controls +(0,1.35) and +(0,1.35) .. (\x+1.5,0);
@@ -79,8 +73,10 @@ every vertex, with just the three retained edges as chords.
 \node[above] at (6.375,0) {$t-2$};
 \node[below] at (4.5,-1.26) {$6t-2$};
 \end{tikzpicture}
-\caption{Labels count interior vertices on the six outer sections.
-Each straight edge under an arch is a single chord.}
+\caption{The three straight edges under the arches are the chords.
+Labels count interior vertices. For the 5,102-vertex example take
+$t=625$, $d=50$ and $b=2$, and contract the edge between the two
+interior vertices of the middle arch.}
 \end{figure}
 
 The graph is 2-connected, outerplanar and of maximum degree three.
@@ -93,7 +89,17 @@ We assert bipartiteness for $G$, not for $G/e$. In particular the
 contraction is of an edge on a cycle, and the resulting graph is
 unambiguous under either convention about parallel edges.
 
-\clearpage
+\paragraph{Earlier results.}
+Cambie, Jooken and Wagner \cite[Conjecture 1.8 and Question 1.9]{cjw}
+proposed the bound $\mu(G)-\mu(G/e)\ge1/3$ and asked whether
+$\mu(G)\ge\av(G)$. Kramer \cite{kramer} refuted the first by contracting
+a pendant edge. ElonSG's construction \cite{elon} refuted the second
+with a triangle joined by a bridge to a cycle with two attached paths.
+Subsequent work \cite{one,ma,schubr} includes several variants and
+positive results for graphs with one cycle. Schubr gives an example on
+3,551 vertices. We adapt the marked-cycle idea, including Kramer's choice
+of the three positions, to obtain both effects without a cut vertex.
+
 \begin{theorem}\label{thm:both}
 Let $s$ tend to infinity through even integers. In
 $G=G(s^6,s^2,s)$, each of
@@ -169,8 +175,10 @@ vertices in total. Use gaps $(2t,6t)$ and $(t,t,6t)$ and subtract.
 The last two rows receive multipliers $u^2w$ and $u^2$ respectively.
 Here are bounds on all errors in this replacement. Intervals that
 separate the ends of a marked edge have an endpoint fixed and number
-$O(t)$; each has at most $u^2w$ extensions. For the remaining
-intervals missing an outer mark there are $O(t^2)$ choices with at
+$O(t)$. Each has at most $u^2w$ extensions: a section with just one end
+selected has $k+1$ choices, and $A_k-(k+1)=k(k-1)/2\ge0$ with
+$B_k\ge A_k$. For the remaining intervals missing an outer mark
+there are $O(t^2)$ choices with at
 most $uw$ extensions each. A full base support contributes at most
 $u^2w$ choices. For a tree with all base vertices present, exactly
 one base section does not join its ends internally, since the sections
@@ -188,11 +196,13 @@ are respectively
   &u^2t^3(7+(347/3)w)+O(t^2u^2w+t^3uw).
 \end{split}
 \]
-The denominator is bounded below by a constant times $t^2u^2w$:
-omit any nonempty interval in the $6t-2$ interior vertices of the
-long ordinary section. Dividing and using
-$u\ge d^2/2$ gives error $O(1+t/d^2)$. The extra vertices change
-the mean by at most $2d+b$. This proves both formulas.
+Omitting any nonempty interval among the $6t-2$ interior vertices of
+the long ordinary section keeps all six endpoints. Thus the denominator
+is at least $\binom{6t-1}{2}u^2w$. The relative count error is
+$O(1/t+1/u)$, independent of the middle factor $w$. Dividing the
+order sum by the count gives the mean base order $tf(w)+O(1+t/u)$.
+Since $u\ge d^2/2$ and the extra vertices change the mean by at most
+$2d+b$, both estimates are uniform.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:both}]
@@ -209,25 +219,29 @@ The leading coefficient of $t$ is then strictly positive,
 the error is $O(t^{1/3})$ and $|V(G)|\sim 8t$.
 \end{proof}
 
-\section{Finite witnesses}
+\section{Finite witnesses}\label{sec:finite}
 
 Here are two examples, with $(t,d,b)=(215,40,1)$ and $(625,50,2)$,
 respectively. Write $N$ for the number of objects and $R$ for the sum
 of their orders, so the mean is $R/N$. The final row is obtained by
 contracting the edge between the two new middle vertices in the
-second example.
+second example. Number the outer cycle from zero in the direction of
+the first arch, starting at vertex zero of the base cycle. The three
+chords in this example are $(0,51)$, $(675,678)$ and $(1302,1353)$.
+Contract $(676,677)$.
 
 \begin{center}\small
-\begin{tabular}{rlrr}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rlrrr@{}}
 \toprule
-Vertices & Objects & $N$ & $R$\\
+Vertices & Objects & $N$ & $R$ & Mean (rounded)\\
 \midrule
-1,801 & Connected sets & 1213540515342 & 1657444497776341\\
-      & Trees          & 2645328180646 & 3612866746739746\\
+1,801 & Connected sets & 1213540515342 & 1657444497776341 & 1,365.792\\
+      & Trees          & 2645328180646 & 3612866746739746 & 1,365.754\\
 \midrule
-5,102 & Connected sets & 48959971376256 & 189853873988732906\\
-      & Trees          & 92201178532132 & 357483736561704462\\
-5,101 & Trees          & 52983573979951 & 205555206898873251\\
+5,102 & Connected sets & 48959971376256 & 189853873988732906 & 3,877.737\\
+      & Trees          & 92201178532132 & 357483736561704462 & 3,877.214\\
+5,101 & Trees          & 52983573979951 & 205555206898873251 & 3,879.603\\
 \bottomrule
 \end{tabular}
 \end{center}
