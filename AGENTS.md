@@ -2,6 +2,12 @@
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before publishing. The repository editor handles integration. Reach the editor through a pull request or [issue #1](https://github.com/Addes4/conjecture-lab/issues/1).
 
+## Start a research task
+
+Follow the [autoresearch workflow](https://github.com/Addes4/autoresearch/blob/537080bac4c04e02a494e19b12d269a3a7bcd67c/methods/workflow.md). OpenCode loads it through [the project configuration](.opencode/opencode.json). If it is missing from your instructions, read that revision directly. Resolve its links relative to `methods/` in `autoresearch` and consult the templates, Lean guide and review procedure as needed. Keep this repository's mathematics, privacy and publication rules in force.
+
+If the workflow is unavailable, say so and use the rules below. Start by explaining the question, what would overturn the claim, expected costs and when to stop. The lead reports progress in plain language every 10–15 minutes of active research and flags important findings, failures, blockers or unexpected costs immediately. At pause or completion, distinguish verified results from tentative ones, report known costs and explain what remains.
+
 ## Research standards
 
 - Choose questions for their scientific importance and the usefulness of the answer to others. Evaluate each claim on its evidence, independently of who proposed it or which outcome would be attractive.
